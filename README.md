@@ -10,14 +10,13 @@ Consulta a un contribuyente por RUC o cédula desde tu servidor. Con el mismo cl
 
 ## Instalación desde el código fuente
 
-Necesitas Go 1.26.1 o posterior. El módulo se llama `github.com/fiscalbase/sdk-go`; todavía no tiene una versión publicada. Si tienes su código en `../sdk-go`, ejecuta estos comandos **en el módulo de tu aplicación**:
+Necesitas Go 1.26.1 o posterior. Desde el módulo de tu aplicación, instala el SDK desde la rama `main`:
 
 ```sh
-go mod edit -replace github.com/fiscalbase/sdk-go=../sdk-go
-go get github.com/fiscalbase/sdk-go
+go get github.com/fiscalbase/sdk-go@main
 ```
 
-El `replace` hace que Go use esa copia local. Guarda tu clave en `FISCALBASE_API_KEY` del servidor. Los ejemplos usan [Sandbox](https://sandbox.fiscalbase.io/sign-up).
+Go guarda en `go.mod` la pseudoversión del commit resuelto. Todavía no hay una versión etiquetada. Guarda tu clave en `FISCALBASE_API_KEY` del servidor. Los ejemplos usan [Sandbox](https://sandbox.fiscalbase.io/sign-up).
 
 ## Consulta un contribuyente por RUC o cédula
 
@@ -179,4 +178,4 @@ Un tipo o una versión nuevos y auténticos llegan con `Known == false`; `Data` 
 
 ## In English
 
-Look up an Ecuadorian taxpayer by RUC or cédula with `client.Taxpayers.Lookup`; try the fictional Sandbox RUC `1790012345001`. Preview an order, issue it with one stable idempotency key, and wait for a verified `invoice.authorized` event before delivering its XML and PDF. The module is available from source via a local `replace`; there is no published Go release yet.
+Look up an Ecuadorian taxpayer by RUC or cédula with `client.Taxpayers.Lookup`; try the fictional Sandbox RUC `1790012345001`. Preview an order, issue it with one stable idempotency key, and wait for a verified `invoice.authorized` event before delivering its XML and PDF. The module is available from GitHub via `go get github.com/fiscalbase/sdk-go@main`; there is no published Go release yet.
