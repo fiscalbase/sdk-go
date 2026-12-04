@@ -1,0 +1,19 @@
+package: contract
+output: contract/api.gen.go
+generate:
+  models: true
+  client: true
+output-options:
+  skip-prune: true
+  resolve-type-name-collisions: true
+  generate-types-for-anonymous-schemas: true
+  name-normalizer: ToCamelCaseWithInitialisms
+  additional-initialisms: [PDF, RUC, SRI]
+  skip-enum-validate: true
+  skip-response-body-getters: true
+  nullable-type: true
+  type-mapping:
+    string:
+      formats:
+        uuid: {type: string}
+        email: {type: string}

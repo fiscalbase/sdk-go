@@ -1,0 +1,11 @@
+{
+  "description": "Synthetic public verification vector. Set the test clock to deliveredAt; this is not a live endpoint secret.",
+  "deliveredAt": "2026-12-04T15:00:00.000Z",
+  "testSecret": "whsec_cHVibGljLWZpeHR1cmUtbm90LWFuLWVuZHBvaW50LWNyZWRlbnRpYWw=",
+  "headers": {
+    "webhook-id": "00000000-0000-4000-8000-000000000001",
+    "webhook-timestamp": "1796396400",
+    "webhook-signature": "v1,PLHg1IOeFwCQU/MNSXGRd/cesFon3csUDZerXztguBs="
+  },
+  "rawBody": "{\"id\":\"00000000-0000-4000-8000-000000000001\",\"type\":\"stock_level.ran_out\",\"api_version\":\"1\",\"timestamp\":\"2026-12-04T15:00:00.000Z\",\"data\":{\"id\":\"00000000-0000-4000-8000-000000000002\",\"object\":\"stock_level\",\"product_id\":\"00000000-0000-4000-8000-000000000003\",\"establishment_id\":\"00000000-0000-4000-8000-000000000004\",\"on_hand\":\"0\",\"reorder_point\":null,\"status\":\"out\",\"created_at\":\"2026-12-04T15:00:00.000Z\",\"updated_at\":\"2026-12-04T15:00:00.000Z\"}}"
+}
