@@ -1639,8 +1639,6 @@ const (
 	CreateWebhookEndpointEventsDeliveryNoteAuthorized          CreateWebhookEndpointEvents = "delivery_note.authorized"
 	CreateWebhookEndpointEventsDeliveryNoteNotAuthorized       CreateWebhookEndpointEvents = "delivery_note.not_authorized"
 	CreateWebhookEndpointEventsDeliveryNoteReturned            CreateWebhookEndpointEvents = "delivery_note.returned"
-	CreateWebhookEndpointEventsHeldDocumentFailed              CreateWebhookEndpointEvents = "held_document.failed"
-	CreateWebhookEndpointEventsHeldDocumentIssued              CreateWebhookEndpointEvents = "held_document.issued"
 	CreateWebhookEndpointEventsImportCompleted                 CreateWebhookEndpointEvents = "import.completed"
 	CreateWebhookEndpointEventsImportFailed                    CreateWebhookEndpointEvents = "import.failed"
 	CreateWebhookEndpointEventsInvoiceAnnulled                 CreateWebhookEndpointEvents = "invoice.annulled"
@@ -2132,8 +2130,6 @@ const (
 	CreatedWebhookEndpointEventsDeliveryNoteAuthorized          CreatedWebhookEndpointEvents = "delivery_note.authorized"
 	CreatedWebhookEndpointEventsDeliveryNoteNotAuthorized       CreatedWebhookEndpointEvents = "delivery_note.not_authorized"
 	CreatedWebhookEndpointEventsDeliveryNoteReturned            CreatedWebhookEndpointEvents = "delivery_note.returned"
-	CreatedWebhookEndpointEventsHeldDocumentFailed              CreatedWebhookEndpointEvents = "held_document.failed"
-	CreatedWebhookEndpointEventsHeldDocumentIssued              CreatedWebhookEndpointEvents = "held_document.issued"
 	CreatedWebhookEndpointEventsImportCompleted                 CreatedWebhookEndpointEvents = "import.completed"
 	CreatedWebhookEndpointEventsImportFailed                    CreatedWebhookEndpointEvents = "import.failed"
 	CreatedWebhookEndpointEventsInvoiceAnnulled                 CreatedWebhookEndpointEvents = "invoice.annulled"
@@ -3205,45 +3201,6 @@ const (
 // Defines values for ForeignBuyerIdentificationType.
 const (
 	ForeignBuyerIdentificationTypeExterior ForeignBuyerIdentificationType = "exterior"
-)
-
-// Defines values for HeldDocumentChannel.
-const (
-	HeldDocumentChannelAPI     HeldDocumentChannel = "api"
-	HeldDocumentChannelConsole HeldDocumentChannel = "console"
-)
-
-// Defines values for HeldDocumentEnvironment.
-const (
-	HeldDocumentEnvironmentLive HeldDocumentEnvironment = "live"
-)
-
-// Defines values for HeldDocumentObject.
-const (
-	HeldDocumentObjectHeldDocument HeldDocumentObject = "held_document"
-)
-
-// Defines values for HeldDocumentStatus.
-const (
-	HeldDocumentStatusDiscarded HeldDocumentStatus = "discarded"
-	HeldDocumentStatusFailed    HeldDocumentStatus = "failed"
-	HeldDocumentStatusHeld      HeldDocumentStatus = "held"
-	HeldDocumentStatusIssued    HeldDocumentStatus = "issued"
-)
-
-// Defines values for HeldDocumentType.
-const (
-	HeldDocumentTypeCreditNote         HeldDocumentType = "credit_note"
-	HeldDocumentTypeDebitNote          HeldDocumentType = "debit_note"
-	HeldDocumentTypeDeliveryNote       HeldDocumentType = "delivery_note"
-	HeldDocumentTypeInvoice            HeldDocumentType = "invoice"
-	HeldDocumentTypePurchaseSettlement HeldDocumentType = "purchase_settlement"
-	HeldDocumentTypeWithholding        HeldDocumentType = "withholding"
-)
-
-// Defines values for HeldDocumentListObject.
-const (
-	HeldDocumentListObjectList HeldDocumentListObject = "list"
 )
 
 // Defines values for ImportCountry.
@@ -4552,6 +4509,11 @@ const (
 	ProductListObjectList ProductListObject = "list"
 )
 
+// Defines values for ProductPageObject.
+const (
+	ProductPageObjectList ProductPageObject = "list"
+)
+
 // Defines values for PurchaseSettlementChannel.
 const (
 	PurchaseSettlementChannelAPI      PurchaseSettlementChannel = "api"
@@ -4794,6 +4756,26 @@ const (
 	PurchaseSettlementSupplierIdentificationTypeExterior        PurchaseSettlementSupplierIdentificationType = "exterior"
 	PurchaseSettlementSupplierIdentificationTypePasaporte       PurchaseSettlementSupplierIdentificationType = "pasaporte"
 	PurchaseSettlementSupplierIdentificationTypeRUC             PurchaseSettlementSupplierIdentificationType = "ruc"
+)
+
+// Defines values for PurchaseSettlementTaxSupport.
+const (
+	PurchaseSettlementTaxSupportLessThanNil PurchaseSettlementTaxSupport = "<nil>"
+	PurchaseSettlementTaxSupportN01         PurchaseSettlementTaxSupport = "01"
+	PurchaseSettlementTaxSupportN02         PurchaseSettlementTaxSupport = "02"
+	PurchaseSettlementTaxSupportN03         PurchaseSettlementTaxSupport = "03"
+	PurchaseSettlementTaxSupportN04         PurchaseSettlementTaxSupport = "04"
+	PurchaseSettlementTaxSupportN05         PurchaseSettlementTaxSupport = "05"
+	PurchaseSettlementTaxSupportN06         PurchaseSettlementTaxSupport = "06"
+	PurchaseSettlementTaxSupportN07         PurchaseSettlementTaxSupport = "07"
+	PurchaseSettlementTaxSupportN08         PurchaseSettlementTaxSupport = "08"
+	PurchaseSettlementTaxSupportN09         PurchaseSettlementTaxSupport = "09"
+	PurchaseSettlementTaxSupportN10         PurchaseSettlementTaxSupport = "10"
+	PurchaseSettlementTaxSupportN11         PurchaseSettlementTaxSupport = "11"
+	PurchaseSettlementTaxSupportN12         PurchaseSettlementTaxSupport = "12"
+	PurchaseSettlementTaxSupportN13         PurchaseSettlementTaxSupport = "13"
+	PurchaseSettlementTaxSupportN14         PurchaseSettlementTaxSupport = "14"
+	PurchaseSettlementTaxSupportN15         PurchaseSettlementTaxSupport = "15"
 )
 
 // Defines values for PurchaseSettlementTaxes0Rate.
@@ -8540,9 +8522,8 @@ const (
 
 // Defines values for StockMovementSourceType.
 const (
-	StockMovementSourceTypeAdjustment   StockMovementSourceType = "adjustment"
-	StockMovementSourceTypeDocument     StockMovementSourceType = "document"
-	StockMovementSourceTypeHeldDocument StockMovementSourceType = "held_document"
+	StockMovementSourceTypeAdjustment StockMovementSourceType = "adjustment"
+	StockMovementSourceTypeDocument   StockMovementSourceType = "document"
 )
 
 // Defines values for StockMovementListObject.
@@ -8857,8 +8838,6 @@ const (
 	UpdateWebhookEndpointEventsDeliveryNoteAuthorized          UpdateWebhookEndpointEvents = "delivery_note.authorized"
 	UpdateWebhookEndpointEventsDeliveryNoteNotAuthorized       UpdateWebhookEndpointEvents = "delivery_note.not_authorized"
 	UpdateWebhookEndpointEventsDeliveryNoteReturned            UpdateWebhookEndpointEvents = "delivery_note.returned"
-	UpdateWebhookEndpointEventsHeldDocumentFailed              UpdateWebhookEndpointEvents = "held_document.failed"
-	UpdateWebhookEndpointEventsHeldDocumentIssued              UpdateWebhookEndpointEvents = "held_document.issued"
 	UpdateWebhookEndpointEventsImportCompleted                 UpdateWebhookEndpointEvents = "import.completed"
 	UpdateWebhookEndpointEventsImportFailed                    UpdateWebhookEndpointEvents = "import.failed"
 	UpdateWebhookEndpointEventsInvoiceAnnulled                 UpdateWebhookEndpointEvents = "invoice.annulled"
@@ -8949,8 +8928,6 @@ const (
 	WebhookEndpointEventsDeliveryNoteAuthorized          WebhookEndpointEvents = "delivery_note.authorized"
 	WebhookEndpointEventsDeliveryNoteNotAuthorized       WebhookEndpointEvents = "delivery_note.not_authorized"
 	WebhookEndpointEventsDeliveryNoteReturned            WebhookEndpointEvents = "delivery_note.returned"
-	WebhookEndpointEventsHeldDocumentFailed              WebhookEndpointEvents = "held_document.failed"
-	WebhookEndpointEventsHeldDocumentIssued              WebhookEndpointEvents = "held_document.issued"
 	WebhookEndpointEventsImportCompleted                 WebhookEndpointEvents = "import.completed"
 	WebhookEndpointEventsImportFailed                    WebhookEndpointEvents = "import.failed"
 	WebhookEndpointEventsInvoiceAnnulled                 WebhookEndpointEvents = "invoice.annulled"
@@ -10618,10 +10595,35 @@ const (
 	EcListProductsParamsFavoriteTrue  EcListProductsParamsFavorite = "true"
 )
 
+// Defines values for EcListProductsParamsFallback.
+const (
+	EcListProductsParamsFallbackAll EcListProductsParamsFallback = "all"
+)
+
 // Defines values for EcListProductsParamsArchived.
 const (
 	EcListProductsParamsArchivedFalse EcListProductsParamsArchived = "false"
 	EcListProductsParamsArchivedTrue  EcListProductsParamsArchived = "true"
+)
+
+// Defines values for EcSetSettlementTaxSupportJSONBodyTaxSupport.
+const (
+	EcSetSettlementTaxSupportJSONBodyTaxSupportLessThanNil EcSetSettlementTaxSupportJSONBodyTaxSupport = "<nil>"
+	EcSetSettlementTaxSupportJSONBodyTaxSupportN01         EcSetSettlementTaxSupportJSONBodyTaxSupport = "01"
+	EcSetSettlementTaxSupportJSONBodyTaxSupportN02         EcSetSettlementTaxSupportJSONBodyTaxSupport = "02"
+	EcSetSettlementTaxSupportJSONBodyTaxSupportN03         EcSetSettlementTaxSupportJSONBodyTaxSupport = "03"
+	EcSetSettlementTaxSupportJSONBodyTaxSupportN04         EcSetSettlementTaxSupportJSONBodyTaxSupport = "04"
+	EcSetSettlementTaxSupportJSONBodyTaxSupportN05         EcSetSettlementTaxSupportJSONBodyTaxSupport = "05"
+	EcSetSettlementTaxSupportJSONBodyTaxSupportN06         EcSetSettlementTaxSupportJSONBodyTaxSupport = "06"
+	EcSetSettlementTaxSupportJSONBodyTaxSupportN07         EcSetSettlementTaxSupportJSONBodyTaxSupport = "07"
+	EcSetSettlementTaxSupportJSONBodyTaxSupportN08         EcSetSettlementTaxSupportJSONBodyTaxSupport = "08"
+	EcSetSettlementTaxSupportJSONBodyTaxSupportN09         EcSetSettlementTaxSupportJSONBodyTaxSupport = "09"
+	EcSetSettlementTaxSupportJSONBodyTaxSupportN10         EcSetSettlementTaxSupportJSONBodyTaxSupport = "10"
+	EcSetSettlementTaxSupportJSONBodyTaxSupportN11         EcSetSettlementTaxSupportJSONBodyTaxSupport = "11"
+	EcSetSettlementTaxSupportJSONBodyTaxSupportN12         EcSetSettlementTaxSupportJSONBodyTaxSupport = "12"
+	EcSetSettlementTaxSupportJSONBodyTaxSupportN13         EcSetSettlementTaxSupportJSONBodyTaxSupport = "13"
+	EcSetSettlementTaxSupportJSONBodyTaxSupportN14         EcSetSettlementTaxSupportJSONBodyTaxSupport = "14"
+	EcSetSettlementTaxSupportJSONBodyTaxSupportN15         EcSetSettlementTaxSupportJSONBodyTaxSupport = "15"
 )
 
 // Defines values for EcListQuotesParamsStatus.
@@ -10947,36 +10949,6 @@ const (
 // Defines values for DeliveryNoteReturnedJSONBodyType.
 const (
 	DeliveryNoteReturnedJSONBodyTypeDeliveryNoteReturned DeliveryNoteReturnedJSONBodyType = "delivery_note.returned"
-)
-
-// Defines values for HeldDocumentFailedJSONBodyAPIVersion.
-const (
-	HeldDocumentFailedJSONBodyAPIVersionN1 HeldDocumentFailedJSONBodyAPIVersion = "1"
-)
-
-// Defines values for HeldDocumentFailedJSONBodyReplay.
-const (
-	HeldDocumentFailedJSONBodyReplayTrue HeldDocumentFailedJSONBodyReplay = true
-)
-
-// Defines values for HeldDocumentFailedJSONBodyType.
-const (
-	HeldDocumentFailedJSONBodyTypeHeldDocumentFailed HeldDocumentFailedJSONBodyType = "held_document.failed"
-)
-
-// Defines values for HeldDocumentIssuedJSONBodyAPIVersion.
-const (
-	HeldDocumentIssuedJSONBodyAPIVersionN1 HeldDocumentIssuedJSONBodyAPIVersion = "1"
-)
-
-// Defines values for HeldDocumentIssuedJSONBodyReplay.
-const (
-	HeldDocumentIssuedJSONBodyReplayTrue HeldDocumentIssuedJSONBodyReplay = true
-)
-
-// Defines values for HeldDocumentIssuedJSONBodyType.
-const (
-	HeldDocumentIssuedJSONBodyTypeHeldDocumentIssued HeldDocumentIssuedJSONBodyType = "held_document.issued"
 )
 
 // Defines values for ImportCompletedJSONBodyAPIVersion.
@@ -12487,7 +12459,7 @@ type ConvertQuote_Invoice_AdditionalInfo struct {
 	Value string `json:"value"`
 }
 
-// ConvertQuote_Invoice_DeliverTo Where the buyer gets the document. It is kept with the request, a held sale's too, and an authorized document's email goes to `email` as well as to the addresses the document names.
+// ConvertQuote_Invoice_DeliverTo Where the buyer gets the document. It is kept with the request, and an authorized document's email goes to `email` as well as to the addresses the document names.
 type ConvertQuote_Invoice_DeliverTo struct {
 	// Email An address the document is emailed to once the SRI authorizes it, besides the ones it names: a buyer at the counter gives theirs, and an invoice to `consumidor_final` names none.
 	Email *string `json:"email,omitempty"`
@@ -12969,7 +12941,7 @@ type ConvertQuote_Invoice struct {
 	// CollectLater Track this invoice as owed although it is paid at once: its whole total is due on its issue date, and `receivable` follows what is collected. The document sent to the SRI doesn't change. An invoice with a payment `term` is tracked by its terms, with or without it. Refused for `consumidor_final` (`422 credit_requires_buyer`).
 	CollectLater *bool `json:"collect_later,omitempty"`
 
-	// DeliverTo Where the buyer gets the document. It is kept with the request, a held sale's too, and an authorized document's email goes to `email` as well as to the addresses the document names.
+	// DeliverTo Where the buyer gets the document. It is kept with the request, and an authorized document's email goes to `email` as well as to the addresses the document names.
 	DeliverTo *ConvertQuote_Invoice_DeliverTo `json:"deliver_to,omitempty"`
 
 	// DeliveryNoteNumber Number of the delivery note that accompanies the goods (`guiaRemision`).
@@ -13065,7 +13037,7 @@ type CreateCreditNote struct {
 	// Buyer Who receives the credit. Omit it when `modified_document` is an invoice's `document_id`: it is that invoice's buyer.
 	Buyer *CreateCreditNote_Buyer `json:"buyer,omitempty"`
 
-	// DeliverTo Where the buyer gets the document. It is kept with the request, a held sale's too, and an authorized document's email goes to `email` as well as to the addresses the document names.
+	// DeliverTo Where the buyer gets the document. It is kept with the request, and an authorized document's email goes to `email` as well as to the addresses the document names.
 	DeliverTo *CreateCreditNote_DeliverTo `json:"deliver_to,omitempty"`
 
 	// EmissionPoint The emission point of that establishment, such as `001`. Without it, the first active one.
@@ -13193,7 +13165,7 @@ type CreateCreditNote_Buyer struct {
 	union json.RawMessage
 }
 
-// CreateCreditNote_DeliverTo Where the buyer gets the document. It is kept with the request, a held sale's too, and an authorized document's email goes to `email` as well as to the addresses the document names.
+// CreateCreditNote_DeliverTo Where the buyer gets the document. It is kept with the request, and an authorized document's email goes to `email` as well as to the addresses the document names.
 type CreateCreditNote_DeliverTo struct {
 	// Email An address the document is emailed to once the SRI authorizes it, besides the ones it names: a buyer at the counter gives theirs, and an invoice to `consumidor_final` names none.
 	Email *string `json:"email,omitempty"`
@@ -13385,7 +13357,7 @@ type CreateDebitNote struct {
 	AdditionalInfo *[]CreateDebitNote_AdditionalInfo `json:"additional_info,omitempty"`
 	Buyer          CreateDebitNote_Buyer             `json:"buyer"`
 
-	// DeliverTo Where the buyer gets the document. It is kept with the request, a held sale's too, and an authorized document's email goes to `email` as well as to the addresses the document names.
+	// DeliverTo Where the buyer gets the document. It is kept with the request, and an authorized document's email goes to `email` as well as to the addresses the document names.
 	DeliverTo *CreateDebitNote_DeliverTo `json:"deliver_to,omitempty"`
 
 	// EmissionPoint The emission point of that establishment, such as `001`. Without it, the first active one.
@@ -13509,7 +13481,7 @@ type CreateDebitNote_Buyer struct {
 	union json.RawMessage
 }
 
-// CreateDebitNote_DeliverTo Where the buyer gets the document. It is kept with the request, a held sale's too, and an authorized document's email goes to `email` as well as to the addresses the document names.
+// CreateDebitNote_DeliverTo Where the buyer gets the document. It is kept with the request, and an authorized document's email goes to `email` as well as to the addresses the document names.
 type CreateDebitNote_DeliverTo struct {
 	// Email An address the document is emailed to once the SRI authorizes it, besides the ones it names: a buyer at the counter gives theirs, and an invoice to `consumidor_final` names none.
 	Email *string `json:"email,omitempty"`
@@ -13708,7 +13680,7 @@ type CreateDeliveryNote struct {
 	AdditionalInfo *[]CreateDeliveryNote_AdditionalInfo `json:"additional_info,omitempty"`
 	Carrier        CreateDeliveryNote_Carrier           `json:"carrier"`
 
-	// DeliverTo Where the buyer gets the document. It is kept with the request, a held sale's too, and an authorized document's email goes to `email` as well as to the addresses the document names.
+	// DeliverTo Where the buyer gets the document. It is kept with the request, and an authorized document's email goes to `email` as well as to the addresses the document names.
 	DeliverTo *CreateDeliveryNote_DeliverTo `json:"deliver_to,omitempty"`
 
 	// EmissionPoint The emission point of that establishment, such as `001`. Without it, the first active one.
@@ -13784,7 +13756,7 @@ type CreateDeliveryNote_Carrier struct {
 	union json.RawMessage
 }
 
-// CreateDeliveryNote_DeliverTo Where the buyer gets the document. It is kept with the request, a held sale's too, and an authorized document's email goes to `email` as well as to the addresses the document names.
+// CreateDeliveryNote_DeliverTo Where the buyer gets the document. It is kept with the request, and an authorized document's email goes to `email` as well as to the addresses the document names.
 type CreateDeliveryNote_DeliverTo struct {
 	// Email An address the document is emailed to once the SRI authorizes it, besides the ones it names: a buyer at the counter gives theirs, and an invoice to `consumidor_final` names none.
 	Email *string `json:"email,omitempty"`
@@ -13997,7 +13969,7 @@ type CreateInvoice struct {
 	// CollectLater Track this invoice as owed although it is paid at once: its whole total is due on its issue date, and `receivable` follows what is collected. The document sent to the SRI doesn't change. An invoice with a payment `term` is tracked by its terms, with or without it. Refused for `consumidor_final` (`422 credit_requires_buyer`).
 	CollectLater *bool `json:"collect_later,omitempty"`
 
-	// DeliverTo Where the buyer gets the document. It is kept with the request, a held sale's too, and an authorized document's email goes to `email` as well as to the addresses the document names.
+	// DeliverTo Where the buyer gets the document. It is kept with the request, and an authorized document's email goes to `email` as well as to the addresses the document names.
 	DeliverTo *CreateInvoice_DeliverTo `json:"deliver_to,omitempty"`
 
 	// DeliveryNoteNumber Number of the delivery note that accompanies the goods (`guiaRemision`).
@@ -14066,7 +14038,7 @@ type CreateInvoice_AdditionalInfo struct {
 	Value string `json:"value"`
 }
 
-// CreateInvoice_DeliverTo Where the buyer gets the document. It is kept with the request, a held sale's too, and an authorized document's email goes to `email` as well as to the addresses the document names.
+// CreateInvoice_DeliverTo Where the buyer gets the document. It is kept with the request, and an authorized document's email goes to `email` as well as to the addresses the document names.
 type CreateInvoice_DeliverTo struct {
 	// Email An address the document is emailed to once the SRI authorizes it, besides the ones it names: a buyer at the counter gives theirs, and an invoice to `consumidor_final` names none.
 	Email *string `json:"email,omitempty"`
@@ -14570,6 +14542,9 @@ type CreateProduct struct {
 	// Taxes The line's taxes by `type`: one `iva`, and at most one `ice` and one `irbpnr`.
 	Taxes []CreateProduct_Taxes `json:"taxes"`
 
+	// TourismService Marks a qualifying tourism service with a regular catalog rate of iva_15. The console applies holiday IVA according to the issuing establishment and invoice date.
+	TourismService *bool `json:"tourism_service,omitempty"`
+
 	// TracksStock Whether its stock is kept per establishment: each sale takes from it, and the business's inventory lists it. Only a product sold by `unit` or `weight`, and only once the business keeps its inventory.
 	TracksStock *bool `json:"tracks_stock,omitempty"`
 
@@ -14680,7 +14655,7 @@ type CreatePurchaseSettlement struct {
 	// Free fields the PDF prints (`campoAdicional`), such as a purchase order or a delivery address: each a `name` and a `value` of up to 300 characters, no name repeated. A document holds 15 in all, and Fiscalbase writes some of them after yours: `Email`, the counterparty's email, on every document but a delivery note (a `consumidor_final` buyer's is the fixed address); `Gran Contribuyente`, the business's resolution when it declared one, on invoices, purchase settlements and credit and debit notes (annex 24); and `RUC Proveedor`, the RUC of Fiscalbase as the invoicing system's provider (annex 26), on every document. So an invoice takes 13 of yours, 12 from a gran contribuyente, and a delivery note 14. One of those names in yours is `additional_info_reserved_name`, and a list that doesn't fit beside them, `additional_info_overflow`, which says how many fit.
 	AdditionalInfo *[]CreatePurchaseSettlement_AdditionalInfo `json:"additional_info,omitempty"`
 
-	// DeliverTo Where the buyer gets the document. It is kept with the request, a held sale's too, and an authorized document's email goes to `email` as well as to the addresses the document names.
+	// DeliverTo Where the buyer gets the document. It is kept with the request, and an authorized document's email goes to `email` as well as to the addresses the document names.
 	DeliverTo *CreatePurchaseSettlement_DeliverTo `json:"deliver_to,omitempty"`
 
 	// EmissionPoint The emission point of that establishment, such as `001`. Without it, the first active one.
@@ -14726,7 +14701,7 @@ type CreatePurchaseSettlement_AdditionalInfo struct {
 	Value string `json:"value"`
 }
 
-// CreatePurchaseSettlement_DeliverTo Where the buyer gets the document. It is kept with the request, a held sale's too, and an authorized document's email goes to `email` as well as to the addresses the document names.
+// CreatePurchaseSettlement_DeliverTo Where the buyer gets the document. It is kept with the request, and an authorized document's email goes to `email` as well as to the addresses the document names.
 type CreatePurchaseSettlement_DeliverTo struct {
 	// Email An address the document is emailed to once the SRI authorizes it, besides the ones it names: a buyer at the counter gives theirs, and an invoice to `consumidor_final` names none.
 	Email *string `json:"email,omitempty"`
@@ -15320,7 +15295,7 @@ type CreateWebhookEndpoint struct {
 	URL string `json:"url"`
 }
 
-// CreateWebhookEndpointEvents One of `invoice.authorized`, `invoice.returned`, `invoice.not_authorized`, `invoice.annulled`, `credit_note.authorized`, `credit_note.returned`, `credit_note.not_authorized`, `credit_note.annulled`, `debit_note.authorized`, `debit_note.returned`, `debit_note.not_authorized`, `debit_note.annulled`, `withholding.authorized`, `withholding.returned`, `withholding.not_authorized`, `withholding.annulled`, `delivery_note.authorized`, `delivery_note.returned`, `delivery_note.not_authorized`, `delivery_note.annulled`, `purchase_settlement.authorized`, `purchase_settlement.returned`, `purchase_settlement.not_authorized`, `purchase_settlement.annulled`, `import.completed`, `import.failed`, `received_document.created`, `received_document.updated`, `series.created`, `series.gap_detected`, `series.duplicate_detected`, `series.collision_detected`, `series.gap_settled`, `series.updated`, `stock_level.fell_low`, `stock_level.ran_out`, `business.issuing_changed`, `contact.email_bounced`, `collection.recorded`, `collection.voided`, `invoice.withholding_applied`, `invoice.withholding_removed`, `invoice.collected`, `invoice.fell_overdue`, `held_document.issued`, `held_document.failed`, `quote.created`, `quote.updated`, `quote.sent`, `quote.accepted`, `quote.expired`, `quote.converted`, `quote.deleted`, or `*` for all events, including future ones. A `test` endpoint can't listen for a received document's events (`422 event_not_in_test`): `test` keeps no received documents. Each event's payload is in the document's `webhooks`.
+// CreateWebhookEndpointEvents One of `invoice.authorized`, `invoice.returned`, `invoice.not_authorized`, `invoice.annulled`, `credit_note.authorized`, `credit_note.returned`, `credit_note.not_authorized`, `credit_note.annulled`, `debit_note.authorized`, `debit_note.returned`, `debit_note.not_authorized`, `debit_note.annulled`, `withholding.authorized`, `withholding.returned`, `withholding.not_authorized`, `withholding.annulled`, `delivery_note.authorized`, `delivery_note.returned`, `delivery_note.not_authorized`, `delivery_note.annulled`, `purchase_settlement.authorized`, `purchase_settlement.returned`, `purchase_settlement.not_authorized`, `purchase_settlement.annulled`, `import.completed`, `import.failed`, `received_document.created`, `received_document.updated`, `series.created`, `series.gap_detected`, `series.duplicate_detected`, `series.collision_detected`, `series.gap_settled`, `series.updated`, `stock_level.fell_low`, `stock_level.ran_out`, `business.issuing_changed`, `contact.email_bounced`, `collection.recorded`, `collection.voided`, `invoice.withholding_applied`, `invoice.withholding_removed`, `invoice.collected`, `invoice.fell_overdue`, `quote.created`, `quote.updated`, `quote.sent`, `quote.accepted`, `quote.expired`, `quote.converted`, `quote.deleted`, or `*` for all events, including future ones. A `test` endpoint can't listen for a received document's events (`422 event_not_in_test`): `test` keeps no received documents. Each event's payload is in the document's `webhooks`.
 type CreateWebhookEndpointEvents string
 
 // CreateWebhookReplay defines model for CreateWebhookReplay.
@@ -15345,7 +15320,7 @@ type CreateWithholding struct {
 	// Free fields the PDF prints (`campoAdicional`), such as a purchase order or a delivery address: each a `name` and a `value` of up to 300 characters, no name repeated. A document holds 15 in all, and Fiscalbase writes some of them after yours: `Email`, the counterparty's email, on every document but a delivery note (a `consumidor_final` buyer's is the fixed address); `Gran Contribuyente`, the business's resolution when it declared one, on invoices, purchase settlements and credit and debit notes (annex 24); and `RUC Proveedor`, the RUC of Fiscalbase as the invoicing system's provider (annex 26), on every document. So an invoice takes 13 of yours, 12 from a gran contribuyente, and a delivery note 14. One of those names in yours is `additional_info_reserved_name`, and a list that doesn't fit beside them, `additional_info_overflow`, which says how many fit.
 	AdditionalInfo *[]CreateWithholding_AdditionalInfo `json:"additional_info,omitempty"`
 
-	// DeliverTo Where the buyer gets the document. It is kept with the request, a held sale's too, and an authorized document's email goes to `email` as well as to the addresses the document names.
+	// DeliverTo Where the buyer gets the document. It is kept with the request, and an authorized document's email goes to `email` as well as to the addresses the document names.
 	DeliverTo *CreateWithholding_DeliverTo `json:"deliver_to,omitempty"`
 
 	// EmissionPoint The emission point of that establishment, such as `001`. Without it, the first active one.
@@ -15380,7 +15355,7 @@ type CreateWithholding_AdditionalInfo struct {
 	Value string `json:"value"`
 }
 
-// CreateWithholding_DeliverTo Where the buyer gets the document. It is kept with the request, a held sale's too, and an authorized document's email goes to `email` as well as to the addresses the document names.
+// CreateWithholding_DeliverTo Where the buyer gets the document. It is kept with the request, and an authorized document's email goes to `email` as well as to the addresses the document names.
 type CreateWithholding_DeliverTo struct {
 	// Email An address the document is emailed to once the SRI authorizes it, besides the ones it names: a buyer at the counter gives theirs, and an invoice to `consumidor_final` names none.
 	Email *string `json:"email,omitempty"`
@@ -16357,7 +16332,7 @@ type CreatedWebhookEndpoint struct {
 // CreatedWebhookEndpointEnvironment defines model for CreatedWebhookEndpoint.Environment.
 type CreatedWebhookEndpointEnvironment string
 
-// CreatedWebhookEndpointEvents One of `invoice.authorized`, `invoice.returned`, `invoice.not_authorized`, `invoice.annulled`, `credit_note.authorized`, `credit_note.returned`, `credit_note.not_authorized`, `credit_note.annulled`, `debit_note.authorized`, `debit_note.returned`, `debit_note.not_authorized`, `debit_note.annulled`, `withholding.authorized`, `withholding.returned`, `withholding.not_authorized`, `withholding.annulled`, `delivery_note.authorized`, `delivery_note.returned`, `delivery_note.not_authorized`, `delivery_note.annulled`, `purchase_settlement.authorized`, `purchase_settlement.returned`, `purchase_settlement.not_authorized`, `purchase_settlement.annulled`, `import.completed`, `import.failed`, `received_document.created`, `received_document.updated`, `series.created`, `series.gap_detected`, `series.duplicate_detected`, `series.collision_detected`, `series.gap_settled`, `series.updated`, `stock_level.fell_low`, `stock_level.ran_out`, `business.issuing_changed`, `contact.email_bounced`, `collection.recorded`, `collection.voided`, `invoice.withholding_applied`, `invoice.withholding_removed`, `invoice.collected`, `invoice.fell_overdue`, `held_document.issued`, `held_document.failed`, `quote.created`, `quote.updated`, `quote.sent`, `quote.accepted`, `quote.expired`, `quote.converted`, `quote.deleted`, or `*` for all events, including future ones. A `test` endpoint can't listen for a received document's events (`422 event_not_in_test`): `test` keeps no received documents. Each event's payload is in the document's `webhooks`.
+// CreatedWebhookEndpointEvents One of `invoice.authorized`, `invoice.returned`, `invoice.not_authorized`, `invoice.annulled`, `credit_note.authorized`, `credit_note.returned`, `credit_note.not_authorized`, `credit_note.annulled`, `debit_note.authorized`, `debit_note.returned`, `debit_note.not_authorized`, `debit_note.annulled`, `withholding.authorized`, `withholding.returned`, `withholding.not_authorized`, `withholding.annulled`, `delivery_note.authorized`, `delivery_note.returned`, `delivery_note.not_authorized`, `delivery_note.annulled`, `purchase_settlement.authorized`, `purchase_settlement.returned`, `purchase_settlement.not_authorized`, `purchase_settlement.annulled`, `import.completed`, `import.failed`, `received_document.created`, `received_document.updated`, `series.created`, `series.gap_detected`, `series.duplicate_detected`, `series.collision_detected`, `series.gap_settled`, `series.updated`, `stock_level.fell_low`, `stock_level.ran_out`, `business.issuing_changed`, `contact.email_bounced`, `collection.recorded`, `collection.voided`, `invoice.withholding_applied`, `invoice.withholding_removed`, `invoice.collected`, `invoice.fell_overdue`, `quote.created`, `quote.updated`, `quote.sent`, `quote.accepted`, `quote.expired`, `quote.converted`, `quote.deleted`, or `*` for all events, including future ones. A `test` endpoint can't listen for a received document's events (`422 event_not_in_test`): `test` keeps no received documents. Each event's payload is in the document's `webhooks`.
 type CreatedWebhookEndpointEvents string
 
 // CreatedWebhookEndpointObject defines model for CreatedWebhookEndpoint.Object.
@@ -18433,6 +18408,9 @@ type Establishment struct {
 	// RegistryClosed A reviewed registry closure prevents new sales here.
 	RegistryClosed bool `json:"registry_closed"`
 
+	// TourismIvaEnabled The owner has enabled holiday tourism IVA for this establishment.
+	TourismIvaEnabled bool `json:"tourism_iva_enabled"`
+
 	// TradeName The establishment's own trade name (nombre comercial), or null when it has none and inherits the business's.
 	//
 	// Example: Doña Rosa Cumbayá
@@ -18532,99 +18510,6 @@ type ForeignBuyer struct {
 
 // ForeignBuyerIdentificationType A foreign identification other than a passport.
 type ForeignBuyerIdentificationType string
-
-// HeldDocument defines model for HeldDocument.
-type HeldDocument struct {
-	BusinessID string                    `json:"business_id"`
-	Channel    HeldDocumentChannel       `json:"channel"`
-	CreatedAt  time.Time                 `json:"created_at"`
-	DocumentID nullable.Nullable[string] `json:"document_id"`
-
-	// Environment Always `live`: historical sales were held only in Producción.
-	Environment HeldDocumentEnvironment `json:"environment"`
-
-	// Failure Why issuing it was refused, when it `failed`.
-	Failure nullable.Nullable[HeldDocument_Failure] `json:"failure"`
-	ID      string                                  `json:"id"`
-	Object  HeldDocumentObject                      `json:"object"`
-
-	// Request The request as it was originally submitted.
-	Request map[string]any `json:"request"`
-
-	// Status The recorded state of a historical sale: `held`, `issued` (see `document_id`), `discarded`, or `failed` (see `failure`). New requests at the quota do not create a held sale.
-	Status HeldDocumentStatus `json:"status"`
-
-	// Type The document it issues as: `invoice`, `credit_note`…
-	Type      HeldDocumentType `json:"type"`
-	UpdatedAt time.Time        `json:"updated_at"`
-}
-
-// HeldDocumentChannel defines model for HeldDocument.Channel.
-type HeldDocumentChannel string
-
-// HeldDocumentEnvironment Always `live`: historical sales were held only in Producción.
-type HeldDocumentEnvironment string
-
-// HeldDocumentFailureParams0 defines model for HeldDocument.Failure.Params.0.
-type HeldDocumentFailureParams0 = string
-
-// HeldDocumentFailureParams1 defines model for HeldDocument.Failure.Params.1.
-type HeldDocumentFailureParams1 = float32
-
-// HeldDocumentFailureParams2 defines model for HeldDocument.Failure.Params.2.
-type HeldDocumentFailureParams2 = bool
-
-// HeldDocumentFailureParams3 defines model for HeldDocument.Failure.Params.3.
-type HeldDocumentFailureParams3 = []HeldDocument_Failure_Params_3
-
-// HeldDocumentFailureParams30 defines model for HeldDocument.Failure.Params.3.0.
-type HeldDocumentFailureParams30 = string
-
-// HeldDocumentFailureParams31 defines model for HeldDocument.Failure.Params.3.1.
-type HeldDocumentFailureParams31 = float32
-
-// HeldDocument_Failure_Params_3 defines model for HeldDocument.Failure.Params.3.
-type HeldDocument_Failure_Params_3 struct {
-	union json.RawMessage
-}
-
-// HeldDocument_Failure_Params defines model for HeldDocument.Failure.Params.
-type HeldDocument_Failure_Params struct {
-	union json.RawMessage
-}
-
-// HeldDocument_Failure Why issuing it was refused, when it `failed`.
-type HeldDocument_Failure struct {
-	Code    string `json:"code"`
-	Message string `json:"message"`
-
-	// Params What the message names, by name.
-	Params map[string]HeldDocument_Failure_Params `json:"params"`
-}
-
-// HeldDocumentObject defines model for HeldDocument.Object.
-type HeldDocumentObject string
-
-// HeldDocumentStatus The recorded state of a historical sale: `held`, `issued` (see `document_id`), `discarded`, or `failed` (see `failure`). New requests at the quota do not create a held sale.
-type HeldDocumentStatus string
-
-// HeldDocumentType The document it issues as: `invoice`, `credit_note`…
-type HeldDocumentType string
-
-// HeldDocumentList defines model for HeldDocumentList.
-type HeldDocumentList struct {
-	Data []HeldDocument `json:"data"`
-
-	// NextCursor The next page (older); null if there are no more.
-	NextCursor nullable.Nullable[string] `json:"next_cursor"`
-	Object     HeldDocumentListObject    `json:"object"`
-
-	// PrevCursor The previous page (newer); null on the first.
-	PrevCursor nullable.Nullable[string] `json:"prev_cursor"`
-}
-
-// HeldDocumentListObject defines model for HeldDocumentList.Object.
-type HeldDocumentListObject string
 
 // Import defines model for Import.
 type Import struct {
@@ -20640,6 +20525,9 @@ type Product struct {
 	// Taxes The line's `taxes`: one `iva`, and at most one `ice` and one `irbpnr`.
 	Taxes []Product_Taxes `json:"taxes"`
 
+	// TourismService A qualifying tourism service billed at the holiday rate when the establishment and invoice date permit it.
+	TourismService bool `json:"tourism_service"`
+
 	// TracksStock Whether its stock is kept per establishment: each sale takes from it. An opening count, which a person takes in the console, turns it on.
 	TracksStock bool `json:"tracks_stock"`
 
@@ -20802,7 +20690,8 @@ type ProductCategoryListObject string
 
 // ProductList defines model for ProductList.
 type ProductList struct {
-	Data []Product `json:"data"`
+	Data     []Product    `json:"data"`
+	Fallback *ProductPage `json:"fallback,omitempty"`
 
 	// NextCursor The next page (older); null if there are no more.
 	NextCursor nullable.Nullable[string] `json:"next_cursor"`
@@ -20814,6 +20703,21 @@ type ProductList struct {
 
 // ProductListObject defines model for ProductList.Object.
 type ProductListObject string
+
+// ProductPage defines model for ProductPage.
+type ProductPage struct {
+	Data []Product `json:"data"`
+
+	// NextCursor The next page (older); null if there are no more.
+	NextCursor nullable.Nullable[string] `json:"next_cursor"`
+	Object     ProductPageObject         `json:"object"`
+
+	// PrevCursor The previous page (newer); null on the first.
+	PrevCursor nullable.Nullable[string] `json:"prev_cursor"`
+}
+
+// ProductPageObject defines model for ProductPage.Object.
+type ProductPageObject string
 
 // PurchaseSettlement defines model for PurchaseSettlement.
 type PurchaseSettlement struct {
@@ -20879,11 +20783,12 @@ type PurchaseSettlement struct {
 	Status      PurchaseSettlementStatus `json:"status"`
 
 	// StatusTransitions When the document last reached each status.
-	StatusTransitions PurchaseSettlement_StatusTransitions `json:"status_transitions"`
-	Subtotal          string                               `json:"subtotal"`
-	Supplier          PurchaseSettlement_Supplier          `json:"supplier"`
-	Taxes             []PurchaseSettlement_Taxes           `json:"taxes"`
-	Total             string                               `json:"total"`
+	StatusTransitions PurchaseSettlement_StatusTransitions            `json:"status_transitions"`
+	Subtotal          string                                          `json:"subtotal"`
+	Supplier          PurchaseSettlement_Supplier                     `json:"supplier"`
+	TaxSupport        nullable.Nullable[PurchaseSettlementTaxSupport] `json:"tax_support"`
+	Taxes             []PurchaseSettlement_Taxes                      `json:"taxes"`
+	Total             string                                          `json:"total"`
 
 	// Type The family: `invoice`, `credit_note`, `debit_note`, `withholding`, `delivery_note` or `purchase_settlement`. Every other operation on the document is under its path (`/v1/ec/invoices/{id}/…`).
 	Type      PurchaseSettlementType `json:"type"`
@@ -21152,6 +21057,9 @@ type PurchaseSettlement_Supplier struct {
 	IdentificationType PurchaseSettlementSupplierIdentificationType `json:"identification_type"`
 	Name               string                                       `json:"name"`
 }
+
+// PurchaseSettlementTaxSupport defines model for PurchaseSettlement.TaxSupport.
+type PurchaseSettlementTaxSupport string
 
 // PurchaseSettlementTaxes0 defines model for PurchaseSettlement.Taxes.0.
 type PurchaseSettlementTaxes0 PurchaseSettlement_Taxes_0
@@ -21850,9 +21758,6 @@ type PurchaseSettlementPreviewType string
 type Quota struct {
 	// BiggerPlan The catalogue plan with the next bigger quota, for the same interval, to move to; null on the biggest plan and with unlimited documents, where a plan made to measure is agreed with Fiscalbase.
 	BiggerPlan nullable.Nullable[Quota_BiggerPlan] `json:"bigger_plan"`
-
-	// Held Historical sales still in the `held` state (`GET /v1/ec/held-documents`). A new quota refusal does not queue a sale.
-	Held int `json:"held"`
 
 	// Included The `live` documents the plan allows each calendar month, whatever its interval; null for unlimited documents, which are never refused for a count.
 	Included nullable.Nullable[int] `json:"included"`
@@ -24223,7 +24128,7 @@ type ResubmitCreditNote struct {
 	// Buyer Who receives the credit. Omit it when `modified_document` is an invoice's `document_id`: it is that invoice's buyer.
 	Buyer *ResubmitCreditNote_Buyer `json:"buyer,omitempty"`
 
-	// DeliverTo Where the buyer gets the document. It is kept with the request, a held sale's too, and an authorized document's email goes to `email` as well as to the addresses the document names.
+	// DeliverTo Where the buyer gets the document. It is kept with the request, and an authorized document's email goes to `email` as well as to the addresses the document names.
 	DeliverTo *ResubmitCreditNote_DeliverTo `json:"deliver_to,omitempty"`
 
 	// FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
@@ -24345,7 +24250,7 @@ type ResubmitCreditNote_Buyer struct {
 	union json.RawMessage
 }
 
-// ResubmitCreditNote_DeliverTo Where the buyer gets the document. It is kept with the request, a held sale's too, and an authorized document's email goes to `email` as well as to the addresses the document names.
+// ResubmitCreditNote_DeliverTo Where the buyer gets the document. It is kept with the request, and an authorized document's email goes to `email` as well as to the addresses the document names.
 type ResubmitCreditNote_DeliverTo struct {
 	// Email An address the document is emailed to once the SRI authorizes it, besides the ones it names: a buyer at the counter gives theirs, and an invoice to `consumidor_final` names none.
 	Email *string `json:"email,omitempty"`
@@ -24535,7 +24440,7 @@ type ResubmitDebitNote struct {
 	AdditionalInfo *[]ResubmitDebitNote_AdditionalInfo `json:"additional_info,omitempty"`
 	Buyer          ResubmitDebitNote_Buyer             `json:"buyer"`
 
-	// DeliverTo Where the buyer gets the document. It is kept with the request, a held sale's too, and an authorized document's email goes to `email` as well as to the addresses the document names.
+	// DeliverTo Where the buyer gets the document. It is kept with the request, and an authorized document's email goes to `email` as well as to the addresses the document names.
 	DeliverTo *ResubmitDebitNote_DeliverTo `json:"deliver_to,omitempty"`
 
 	// FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
@@ -24653,7 +24558,7 @@ type ResubmitDebitNote_Buyer struct {
 	union json.RawMessage
 }
 
-// ResubmitDebitNote_DeliverTo Where the buyer gets the document. It is kept with the request, a held sale's too, and an authorized document's email goes to `email` as well as to the addresses the document names.
+// ResubmitDebitNote_DeliverTo Where the buyer gets the document. It is kept with the request, and an authorized document's email goes to `email` as well as to the addresses the document names.
 type ResubmitDebitNote_DeliverTo struct {
 	// Email An address the document is emailed to once the SRI authorizes it, besides the ones it names: a buyer at the counter gives theirs, and an invoice to `consumidor_final` names none.
 	Email *string `json:"email,omitempty"`
@@ -24850,7 +24755,7 @@ type ResubmitDeliveryNote struct {
 	AdditionalInfo *[]ResubmitDeliveryNote_AdditionalInfo `json:"additional_info,omitempty"`
 	Carrier        ResubmitDeliveryNote_Carrier           `json:"carrier"`
 
-	// DeliverTo Where the buyer gets the document. It is kept with the request, a held sale's too, and an authorized document's email goes to `email` as well as to the addresses the document names.
+	// DeliverTo Where the buyer gets the document. It is kept with the request, and an authorized document's email goes to `email` as well as to the addresses the document names.
 	DeliverTo *ResubmitDeliveryNote_DeliverTo `json:"deliver_to,omitempty"`
 
 	// FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
@@ -24920,7 +24825,7 @@ type ResubmitDeliveryNote_Carrier struct {
 	union json.RawMessage
 }
 
-// ResubmitDeliveryNote_DeliverTo Where the buyer gets the document. It is kept with the request, a held sale's too, and an authorized document's email goes to `email` as well as to the addresses the document names.
+// ResubmitDeliveryNote_DeliverTo Where the buyer gets the document. It is kept with the request, and an authorized document's email goes to `email` as well as to the addresses the document names.
 type ResubmitDeliveryNote_DeliverTo struct {
 	// Email An address the document is emailed to once the SRI authorizes it, besides the ones it names: a buyer at the counter gives theirs, and an invoice to `consumidor_final` names none.
 	Email *string `json:"email,omitempty"`
@@ -25084,12 +24989,15 @@ type ResubmitInvoice struct {
 	//
 	// Free fields the PDF prints (`campoAdicional`), such as a purchase order or a delivery address: each a `name` and a `value` of up to 300 characters, no name repeated. A document holds 15 in all, and Fiscalbase writes some of them after yours: `Email`, the counterparty's email, on every document but a delivery note (a `consumidor_final` buyer's is the fixed address); `Gran Contribuyente`, the business's resolution when it declared one, on invoices, purchase settlements and credit and debit notes (annex 24); and `RUC Proveedor`, the RUC of Fiscalbase as the invoicing system's provider (annex 26), on every document. So an invoice takes 13 of yours, 12 from a gran contribuyente, and a delivery note 14. One of those names in yours is `additional_info_reserved_name`, and a list that doesn't fit beside them, `additional_info_overflow`, which says how many fit.
 	AdditionalInfo *[]ResubmitInvoice_AdditionalInfo `json:"additional_info,omitempty"`
-	Buyer          InvoiceBuyer                      `json:"buyer"`
+
+	// AllowNegativeStock Sell even what the establishment doesn't hold, when the business refuses a sale its stock can't cover (`block`). Only a key with full permission, or a person whose role adjusts inventory. Without it, such a sale is `409 insufficient_stock` before a number is taken.
+	AllowNegativeStock *bool        `json:"allow_negative_stock,omitempty"`
+	Buyer              InvoiceBuyer `json:"buyer"`
 
 	// CollectLater Track this invoice as owed although it is paid at once: its whole total is due on its issue date, and `receivable` follows what is collected. The document sent to the SRI doesn't change. An invoice with a payment `term` is tracked by its terms, with or without it. Refused for `consumidor_final` (`422 credit_requires_buyer`).
 	CollectLater *bool `json:"collect_later,omitempty"`
 
-	// DeliverTo Where the buyer gets the document. It is kept with the request, a held sale's too, and an authorized document's email goes to `email` as well as to the addresses the document names.
+	// DeliverTo Where the buyer gets the document. It is kept with the request, and an authorized document's email goes to `email` as well as to the addresses the document names.
 	DeliverTo *ResubmitInvoice_DeliverTo `json:"deliver_to,omitempty"`
 
 	// DeliveryNoteNumber Number of the delivery note that accompanies the goods (`guiaRemision`).
@@ -25152,7 +25060,7 @@ type ResubmitInvoice_AdditionalInfo struct {
 	Value string `json:"value"`
 }
 
-// ResubmitInvoice_DeliverTo Where the buyer gets the document. It is kept with the request, a held sale's too, and an authorized document's email goes to `email` as well as to the addresses the document names.
+// ResubmitInvoice_DeliverTo Where the buyer gets the document. It is kept with the request, and an authorized document's email goes to `email` as well as to the addresses the document names.
 type ResubmitInvoice_DeliverTo struct {
 	// Email An address the document is emailed to once the SRI authorizes it, besides the ones it names: a buyer at the counter gives theirs, and an invoice to `consumidor_final` names none.
 	Email *string `json:"email,omitempty"`
@@ -25627,7 +25535,7 @@ type ResubmitPurchaseSettlement struct {
 	// Free fields the PDF prints (`campoAdicional`), such as a purchase order or a delivery address: each a `name` and a `value` of up to 300 characters, no name repeated. A document holds 15 in all, and Fiscalbase writes some of them after yours: `Email`, the counterparty's email, on every document but a delivery note (a `consumidor_final` buyer's is the fixed address); `Gran Contribuyente`, the business's resolution when it declared one, on invoices, purchase settlements and credit and debit notes (annex 24); and `RUC Proveedor`, the RUC of Fiscalbase as the invoicing system's provider (annex 26), on every document. So an invoice takes 13 of yours, 12 from a gran contribuyente, and a delivery note 14. One of those names in yours is `additional_info_reserved_name`, and a list that doesn't fit beside them, `additional_info_overflow`, which says how many fit.
 	AdditionalInfo *[]ResubmitPurchaseSettlement_AdditionalInfo `json:"additional_info,omitempty"`
 
-	// DeliverTo Where the buyer gets the document. It is kept with the request, a held sale's too, and an authorized document's email goes to `email` as well as to the addresses the document names.
+	// DeliverTo Where the buyer gets the document. It is kept with the request, and an authorized document's email goes to `email` as well as to the addresses the document names.
 	DeliverTo *ResubmitPurchaseSettlement_DeliverTo `json:"deliver_to,omitempty"`
 
 	// FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
@@ -25667,7 +25575,7 @@ type ResubmitPurchaseSettlement_AdditionalInfo struct {
 	Value string `json:"value"`
 }
 
-// ResubmitPurchaseSettlement_DeliverTo Where the buyer gets the document. It is kept with the request, a held sale's too, and an authorized document's email goes to `email` as well as to the addresses the document names.
+// ResubmitPurchaseSettlement_DeliverTo Where the buyer gets the document. It is kept with the request, and an authorized document's email goes to `email` as well as to the addresses the document names.
 type ResubmitPurchaseSettlement_DeliverTo struct {
 	// Email An address the document is emailed to once the SRI authorizes it, besides the ones it names: a buyer at the counter gives theirs, and an invoice to `consumidor_final` names none.
 	Email *string `json:"email,omitempty"`
@@ -26178,7 +26086,7 @@ type ResubmitWithholding struct {
 	// Free fields the PDF prints (`campoAdicional`), such as a purchase order or a delivery address: each a `name` and a `value` of up to 300 characters, no name repeated. A document holds 15 in all, and Fiscalbase writes some of them after yours: `Email`, the counterparty's email, on every document but a delivery note (a `consumidor_final` buyer's is the fixed address); `Gran Contribuyente`, the business's resolution when it declared one, on invoices, purchase settlements and credit and debit notes (annex 24); and `RUC Proveedor`, the RUC of Fiscalbase as the invoicing system's provider (annex 26), on every document. So an invoice takes 13 of yours, 12 from a gran contribuyente, and a delivery note 14. One of those names in yours is `additional_info_reserved_name`, and a list that doesn't fit beside them, `additional_info_overflow`, which says how many fit.
 	AdditionalInfo *[]ResubmitWithholding_AdditionalInfo `json:"additional_info,omitempty"`
 
-	// DeliverTo Where the buyer gets the document. It is kept with the request, a held sale's too, and an authorized document's email goes to `email` as well as to the addresses the document names.
+	// DeliverTo Where the buyer gets the document. It is kept with the request, and an authorized document's email goes to `email` as well as to the addresses the document names.
 	DeliverTo *ResubmitWithholding_DeliverTo `json:"deliver_to,omitempty"`
 
 	// FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
@@ -26207,7 +26115,7 @@ type ResubmitWithholding_AdditionalInfo struct {
 	Value string `json:"value"`
 }
 
-// ResubmitWithholding_DeliverTo Where the buyer gets the document. It is kept with the request, a held sale's too, and an authorized document's email goes to `email` as well as to the addresses the document names.
+// ResubmitWithholding_DeliverTo Where the buyer gets the document. It is kept with the request, and an authorized document's email goes to `email` as well as to the addresses the document names.
 type ResubmitWithholding_DeliverTo struct {
 	// Email An address the document is emailed to once the SRI authorizes it, besides the ones it names: a buyer at the counter gives theirs, and an invoice to `consumidor_final` names none.
 	Email *string `json:"email,omitempty"`
@@ -27178,6 +27086,9 @@ type ReturnableLine struct {
 	// LineIndex Its position among the invoice's `lines`, from 0.
 	LineIndex int `json:"line_index"`
 
+	// ProductID The catalog product named by the original invoice line, when recorded.
+	ProductID nullable.Nullable[string] `json:"product_id"`
+
 	// QuantityLeft `quantity_sold` less `quantity_returned`.
 	QuantityLeft string `json:"quantity_left"`
 
@@ -27709,8 +27620,9 @@ type SRIInvoice struct {
 
 // SRIInvoice_Authorization defines model for SRIInvoice.Authorization.
 type SRIInvoice_Authorization struct {
-	AuthorizedAt time.Time `json:"authorized_at"`
-	Number       string    `json:"number"`
+	// AuthorizedAt Null when the stored XML has no authorization time.
+	AuthorizedAt nullable.Nullable[time.Time] `json:"authorized_at"`
+	Number       string                       `json:"number"`
 }
 
 // SRIInvoiceBuyerIdentificationType defines model for SRIInvoice.Buyer.IdentificationType.
@@ -27962,7 +27874,7 @@ type StockMovement struct {
 	EstablishmentID string `json:"establishment_id"`
 	ID              string `json:"id"`
 
-	// Kind `opening`: a count stated the shelf. `sale`: a factura took it, as it was issued. `sale_correction`: a correction changed its lines. `sale_reversal`: an annulment, or a held sale discarded or failed, put it back. `return` and `return_reversal`: a nota de crédito put it back, or its annulment took it again. `adjustment`: a person, with a `reason`. `transfer_dispatch`: an internal delivery note moved goods out. `transfer_receipt`: the destination confirmed what arrived. `transfer_reversal`: the delivery note was annulled.
+	// Kind `opening`: a count stated the shelf. `sale`: a factura took it, as it was issued. `sale_correction`: a correction changed its lines. `sale_reversal`: an annulment put it back. `return` and `return_reversal`: a nota de crédito put it back, or its annulment took it again. `adjustment`: a person, with a `reason`. `transfer_dispatch`: an internal delivery note moved goods out. `transfer_receipt`: the destination confirmed what arrived. `transfer_reversal`: the delivery note was annulled.
 	Kind   StockMovementKind   `json:"kind"`
 	Object StockMovementObject `json:"object"`
 
@@ -27978,14 +27890,14 @@ type StockMovement struct {
 	// Reason An adjustment's reason; `null` for every other kind.
 	Reason nullable.Nullable[StockMovementReason] `json:"reason"`
 
-	// Source What moved it: a `document` (a factura, credit note or delivery note, `GET /v1/ec/documents/{id}`), a `held_document` (a historical held sale) or an `adjustment`.
+	// Source What moved it: a `document` (a factura, credit note or delivery note, `GET /v1/ec/documents/{id}`) or an `adjustment`.
 	Source StockMovement_Source `json:"source"`
 
 	// UpdatedAt A movement is never changed: its `created_at`.
 	UpdatedAt time.Time `json:"updated_at"`
 }
 
-// StockMovementKind `opening`: a count stated the shelf. `sale`: a factura took it, as it was issued. `sale_correction`: a correction changed its lines. `sale_reversal`: an annulment, or a held sale discarded or failed, put it back. `return` and `return_reversal`: a nota de crédito put it back, or its annulment took it again. `adjustment`: a person, with a `reason`. `transfer_dispatch`: an internal delivery note moved goods out. `transfer_receipt`: the destination confirmed what arrived. `transfer_reversal`: the delivery note was annulled.
+// StockMovementKind `opening`: a count stated the shelf. `sale`: a factura took it, as it was issued. `sale_correction`: a correction changed its lines. `sale_reversal`: an annulment put it back. `return` and `return_reversal`: a nota de crédito put it back, or its annulment took it again. `adjustment`: a person, with a `reason`. `transfer_dispatch`: an internal delivery note moved goods out. `transfer_receipt`: the destination confirmed what arrived. `transfer_reversal`: the delivery note was annulled.
 type StockMovementKind string
 
 // StockMovementObject defines model for StockMovement.Object.
@@ -28000,7 +27912,7 @@ type StockMovementSourceDocumentType string
 // StockMovementSourceType defines model for StockMovement.Source.Type.
 type StockMovementSourceType string
 
-// StockMovement_Source What moved it: a `document` (a factura, credit note or delivery note, `GET /v1/ec/documents/{id}`), a `held_document` (a historical held sale) or an `adjustment`.
+// StockMovement_Source What moved it: a `document` (a factura, credit note or delivery note, `GET /v1/ec/documents/{id}`) or an `adjustment`.
 type StockMovement_Source struct {
 	// DocumentType When the source is a document: what it is.
 	DocumentType nullable.Nullable[StockMovementSourceDocumentType] `json:"document_type"`
@@ -28307,6 +28219,9 @@ type UpdateContact struct {
 type UpdateDraft struct {
 	// Document The body `POST /v1/ec/{resource}` takes for the draft's `type`, complete or not: any field may be missing, and the rules that join fields wait until it is issued. What no body could hold is refused at once (`422` at `document.<path>`): a field the body doesn't know, a value of the wrong kind or outside its closed set, or a row (a tax, a withholding) that doesn't say which kind it is. It replaces the draft's document whole.
 	Document map[string]any `json:"document"`
+
+	// ExpectedUpdatedAt The updated_at of the draft you read. A different revision returns 409 draft_changed.
+	ExpectedUpdatedAt *time.Time `json:"expected_updated_at,omitempty"`
 }
 
 // UpdateProduct defines model for UpdateProduct.
@@ -28349,6 +28264,9 @@ type UpdateProduct struct {
 
 	// Taxes The line's taxes by `type`: one `iva`, and at most one `ice` and one `irbpnr`.
 	Taxes *[]UpdateProduct_Taxes `json:"taxes,omitempty"`
+
+	// TourismService Marks a qualifying tourism service with a regular catalog rate of iva_15. The console applies holiday IVA according to the issuing establishment and invoice date.
+	TourismService *bool `json:"tourism_service,omitempty"`
 
 	// TracksStock Whether its stock is kept per establishment: each sale takes from it, and the business's inventory lists it. Only a product sold by `unit` or `weight`, and only once the business keeps its inventory.
 	TracksStock *bool `json:"tracks_stock,omitempty"`
@@ -28488,7 +28406,7 @@ type UpdateWebhookEndpoint struct {
 	URL      *string                        `json:"url,omitempty"`
 }
 
-// UpdateWebhookEndpointEvents One of `invoice.authorized`, `invoice.returned`, `invoice.not_authorized`, `invoice.annulled`, `credit_note.authorized`, `credit_note.returned`, `credit_note.not_authorized`, `credit_note.annulled`, `debit_note.authorized`, `debit_note.returned`, `debit_note.not_authorized`, `debit_note.annulled`, `withholding.authorized`, `withholding.returned`, `withholding.not_authorized`, `withholding.annulled`, `delivery_note.authorized`, `delivery_note.returned`, `delivery_note.not_authorized`, `delivery_note.annulled`, `purchase_settlement.authorized`, `purchase_settlement.returned`, `purchase_settlement.not_authorized`, `purchase_settlement.annulled`, `import.completed`, `import.failed`, `received_document.created`, `received_document.updated`, `series.created`, `series.gap_detected`, `series.duplicate_detected`, `series.collision_detected`, `series.gap_settled`, `series.updated`, `stock_level.fell_low`, `stock_level.ran_out`, `business.issuing_changed`, `contact.email_bounced`, `collection.recorded`, `collection.voided`, `invoice.withholding_applied`, `invoice.withholding_removed`, `invoice.collected`, `invoice.fell_overdue`, `held_document.issued`, `held_document.failed`, `quote.created`, `quote.updated`, `quote.sent`, `quote.accepted`, `quote.expired`, `quote.converted`, `quote.deleted`, or `*` for all events, including future ones. A `test` endpoint can't listen for a received document's events (`422 event_not_in_test`): `test` keeps no received documents. Each event's payload is in the document's `webhooks`.
+// UpdateWebhookEndpointEvents One of `invoice.authorized`, `invoice.returned`, `invoice.not_authorized`, `invoice.annulled`, `credit_note.authorized`, `credit_note.returned`, `credit_note.not_authorized`, `credit_note.annulled`, `debit_note.authorized`, `debit_note.returned`, `debit_note.not_authorized`, `debit_note.annulled`, `withholding.authorized`, `withholding.returned`, `withholding.not_authorized`, `withholding.annulled`, `delivery_note.authorized`, `delivery_note.returned`, `delivery_note.not_authorized`, `delivery_note.annulled`, `purchase_settlement.authorized`, `purchase_settlement.returned`, `purchase_settlement.not_authorized`, `purchase_settlement.annulled`, `import.completed`, `import.failed`, `received_document.created`, `received_document.updated`, `series.created`, `series.gap_detected`, `series.duplicate_detected`, `series.collision_detected`, `series.gap_settled`, `series.updated`, `stock_level.fell_low`, `stock_level.ran_out`, `business.issuing_changed`, `contact.email_bounced`, `collection.recorded`, `collection.voided`, `invoice.withholding_applied`, `invoice.withholding_removed`, `invoice.collected`, `invoice.fell_overdue`, `quote.created`, `quote.updated`, `quote.sent`, `quote.accepted`, `quote.expired`, `quote.converted`, `quote.deleted`, or `*` for all events, including future ones. A `test` endpoint can't listen for a received document's events (`422 event_not_in_test`): `test` keeps no received documents. Each event's payload is in the document's `webhooks`.
 type UpdateWebhookEndpointEvents string
 
 // Usage defines model for Usage.
@@ -28562,7 +28480,7 @@ type WebhookAttempt struct {
 	At         time.Time `json:"at"`
 	DurationMs int       `json:"duration_ms"`
 
-	// Error Why there was no response: `timeout` (15 seconds), `connection`, `forbidden_address` (the URL points to an address that is not public) or `endpoint_disabled`.
+	// Error An `unconfirmed` attempt has no recorded outcome yet. Other reasons include `timeout` (15 seconds), `connection`, `forbidden_address` (the URL points to an address that is not public) and `endpoint_disabled`.
 	Error nullable.Nullable[string] `json:"error"`
 
 	// StatusCode What your endpoint responded; null if it did not respond.
@@ -28646,7 +28564,7 @@ type WebhookEndpoint struct {
 // WebhookEndpointEnvironment defines model for WebhookEndpoint.Environment.
 type WebhookEndpointEnvironment string
 
-// WebhookEndpointEvents One of `invoice.authorized`, `invoice.returned`, `invoice.not_authorized`, `invoice.annulled`, `credit_note.authorized`, `credit_note.returned`, `credit_note.not_authorized`, `credit_note.annulled`, `debit_note.authorized`, `debit_note.returned`, `debit_note.not_authorized`, `debit_note.annulled`, `withholding.authorized`, `withholding.returned`, `withholding.not_authorized`, `withholding.annulled`, `delivery_note.authorized`, `delivery_note.returned`, `delivery_note.not_authorized`, `delivery_note.annulled`, `purchase_settlement.authorized`, `purchase_settlement.returned`, `purchase_settlement.not_authorized`, `purchase_settlement.annulled`, `import.completed`, `import.failed`, `received_document.created`, `received_document.updated`, `series.created`, `series.gap_detected`, `series.duplicate_detected`, `series.collision_detected`, `series.gap_settled`, `series.updated`, `stock_level.fell_low`, `stock_level.ran_out`, `business.issuing_changed`, `contact.email_bounced`, `collection.recorded`, `collection.voided`, `invoice.withholding_applied`, `invoice.withholding_removed`, `invoice.collected`, `invoice.fell_overdue`, `held_document.issued`, `held_document.failed`, `quote.created`, `quote.updated`, `quote.sent`, `quote.accepted`, `quote.expired`, `quote.converted`, `quote.deleted`, or `*` for all events, including future ones. A `test` endpoint can't listen for a received document's events (`422 event_not_in_test`): `test` keeps no received documents. Each event's payload is in the document's `webhooks`.
+// WebhookEndpointEvents One of `invoice.authorized`, `invoice.returned`, `invoice.not_authorized`, `invoice.annulled`, `credit_note.authorized`, `credit_note.returned`, `credit_note.not_authorized`, `credit_note.annulled`, `debit_note.authorized`, `debit_note.returned`, `debit_note.not_authorized`, `debit_note.annulled`, `withholding.authorized`, `withholding.returned`, `withholding.not_authorized`, `withholding.annulled`, `delivery_note.authorized`, `delivery_note.returned`, `delivery_note.not_authorized`, `delivery_note.annulled`, `purchase_settlement.authorized`, `purchase_settlement.returned`, `purchase_settlement.not_authorized`, `purchase_settlement.annulled`, `import.completed`, `import.failed`, `received_document.created`, `received_document.updated`, `series.created`, `series.gap_detected`, `series.duplicate_detected`, `series.collision_detected`, `series.gap_settled`, `series.updated`, `stock_level.fell_low`, `stock_level.ran_out`, `business.issuing_changed`, `contact.email_bounced`, `collection.recorded`, `collection.voided`, `invoice.withholding_applied`, `invoice.withholding_removed`, `invoice.collected`, `invoice.fell_overdue`, `quote.created`, `quote.updated`, `quote.sent`, `quote.accepted`, `quote.expired`, `quote.converted`, `quote.deleted`, or `*` for all events, including future ones. A `test` endpoint can't listen for a received document's events (`422 event_not_in_test`): `test` keeps no received documents. Each event's payload is in the document's `webhooks`.
 type WebhookEndpointEvents string
 
 // WebhookEndpointObject defines model for WebhookEndpoint.Object.
@@ -30820,7 +30738,7 @@ type WithholdingSuggestionRequest struct {
 	// Kind What was bought, which decides the renta code and the IVA percent: `goods` (renta 312, IVA 30 %, or 10 % from a special taxpayer), `services` (renta 3440, "other withholdings at 3 %", for a service no specific code covers: labour, advertising, transport and rent have their own in `GET /v1/ec/catalogs/renta_withholdings`; IVA 70 %, or 20 % from a special taxpayer) or `professional_services` (fees: renta 303 and IVA 100 % from a natural person, renta 303A and the services IVA from a company). A RIMPE emprendedor supplier is withheld renta 343 (1 %) whatever was bought. A supplier abroad is not suggested for: its payment takes a non-resident code (500 to 525) with `foreign_payment`.
 	Kind WithholdingSuggestionRequestKind `json:"kind"`
 
-	// ReceivedDocumentID The supplier's invoice, as one of your key's business's received documents (`GET /v1/ec/received-documents/{id}`): it is read from what was kept, without asking the SRI again, so it works after the SRI stops answering for it. It needs its XML (`xml_status` `available`).
+	// ReceivedDocumentID The supplier's invoice, as one of your key's business's received documents (`GET /v1/ec/received-documents/{id}`): it is read from what was kept, without asking the SRI again, so it works after the SRI stops answering for it. It needs its XML (`xml_status` `available`). If payments using current methods cover less than the invoice total, set `payment_method` on the received document for the balance.
 	ReceivedDocumentID *string `json:"received_document_id,omitempty"`
 
 	// SupplierIdentification Required with `invoice`, beside it at the top level of the request: the RUC or `cedula` of whoever issued the invoice, whom the SRI is asked about (`sandbox` knows `1790012345001` without asking). Whether they are a special taxpayer, their regime and whether they are a natural person decide the percents, so nothing is suggested without it. With `access_key` the invoice names its issuer.
@@ -31297,6 +31215,12 @@ type EcCreateDraftParams struct {
 	IdempotencyKey *string `json:"idempotency-key,omitempty"`
 }
 
+// EcDeleteDraftParams defines parameters for EcDeleteDraft.
+type EcDeleteDraftParams struct {
+	// ExpectedUpdatedAt The updated_at of the draft you read. A different revision returns 409 draft_changed.
+	ExpectedUpdatedAt *time.Time `form:"expected_updated_at,omitempty" json:"expected_updated_at,omitempty"`
+}
+
 // EcIssueDraftParams defines parameters for EcIssueDraft.
 type EcIssueDraftParams struct {
 	// PreviewID The `preview_id` of `POST /v1/ec/{resource}/preview` for the draft's document: if it isn't the document previewed, or the preview is from an earlier day, nothing is issued and the answer is `409 preview_mismatch`.
@@ -31362,33 +31286,6 @@ type EcListEstablishmentsParams struct {
 
 	// Code Only the establishment with these three digits, as the SRI numbers it.
 	Code *string `form:"code,omitempty" json:"code,omitempty"`
-}
-
-// EcListHeldDocumentsParams defines parameters for EcListHeldDocuments.
-type EcListHeldDocumentsParams struct {
-	// Limit How many per page, from 1 to 100.
-	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
-
-	// Cursor The `next_cursor` or `prev_cursor` of a previous response. Without a cursor, the first page.
-	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
-
-	// CreatedAtGte Only what was created at or after this moment, ISO 8601 with its offset.
-	CreatedAtGte *time.Time `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
-
-	// CreatedAtLte Only what was created at or before this moment, ISO 8601 with its offset.
-	CreatedAtLte *time.Time `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
-
-	// UpdatedAtGte Only what last changed at or after this moment, ISO 8601 with its offset: poll with the time of your last read to get what changed since.
-	UpdatedAtGte *time.Time `form:"updated_at[gte],omitempty" json:"updated_at[gte],omitempty"`
-
-	// UpdatedAtLte Only what last changed at or before this moment, ISO 8601 with its offset.
-	UpdatedAtLte *time.Time `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
-}
-
-// EcDiscardHeldDocumentParams defines parameters for EcDiscardHeldDocument.
-type EcDiscardHeldDocumentParams struct {
-	// IdempotencyKey Send the same key to retry safely: a repeat of the same request answers what the first answered, without doing it again. Keys are scoped to the business the call acts for and its environment; the same key with another request is `409 idempotency_key_reused`.
-	IdempotencyKey *string `json:"idempotency-key,omitempty"`
 }
 
 // EcListImportsParams defines parameters for EcListImports.
@@ -31530,6 +31427,9 @@ type EcListProductsParams struct {
 	// Favorite `true`: only the favourites. `false`: only those that aren't.
 	Favorite *EcListProductsParamsFavorite `form:"favorite,omitempty" json:"favorite,omitempty"`
 
+	// Fallback On an empty first page of favorites, include the first page with the same filters except favorite as fallback.
+	Fallback *EcListProductsParamsFallback `form:"fallback,omitempty" json:"fallback,omitempty"`
+
 	// Archived `true`: only the archived products. Without it, or `false`, only those for sale.
 	Archived *EcListProductsParamsArchived `form:"archived,omitempty" json:"archived,omitempty"`
 
@@ -31548,6 +31448,9 @@ type EcListProductsParams struct {
 
 // EcListProductsParamsFavorite defines parameters for EcListProducts.
 type EcListProductsParamsFavorite string
+
+// EcListProductsParamsFallback defines parameters for EcListProducts.
+type EcListProductsParamsFallback string
 
 // EcListProductsParamsArchived defines parameters for EcListProducts.
 type EcListProductsParamsArchived string
@@ -31583,6 +31486,14 @@ type EcResubmitPurchaseSettlementParams struct {
 	// IdempotencyKey Required. Without it a retry could number another document or reach the SRI again. A retry with the same key and body answers the first answer instead; the same key with another body is `409 idempotency_key_reused`.
 	IdempotencyKey string `json:"idempotency-key"`
 }
+
+// EcSetSettlementTaxSupportJSONBody defines body for EcSetSettlementTaxSupport for application/json ContentType.
+type EcSetSettlementTaxSupportJSONBody struct {
+	TaxSupport nullable.Nullable[EcSetSettlementTaxSupportJSONBodyTaxSupport] `json:"tax_support"`
+}
+
+// EcSetSettlementTaxSupportJSONBodyTaxSupport defines model for EcSetSettlementTaxSupportJSONBody.TaxSupport.
+type EcSetSettlementTaxSupportJSONBodyTaxSupport string
 
 // EcListQuotesParams defines parameters for EcListQuotes.
 type EcListQuotesParams struct {
@@ -31846,7 +31757,7 @@ type EcListStockMovementsParams struct {
 	EstablishmentID *string                         `form:"establishment_id,omitempty" json:"establishment_id,omitempty"`
 	Kind            *EcListStockMovementsParamsKind `form:"kind,omitempty" json:"kind,omitempty"`
 
-	// SourceID Only what one document, held sale or adjustment moved.
+	// SourceID Only what one document or adjustment moved.
 	SourceID *string `form:"source_id,omitempty" json:"source_id,omitempty"`
 }
 
@@ -31884,7 +31795,7 @@ type StreamEventsParams struct {
 	// Cursor The `id` of an event to start after, for a client that can't send `Last-Event-ID`: the cursor the stream's messages carry as their `id`.
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 
-	// Types Only these event types, separated by commas, such as `invoice.authorized,invoice.returned`; every type when left out. One of `invoice.authorized`, `invoice.returned`, `invoice.not_authorized`, `invoice.annulled`, `credit_note.authorized`, `credit_note.returned`, `credit_note.not_authorized`, `credit_note.annulled`, `debit_note.authorized`, `debit_note.returned`, `debit_note.not_authorized`, `debit_note.annulled`, `withholding.authorized`, `withholding.returned`, `withholding.not_authorized`, `withholding.annulled`, `delivery_note.authorized`, `delivery_note.returned`, `delivery_note.not_authorized`, `delivery_note.annulled`, `purchase_settlement.authorized`, `purchase_settlement.returned`, `purchase_settlement.not_authorized`, `purchase_settlement.annulled`, `import.completed`, `import.failed`, `received_document.created`, `received_document.updated`, `series.created`, `series.gap_detected`, `series.duplicate_detected`, `series.collision_detected`, `series.gap_settled`, `series.updated`, `stock_level.fell_low`, `stock_level.ran_out`, `business.issuing_changed`, `contact.email_bounced`, `collection.recorded`, `collection.voided`, `invoice.withholding_applied`, `invoice.withholding_removed`, `invoice.collected`, `invoice.fell_overdue`, `held_document.issued`, `held_document.failed`, `quote.created`, `quote.updated`, `quote.sent`, `quote.accepted`, `quote.expired`, `quote.converted`, `quote.deleted`. A `test` key can't ask for a received document's events (`422 event_not_in_test`): `test` keeps no received documents.
+	// Types Only these event types, separated by commas, such as `invoice.authorized,invoice.returned`; every type when left out. One of `invoice.authorized`, `invoice.returned`, `invoice.not_authorized`, `invoice.annulled`, `credit_note.authorized`, `credit_note.returned`, `credit_note.not_authorized`, `credit_note.annulled`, `debit_note.authorized`, `debit_note.returned`, `debit_note.not_authorized`, `debit_note.annulled`, `withholding.authorized`, `withholding.returned`, `withholding.not_authorized`, `withholding.annulled`, `delivery_note.authorized`, `delivery_note.returned`, `delivery_note.not_authorized`, `delivery_note.annulled`, `purchase_settlement.authorized`, `purchase_settlement.returned`, `purchase_settlement.not_authorized`, `purchase_settlement.annulled`, `import.completed`, `import.failed`, `received_document.created`, `received_document.updated`, `series.created`, `series.gap_detected`, `series.duplicate_detected`, `series.collision_detected`, `series.gap_settled`, `series.updated`, `stock_level.fell_low`, `stock_level.ran_out`, `business.issuing_changed`, `contact.email_bounced`, `collection.recorded`, `collection.voided`, `invoice.withholding_applied`, `invoice.withholding_removed`, `invoice.collected`, `invoice.fell_overdue`, `quote.created`, `quote.updated`, `quote.sent`, `quote.accepted`, `quote.expired`, `quote.converted`, `quote.deleted`. A `test` key can't ask for a received document's events (`422 event_not_in_test`): `test` keeps no received documents.
 	Types *string `form:"types,omitempty" json:"types,omitempty"`
 
 	// LastEventID The `id` of the last event received: the stream starts after it. It wins over `cursor`.
@@ -31939,7 +31850,7 @@ type ListWebhookDeliveriesParams struct {
 	UpdatedAtLte *time.Time                         `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
 	Status       *ListWebhookDeliveriesParamsStatus `form:"status,omitempty" json:"status,omitempty"`
 
-	// Type Only those of this event type, one of `invoice.authorized`, `invoice.returned`, `invoice.not_authorized`, `invoice.annulled`, `credit_note.authorized`, `credit_note.returned`, `credit_note.not_authorized`, `credit_note.annulled`, `debit_note.authorized`, `debit_note.returned`, `debit_note.not_authorized`, `debit_note.annulled`, `withholding.authorized`, `withholding.returned`, `withholding.not_authorized`, `withholding.annulled`, `delivery_note.authorized`, `delivery_note.returned`, `delivery_note.not_authorized`, `delivery_note.annulled`, `purchase_settlement.authorized`, `purchase_settlement.returned`, `purchase_settlement.not_authorized`, `purchase_settlement.annulled`, `import.completed`, `import.failed`, `received_document.created`, `received_document.updated`, `series.created`, `series.gap_detected`, `series.duplicate_detected`, `series.collision_detected`, `series.gap_settled`, `series.updated`, `stock_level.fell_low`, `stock_level.ran_out`, `business.issuing_changed`, `contact.email_bounced`, `collection.recorded`, `collection.voided`, `invoice.withholding_applied`, `invoice.withholding_removed`, `invoice.collected`, `invoice.fell_overdue`, `held_document.issued`, `held_document.failed`, `quote.created`, `quote.updated`, `quote.sent`, `quote.accepted`, `quote.expired`, `quote.converted`, `quote.deleted`: an unknown one is `422 webhook_event_unknown`, as on the endpoint itself.
+	// Type Only those of this event type, one of `invoice.authorized`, `invoice.returned`, `invoice.not_authorized`, `invoice.annulled`, `credit_note.authorized`, `credit_note.returned`, `credit_note.not_authorized`, `credit_note.annulled`, `debit_note.authorized`, `debit_note.returned`, `debit_note.not_authorized`, `debit_note.annulled`, `withholding.authorized`, `withholding.returned`, `withholding.not_authorized`, `withholding.annulled`, `delivery_note.authorized`, `delivery_note.returned`, `delivery_note.not_authorized`, `delivery_note.annulled`, `purchase_settlement.authorized`, `purchase_settlement.returned`, `purchase_settlement.not_authorized`, `purchase_settlement.annulled`, `import.completed`, `import.failed`, `received_document.created`, `received_document.updated`, `series.created`, `series.gap_detected`, `series.duplicate_detected`, `series.collision_detected`, `series.gap_settled`, `series.updated`, `stock_level.fell_low`, `stock_level.ran_out`, `business.issuing_changed`, `contact.email_bounced`, `collection.recorded`, `collection.voided`, `invoice.withholding_applied`, `invoice.withholding_removed`, `invoice.collected`, `invoice.fell_overdue`, `quote.created`, `quote.updated`, `quote.sent`, `quote.accepted`, `quote.expired`, `quote.converted`, `quote.deleted`: an unknown one is `422 webhook_event_unknown`, as on the endpoint itself.
 	Type *string `form:"type,omitempty" json:"type,omitempty"`
 
 	// ResourceID Only those of events about this resource, the `id` of their `data`: a document, a series, a stock level …
@@ -32350,54 +32261,6 @@ type DeliveryNoteReturnedJSONBodyReplay bool
 
 // DeliveryNoteReturnedJSONBodyType defines model for DeliveryNoteReturnedJSONBody.Type.
 type DeliveryNoteReturnedJSONBodyType string
-
-// HeldDocumentFailedJSONBody defines body for HeldDocumentFailed for application/json ContentType.
-type HeldDocumentFailedJSONBody struct {
-	// APIVersion The version of the API the envelope and its `data` are written in. `/v1` only adds to them; a change that breaks a receiver would come under another version.
-	APIVersion HeldDocumentFailedJSONBodyAPIVersion `json:"api_version"`
-	Data       HeldDocument                         `json:"data"`
-
-	// ID The event's id, also its `webhook-id` header: deduplicate by it.
-	ID string `json:"id"`
-
-	// Replay Present, and true, only on a delivery a replay replayed (`POST /v1/webhook-endpoints/{id}/replay`).
-	Replay    *HeldDocumentFailedJSONBodyReplay `json:"replay,omitempty"`
-	Timestamp time.Time                         `json:"timestamp"`
-	Type      HeldDocumentFailedJSONBodyType    `json:"type"`
-}
-
-// HeldDocumentFailedJSONBodyAPIVersion defines model for HeldDocumentFailedJSONBody.APIVersion.
-type HeldDocumentFailedJSONBodyAPIVersion string
-
-// HeldDocumentFailedJSONBodyReplay defines model for HeldDocumentFailedJSONBody.Replay.
-type HeldDocumentFailedJSONBodyReplay bool
-
-// HeldDocumentFailedJSONBodyType defines model for HeldDocumentFailedJSONBody.Type.
-type HeldDocumentFailedJSONBodyType string
-
-// HeldDocumentIssuedJSONBody defines body for HeldDocumentIssued for application/json ContentType.
-type HeldDocumentIssuedJSONBody struct {
-	// APIVersion The version of the API the envelope and its `data` are written in. `/v1` only adds to them; a change that breaks a receiver would come under another version.
-	APIVersion HeldDocumentIssuedJSONBodyAPIVersion `json:"api_version"`
-	Data       HeldDocument                         `json:"data"`
-
-	// ID The event's id, also its `webhook-id` header: deduplicate by it.
-	ID string `json:"id"`
-
-	// Replay Present, and true, only on a delivery a replay replayed (`POST /v1/webhook-endpoints/{id}/replay`).
-	Replay    *HeldDocumentIssuedJSONBodyReplay `json:"replay,omitempty"`
-	Timestamp time.Time                         `json:"timestamp"`
-	Type      HeldDocumentIssuedJSONBodyType    `json:"type"`
-}
-
-// HeldDocumentIssuedJSONBodyAPIVersion defines model for HeldDocumentIssuedJSONBody.APIVersion.
-type HeldDocumentIssuedJSONBodyAPIVersion string
-
-// HeldDocumentIssuedJSONBodyReplay defines model for HeldDocumentIssuedJSONBody.Replay.
-type HeldDocumentIssuedJSONBodyReplay bool
-
-// HeldDocumentIssuedJSONBodyType defines model for HeldDocumentIssuedJSONBody.Type.
-type HeldDocumentIssuedJSONBodyType string
 
 // ImportCompletedJSONBody defines body for ImportCompleted for application/json ContentType.
 type ImportCompletedJSONBody struct {
@@ -33344,6 +33207,9 @@ type EcPreviewPurchaseSettlementJSONRequestBody = CreatePurchaseSettlement
 // EcResubmitPurchaseSettlementJSONRequestBody defines body for EcResubmitPurchaseSettlement for application/json ContentType.
 type EcResubmitPurchaseSettlementJSONRequestBody = ResubmitPurchaseSettlement
 
+// EcSetSettlementTaxSupportJSONRequestBody defines body for EcSetSettlementTaxSupport for application/json ContentType.
+type EcSetSettlementTaxSupportJSONRequestBody EcSetSettlementTaxSupportJSONBody
+
 // EcCreateQuoteJSONRequestBody defines body for EcCreateQuote for application/json ContentType.
 type EcCreateQuoteJSONRequestBody = CreateQuote
 
@@ -33445,12 +33311,6 @@ type DeliveryNoteNotAuthorizedJSONRequestBody DeliveryNoteNotAuthorizedJSONBody
 
 // DeliveryNoteReturnedJSONRequestBody defines body for DeliveryNoteReturned for application/json ContentType.
 type DeliveryNoteReturnedJSONRequestBody DeliveryNoteReturnedJSONBody
-
-// HeldDocumentFailedJSONRequestBody defines body for HeldDocumentFailed for application/json ContentType.
-type HeldDocumentFailedJSONRequestBody HeldDocumentFailedJSONBody
-
-// HeldDocumentIssuedJSONRequestBody defines body for HeldDocumentIssued for application/json ContentType.
-type HeldDocumentIssuedJSONRequestBody HeldDocumentIssuedJSONBody
 
 // ImportCompletedJSONRequestBody defines body for ImportCompleted for application/json ContentType.
 type ImportCompletedJSONRequestBody ImportCompletedJSONBody
@@ -37161,208 +37021,6 @@ func (t Document) MarshalJSON() ([]byte, error) {
 }
 
 func (t *Document) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsHeldDocumentFailureParams30 returns the union data inside the HeldDocument_Failure_Params_3 as a HeldDocumentFailureParams30
-func (t HeldDocument_Failure_Params_3) AsHeldDocumentFailureParams30() (HeldDocumentFailureParams30, error) {
-	var body HeldDocumentFailureParams30
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromHeldDocumentFailureParams30 overwrites any union data inside the HeldDocument_Failure_Params_3 as the provided HeldDocumentFailureParams30
-func (t *HeldDocument_Failure_Params_3) FromHeldDocumentFailureParams30(v HeldDocumentFailureParams30) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeHeldDocumentFailureParams30 performs a merge with any union data inside the HeldDocument_Failure_Params_3, using the provided HeldDocumentFailureParams30
-func (t *HeldDocument_Failure_Params_3) MergeHeldDocumentFailureParams30(v HeldDocumentFailureParams30) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsHeldDocumentFailureParams31 returns the union data inside the HeldDocument_Failure_Params_3 as a HeldDocumentFailureParams31
-func (t HeldDocument_Failure_Params_3) AsHeldDocumentFailureParams31() (HeldDocumentFailureParams31, error) {
-	var body HeldDocumentFailureParams31
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromHeldDocumentFailureParams31 overwrites any union data inside the HeldDocument_Failure_Params_3 as the provided HeldDocumentFailureParams31
-func (t *HeldDocument_Failure_Params_3) FromHeldDocumentFailureParams31(v HeldDocumentFailureParams31) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeHeldDocumentFailureParams31 performs a merge with any union data inside the HeldDocument_Failure_Params_3, using the provided HeldDocumentFailureParams31
-func (t *HeldDocument_Failure_Params_3) MergeHeldDocumentFailureParams31(v HeldDocumentFailureParams31) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// UnmarshalText sets the union from the text of a path, query, header or cookie
-// parameter, which carries no JSON type.
-// Text that is exactly a JSON number, with nothing around it, is taken as one; anything else is a string.
-func (t *HeldDocument_Failure_Params_3) UnmarshalText(text []byte) error {
-	var value any
-	decoder := json.NewDecoder(bytes.NewReader(text))
-	decoder.UseNumber()
-	if len(bytes.TrimSpace(text)) == len(text) && json.Valid(text) && decoder.Decode(&value) == nil {
-		if number, ok := value.(json.Number); ok {
-			t.union = json.RawMessage(number.String())
-			return nil
-		}
-	}
-	b, err := runtime.JSONMarshal(string(text))
-	if err != nil {
-		return err
-	}
-	t.union = b
-	return nil
-}
-
-// Bind implements runtime.Binder, which binds exploded query parameters; see UnmarshalText.
-func (t *HeldDocument_Failure_Params_3) Bind(src string) error {
-	return t.UnmarshalText([]byte(src))
-}
-
-func (t HeldDocument_Failure_Params_3) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *HeldDocument_Failure_Params_3) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsHeldDocumentFailureParams0 returns the union data inside the HeldDocument_Failure_Params as a HeldDocumentFailureParams0
-func (t HeldDocument_Failure_Params) AsHeldDocumentFailureParams0() (HeldDocumentFailureParams0, error) {
-	var body HeldDocumentFailureParams0
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromHeldDocumentFailureParams0 overwrites any union data inside the HeldDocument_Failure_Params as the provided HeldDocumentFailureParams0
-func (t *HeldDocument_Failure_Params) FromHeldDocumentFailureParams0(v HeldDocumentFailureParams0) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeHeldDocumentFailureParams0 performs a merge with any union data inside the HeldDocument_Failure_Params, using the provided HeldDocumentFailureParams0
-func (t *HeldDocument_Failure_Params) MergeHeldDocumentFailureParams0(v HeldDocumentFailureParams0) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsHeldDocumentFailureParams1 returns the union data inside the HeldDocument_Failure_Params as a HeldDocumentFailureParams1
-func (t HeldDocument_Failure_Params) AsHeldDocumentFailureParams1() (HeldDocumentFailureParams1, error) {
-	var body HeldDocumentFailureParams1
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromHeldDocumentFailureParams1 overwrites any union data inside the HeldDocument_Failure_Params as the provided HeldDocumentFailureParams1
-func (t *HeldDocument_Failure_Params) FromHeldDocumentFailureParams1(v HeldDocumentFailureParams1) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeHeldDocumentFailureParams1 performs a merge with any union data inside the HeldDocument_Failure_Params, using the provided HeldDocumentFailureParams1
-func (t *HeldDocument_Failure_Params) MergeHeldDocumentFailureParams1(v HeldDocumentFailureParams1) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsHeldDocumentFailureParams2 returns the union data inside the HeldDocument_Failure_Params as a HeldDocumentFailureParams2
-func (t HeldDocument_Failure_Params) AsHeldDocumentFailureParams2() (HeldDocumentFailureParams2, error) {
-	var body HeldDocumentFailureParams2
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromHeldDocumentFailureParams2 overwrites any union data inside the HeldDocument_Failure_Params as the provided HeldDocumentFailureParams2
-func (t *HeldDocument_Failure_Params) FromHeldDocumentFailureParams2(v HeldDocumentFailureParams2) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeHeldDocumentFailureParams2 performs a merge with any union data inside the HeldDocument_Failure_Params, using the provided HeldDocumentFailureParams2
-func (t *HeldDocument_Failure_Params) MergeHeldDocumentFailureParams2(v HeldDocumentFailureParams2) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsHeldDocumentFailureParams3 returns the union data inside the HeldDocument_Failure_Params as a HeldDocumentFailureParams3
-func (t HeldDocument_Failure_Params) AsHeldDocumentFailureParams3() (HeldDocumentFailureParams3, error) {
-	var body HeldDocumentFailureParams3
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromHeldDocumentFailureParams3 overwrites any union data inside the HeldDocument_Failure_Params as the provided HeldDocumentFailureParams3
-func (t *HeldDocument_Failure_Params) FromHeldDocumentFailureParams3(v HeldDocumentFailureParams3) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeHeldDocumentFailureParams3 performs a merge with any union data inside the HeldDocument_Failure_Params, using the provided HeldDocumentFailureParams3
-func (t *HeldDocument_Failure_Params) MergeHeldDocumentFailureParams3(v HeldDocumentFailureParams3) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t HeldDocument_Failure_Params) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *HeldDocument_Failure_Params) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -44153,14 +43811,14 @@ type ClientInterface interface {
 
 	// EcGetAts Preview an ATS
 	//
-	// The Anexo Transaccional Simplificado of a period, from what your business issued and received: each section's count and totals, and what the file leaves out and why, document by document. Fiscalbase never files it: download it from `GET /v1/ec/ats/{period}/file` and upload it in SRI en línea. It comes with Pro and A medida, and every Sandbox business may try it: another plan is refused with `403 ats_plan_required`.
+	// Requires access to the whole business. The Anexo Transaccional Simplificado of a period, from what your business issued and received: each section's count and totals, and what the file leaves out and why, document by document. Fiscalbase never files it: download it from `GET /v1/ec/ats/{period}/file` and upload it in SRI en línea. It comes with Pro and A medida, and every Sandbox business may try it: another plan is refused with `403 ats_plan_required`.
 	//
 	// Corresponds with GET /v1/ec/ats/{period} (the `EcGetAts` operationId).
 	EcGetAts(ctx context.Context, period Period, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcDownloadAts Download an ATS
 	//
-	// The ZIP the SRI takes, `ATmmaaaa.zip`, holding the XML (declared ISO-8859-1, valid against the SRI's `ats.xsd`). The documents the preview names as blockers are left out of it. Pro and A medida, and every Sandbox business (`403 ats_plan_required` otherwise).
+	// Requires access to the whole business. The ZIP the SRI takes, `ATmmaaaa.zip`, holding the XML (declared ISO-8859-1, valid against the SRI's `ats.xsd`). The documents the preview names as blockers are left out of it. Pro and A medida, and every Sandbox business (`403 ats_plan_required` otherwise).
 	//
 	// Corresponds with GET /v1/ec/ats/{period}/file (the `EcDownloadAts` operationId).
 	EcDownloadAts(ctx context.Context, period Period, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -44444,7 +44102,7 @@ type ClientInterface interface {
 
 	// EcAnnulDocumentWithBody Record a document's annulment
 	//
-	// Only records an annulment you already made in the SRI's online portal; it does not request it from the SRI. The document goes to `annulled`, keeps its files, leaves your customer's portal and `<type>.annulled` is sent to your webhooks. Only for an `authorized` one, and never for one issued to a `consumidor_final` buyer, which the SRI does not annul.
+	// Only records an annulment you already made in the SRI's online portal; it does not request it from the SRI. The document goes to `annulled`, keeps its files, leaves your customer's portal and `<type>.annulled` is sent to your webhooks. Only for an `authorized` one, and never for one issued to a `consumidor_final` buyer, which the SRI does not annul. For an invoice, any pending, submitted or authorized credit notes must be resolved first.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -44453,7 +44111,7 @@ type ClientInterface interface {
 
 	// EcAnnulDocument Record a document's annulment
 	//
-	// Only records an annulment you already made in the SRI's online portal; it does not request it from the SRI. The document goes to `annulled`, keeps its files, leaves your customer's portal and `<type>.annulled` is sent to your webhooks. Only for an `authorized` one, and never for one issued to a `consumidor_final` buyer, which the SRI does not annul.
+	// Only records an annulment you already made in the SRI's online portal; it does not request it from the SRI. The document goes to `annulled`, keeps its files, leaves your customer's portal and `<type>.annulled` is sent to your webhooks. Only for an `authorized` one, and never for one issued to a `consumidor_final` buyer, which the SRI does not annul. For an invoice, any pending, submitted or authorized credit notes must be resolved first.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -44625,7 +44283,7 @@ type ClientInterface interface {
 	// Discards a draft. Nothing was numbered or sent for it, so nothing else changes.
 	//
 	// Corresponds with DELETE /v1/ec/drafts/{id} (the `EcDeleteDraft` operationId).
-	EcDeleteDraft(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcDeleteDraft(ctx context.Context, id ID, params *EcDeleteDraftParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcGetDraft Get a draft
 	//
@@ -44686,27 +44344,6 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /v1/ec/establishments/{id} (the `EcGetEstablishment` operationId).
 	EcGetEstablishment(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// EcListHeldDocuments List the held sales
-	//
-	// Historical sales saved before quota exhaustion became a hard stop. New quota refusals do not create a sale or schedule an invoice.
-	//
-	// Corresponds with GET /v1/ec/held-documents (the `EcListHeldDocuments` operationId).
-	EcListHeldDocuments(ctx context.Context, params *EcListHeldDocumentsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// EcGetHeldDocument Retrieve a held sale
-	//
-	// One held sale of your key's business in whatever state it is in. Unlike the list, which keeps to those that wait or failed, it also answers one that `issued`, with the `document_id` it became, or was `discarded`.
-	//
-	// Corresponds with GET /v1/ec/held-documents/{id} (the `EcGetHeldDocument` operationId).
-	EcGetHeldDocument(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// EcDiscardHeldDocument Discard a held sale
-	//
-	// Discards a sale that waits or failed: it never issues. New attempts to issue require available quota.
-	//
-	// Corresponds with POST /v1/ec/held-documents/{id}/discard (the `EcDiscardHeldDocument` operationId).
-	EcDiscardHeldDocument(ctx context.Context, id ID, params *EcDiscardHeldDocumentParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcListImports List imports
 	//
@@ -44983,6 +44620,24 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/ec/purchase-settlements/{id}/resubmit (the `EcResubmitPurchaseSettlement` operationId).
 	EcResubmitPurchaseSettlement(ctx context.Context, id ID, params *EcResubmitPurchaseSettlementParams, body EcResubmitPurchaseSettlementJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcSetSettlementTaxSupportWithBody Set a purchase settlement's tax support
+	//
+	// Classify an authorized purchase settlement for the ATS. Send null to use the associated withholding's tax support when available.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v1/ec/purchase-settlements/{id}/tax-support (the `EcSetSettlementTaxSupport` operationId).
+	EcSetSettlementTaxSupportWithBody(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcSetSettlementTaxSupport Set a purchase settlement's tax support
+	//
+	// Classify an authorized purchase settlement for the ATS. Send null to use the associated withholding's tax support when available.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v1/ec/purchase-settlements/{id}/tax-support (the `EcSetSettlementTaxSupport` operationId).
+	EcSetSettlementTaxSupport(ctx context.Context, id ID, body EcSetSettlementTaxSupportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcListQuotes List the quotes
 	//
@@ -45271,7 +44926,7 @@ type ClientInterface interface {
 
 	// EcListStockMovements List the stock's movements
 	//
-	// Every change of stock at the establishments you reach, newest first: what each document, held sale and adjustment moved, with what the establishment held after it. With `product_id`, that product's kardex. Read it by cursor to keep a system of your own in step: there is no event per movement.
+	// Every change of stock at the establishments you reach, newest first: what each document and adjustment moved, with what the establishment held after it. With `product_id`, that product's kardex. Read it by cursor to keep a system of your own in step: there is no event per movement.
 	//
 	// Corresponds with GET /v1/ec/stock-movements (the `EcListStockMovements` operationId).
 	EcListStockMovements(ctx context.Context, params *EcListStockMovementsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -45398,7 +45053,7 @@ type ClientInterface interface {
 
 	// CreateWebhookEndpointWithBody Create a webhook endpoint
 	//
-	// Receives the events of your key's business in its environment by POST, and no other business's, signed according to Standard Webhooks, with retries spaced over about three days. Made by an agent, it answers without its `secret`: the person it acts for rotates the secret in the console to get one.
+	// Receives the events of your key's business in its environment by POST, and no other business's, signed according to Standard Webhooks, with retries spaced over about three days. A person managing endpoints needs access to the whole business. Made by an agent, it answers without its `secret`: the person it acts for rotates the secret in the console to get one.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -45407,7 +45062,7 @@ type ClientInterface interface {
 
 	// CreateWebhookEndpoint Create a webhook endpoint
 	//
-	// Receives the events of your key's business in its environment by POST, and no other business's, signed according to Standard Webhooks, with retries spaced over about three days. Made by an agent, it answers without its `secret`: the person it acts for rotates the secret in the console to get one.
+	// Receives the events of your key's business in its environment by POST, and no other business's, signed according to Standard Webhooks, with retries spaced over about three days. A person managing endpoints needs access to the whole business. Made by an agent, it answers without its `secret`: the person it acts for rotates the secret in the console to get one.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -45506,7 +45161,7 @@ type ClientInterface interface {
 
 // EcGetAts Preview an ATS
 //
-// The Anexo Transaccional Simplificado of a period, from what your business issued and received: each section's count and totals, and what the file leaves out and why, document by document. Fiscalbase never files it: download it from `GET /v1/ec/ats/{period}/file` and upload it in SRI en línea. It comes with Pro and A medida, and every Sandbox business may try it: another plan is refused with `403 ats_plan_required`.
+// Requires access to the whole business. The Anexo Transaccional Simplificado of a period, from what your business issued and received: each section's count and totals, and what the file leaves out and why, document by document. Fiscalbase never files it: download it from `GET /v1/ec/ats/{period}/file` and upload it in SRI en línea. It comes with Pro and A medida, and every Sandbox business may try it: another plan is refused with `403 ats_plan_required`.
 //
 // Corresponds with GET /v1/ec/ats/{period} (the `EcGetAts` operationId).
 func (c *Client) EcGetAts(ctx context.Context, period Period, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45523,7 +45178,7 @@ func (c *Client) EcGetAts(ctx context.Context, period Period, reqEditors ...Requ
 
 // EcDownloadAts Download an ATS
 //
-// The ZIP the SRI takes, `ATmmaaaa.zip`, holding the XML (declared ISO-8859-1, valid against the SRI's `ats.xsd`). The documents the preview names as blockers are left out of it. Pro and A medida, and every Sandbox business (`403 ats_plan_required` otherwise).
+// Requires access to the whole business. The ZIP the SRI takes, `ATmmaaaa.zip`, holding the XML (declared ISO-8859-1, valid against the SRI's `ats.xsd`). The documents the preview names as blockers are left out of it. Pro and A medida, and every Sandbox business (`403 ats_plan_required` otherwise).
 //
 // Corresponds with GET /v1/ec/ats/{period}/file (the `EcDownloadAts` operationId).
 func (c *Client) EcDownloadAts(ctx context.Context, period Period, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46127,7 +45782,7 @@ func (c *Client) EcGetDocument(ctx context.Context, id ID, reqEditors ...Request
 
 // EcAnnulDocumentWithBody Record a document's annulment
 //
-// Only records an annulment you already made in the SRI's online portal; it does not request it from the SRI. The document goes to `annulled`, keeps its files, leaves your customer's portal and `<type>.annulled` is sent to your webhooks. Only for an `authorized` one, and never for one issued to a `consumidor_final` buyer, which the SRI does not annul.
+// Only records an annulment you already made in the SRI's online portal; it does not request it from the SRI. The document goes to `annulled`, keeps its files, leaves your customer's portal and `<type>.annulled` is sent to your webhooks. Only for an `authorized` one, and never for one issued to a `consumidor_final` buyer, which the SRI does not annul. For an invoice, any pending, submitted or authorized credit notes must be resolved first.
 //
 // Takes any type of body and a specified content type.
 //
@@ -46146,7 +45801,7 @@ func (c *Client) EcAnnulDocumentWithBody(ctx context.Context, id ID, params *EcA
 
 // EcAnnulDocument Record a document's annulment
 //
-// Only records an annulment you already made in the SRI's online portal; it does not request it from the SRI. The document goes to `annulled`, keeps its files, leaves your customer's portal and `<type>.annulled` is sent to your webhooks. Only for an `authorized` one, and never for one issued to a `consumidor_final` buyer, which the SRI does not annul.
+// Only records an annulment you already made in the SRI's online portal; it does not request it from the SRI. The document goes to `annulled`, keeps its files, leaves your customer's portal and `<type>.annulled` is sent to your webhooks. Only for an `authorized` one, and never for one issued to a `consumidor_final` buyer, which the SRI does not annul. For an invoice, any pending, submitted or authorized credit notes must be resolved first.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -46528,8 +46183,8 @@ func (c *Client) EcCreateDraft(ctx context.Context, params *EcCreateDraftParams,
 // Discards a draft. Nothing was numbered or sent for it, so nothing else changes.
 //
 // Corresponds with DELETE /v1/ec/drafts/{id} (the `EcDeleteDraft` operationId).
-func (c *Client) EcDeleteDraft(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewEcDeleteDraftRequest(c.Server, id)
+func (c *Client) EcDeleteDraft(ctx context.Context, id ID, params *EcDeleteDraftParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcDeleteDraftRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
 	}
@@ -46670,57 +46325,6 @@ func (c *Client) EcListEstablishments(ctx context.Context, params *EcListEstabli
 // Corresponds with GET /v1/ec/establishments/{id} (the `EcGetEstablishment` operationId).
 func (c *Client) EcGetEstablishment(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcGetEstablishmentRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// EcListHeldDocuments List the held sales
-//
-// Historical sales saved before quota exhaustion became a hard stop. New quota refusals do not create a sale or schedule an invoice.
-//
-// Corresponds with GET /v1/ec/held-documents (the `EcListHeldDocuments` operationId).
-func (c *Client) EcListHeldDocuments(ctx context.Context, params *EcListHeldDocumentsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewEcListHeldDocumentsRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// EcGetHeldDocument Retrieve a held sale
-//
-// One held sale of your key's business in whatever state it is in. Unlike the list, which keeps to those that wait or failed, it also answers one that `issued`, with the `document_id` it became, or was `discarded`.
-//
-// Corresponds with GET /v1/ec/held-documents/{id} (the `EcGetHeldDocument` operationId).
-func (c *Client) EcGetHeldDocument(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewEcGetHeldDocumentRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// EcDiscardHeldDocument Discard a held sale
-//
-// Discards a sale that waits or failed: it never issues. New attempts to issue require available quota.
-//
-// Corresponds with POST /v1/ec/held-documents/{id}/discard (the `EcDiscardHeldDocument` operationId).
-func (c *Client) EcDiscardHeldDocument(ctx context.Context, id ID, params *EcDiscardHeldDocumentParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewEcDiscardHeldDocumentRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
 	}
@@ -47317,6 +46921,44 @@ func (c *Client) EcResubmitPurchaseSettlementWithBody(ctx context.Context, id ID
 // Corresponds with POST /v1/ec/purchase-settlements/{id}/resubmit (the `EcResubmitPurchaseSettlement` operationId).
 func (c *Client) EcResubmitPurchaseSettlement(ctx context.Context, id ID, params *EcResubmitPurchaseSettlementParams, body EcResubmitPurchaseSettlementJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcResubmitPurchaseSettlementRequest(c.Server, id, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcSetSettlementTaxSupportWithBody Set a purchase settlement's tax support
+//
+// Classify an authorized purchase settlement for the ATS. Send null to use the associated withholding's tax support when available.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/ec/purchase-settlements/{id}/tax-support (the `EcSetSettlementTaxSupport` operationId).
+func (c *Client) EcSetSettlementTaxSupportWithBody(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcSetSettlementTaxSupportRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcSetSettlementTaxSupport Set a purchase settlement's tax support
+//
+// Classify an authorized purchase settlement for the ATS. Send null to use the associated withholding's tax support when available.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v1/ec/purchase-settlements/{id}/tax-support (the `EcSetSettlementTaxSupport` operationId).
+func (c *Client) EcSetSettlementTaxSupport(ctx context.Context, id ID, body EcSetSettlementTaxSupportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcSetSettlementTaxSupportRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
 	}
@@ -47964,7 +47606,7 @@ func (c *Client) EcUpdateStockLevel(ctx context.Context, productID string, estab
 
 // EcListStockMovements List the stock's movements
 //
-// Every change of stock at the establishments you reach, newest first: what each document, held sale and adjustment moved, with what the establishment held after it. With `product_id`, that product's kardex. Read it by cursor to keep a system of your own in step: there is no event per movement.
+// Every change of stock at the establishments you reach, newest first: what each document and adjustment moved, with what the establishment held after it. With `product_id`, that product's kardex. Read it by cursor to keep a system of your own in step: there is no event per movement.
 //
 // Corresponds with GET /v1/ec/stock-movements (the `EcListStockMovements` operationId).
 func (c *Client) EcListStockMovements(ctx context.Context, params *EcListStockMovementsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48241,7 +47883,7 @@ func (c *Client) ListWebhookEndpoints(ctx context.Context, params *ListWebhookEn
 
 // CreateWebhookEndpointWithBody Create a webhook endpoint
 //
-// Receives the events of your key's business in its environment by POST, and no other business's, signed according to Standard Webhooks, with retries spaced over about three days. Made by an agent, it answers without its `secret`: the person it acts for rotates the secret in the console to get one.
+// Receives the events of your key's business in its environment by POST, and no other business's, signed according to Standard Webhooks, with retries spaced over about three days. A person managing endpoints needs access to the whole business. Made by an agent, it answers without its `secret`: the person it acts for rotates the secret in the console to get one.
 //
 // Takes any type of body and a specified content type.
 //
@@ -48260,7 +47902,7 @@ func (c *Client) CreateWebhookEndpointWithBody(ctx context.Context, params *Crea
 
 // CreateWebhookEndpoint Create a webhook endpoint
 //
-// Receives the events of your key's business in its environment by POST, and no other business's, signed according to Standard Webhooks, with retries spaced over about three days. Made by an agent, it answers without its `secret`: the person it acts for rotates the secret in the console to get one.
+// Receives the events of your key's business in its environment by POST, and no other business's, signed according to Standard Webhooks, with retries spaced over about three days. A person managing endpoints needs access to the whole business. Made by an agent, it answers without its `secret`: the person it acts for rotates the secret in the console to get one.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -51344,7 +50986,7 @@ func NewEcCreateDraftRequestWithBody(server string, params *EcCreateDraftParams,
 }
 
 // NewEcDeleteDraftRequest constructs an http.Request for the EcDeleteDraft method
-func NewEcDeleteDraftRequest(server string, id ID) (*http.Request, error) {
+func NewEcDeleteDraftRequest(server string, id ID, params *EcDeleteDraftParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -51367,6 +51009,33 @@ func NewEcDeleteDraftRequest(server string, id ID) (*http.Request, error) {
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.ExpectedUpdatedAt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "expected_updated_at", *params.ExpectedUpdatedAt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
@@ -51881,203 +51550,6 @@ func NewEcGetEstablishmentRequest(server string, id ID) (*http.Request, error) {
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewEcListHeldDocumentsRequest constructs an http.Request for the EcListHeldDocuments method
-func NewEcListHeldDocumentsRequest(server string, params *EcListHeldDocumentsParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/v1/ec/held-documents"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Limit != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Cursor != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.CreatedAtGte != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_at[gte]", *params.CreatedAtGte, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.CreatedAtLte != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_at[lte]", *params.CreatedAtLte, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.UpdatedAtGte != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "updated_at[gte]", *params.UpdatedAtGte, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.UpdatedAtLte != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "updated_at[lte]", *params.UpdatedAtLte, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewEcGetHeldDocumentRequest constructs an http.Request for the EcGetHeldDocument method
-func NewEcGetHeldDocumentRequest(server string, id ID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/v1/ec/held-documents/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewEcDiscardHeldDocumentRequest constructs an http.Request for the EcDiscardHeldDocument method
-func NewEcDiscardHeldDocumentRequest(server string, id ID, params *EcDiscardHeldDocumentParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/v1/ec/held-documents/" + pathParam0 + "/discard"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-
-		if params.IdempotencyKey != nil {
-			var headerParam0 string
-
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("idempotency-key", headerParam0)
-		}
-
 	}
 
 	return req, nil
@@ -53138,6 +52610,18 @@ func NewEcListProductsRequest(server string, params *EcListProductsParams) (*htt
 
 		}
 
+		if params.Fallback != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "fallback", *params.Fallback, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Archived != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "archived", *params.Archived, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -53572,6 +53056,53 @@ func NewEcResubmitPurchaseSettlementRequestWithBody(server string, id ID, params
 		req.Header.Set("idempotency-key", headerParam0)
 
 	}
+
+	return req, nil
+}
+
+// NewEcSetSettlementTaxSupportRequest calls the generic EcSetSettlementTaxSupport builder with application/json body
+func NewEcSetSettlementTaxSupportRequest(server string, id ID, body EcSetSettlementTaxSupportJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewEcSetSettlementTaxSupportRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewEcSetSettlementTaxSupportRequestWithBody constructs an http.Request for the EcSetSettlementTaxSupport method, with any body, and a specified content type
+func NewEcSetSettlementTaxSupportRequestWithBody(server string, id ID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/ec/purchase-settlements/" + pathParam0 + "/tax-support"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -56652,7 +56183,7 @@ type ClientWithResponsesInterface interface {
 
 	// EcGetAtsWithResponse Preview an ATS
 	//
-	// The Anexo Transaccional Simplificado of a period, from what your business issued and received: each section's count and totals, and what the file leaves out and why, document by document. Fiscalbase never files it: download it from `GET /v1/ec/ats/{period}/file` and upload it in SRI en línea. It comes with Pro and A medida, and every Sandbox business may try it: another plan is refused with `403 ats_plan_required`.
+	// Requires access to the whole business. The Anexo Transaccional Simplificado of a period, from what your business issued and received: each section's count and totals, and what the file leaves out and why, document by document. Fiscalbase never files it: download it from `GET /v1/ec/ats/{period}/file` and upload it in SRI en línea. It comes with Pro and A medida, and every Sandbox business may try it: another plan is refused with `403 ats_plan_required`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -56661,7 +56192,7 @@ type ClientWithResponsesInterface interface {
 
 	// EcDownloadAtsWithResponse Download an ATS
 	//
-	// The ZIP the SRI takes, `ATmmaaaa.zip`, holding the XML (declared ISO-8859-1, valid against the SRI's `ats.xsd`). The documents the preview names as blockers are left out of it. Pro and A medida, and every Sandbox business (`403 ats_plan_required` otherwise).
+	// Requires access to the whole business. The ZIP the SRI takes, `ATmmaaaa.zip`, holding the XML (declared ISO-8859-1, valid against the SRI's `ats.xsd`). The documents the preview names as blockers are left out of it. Pro and A medida, and every Sandbox business (`403 ats_plan_required` otherwise).
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -56961,7 +56492,7 @@ type ClientWithResponsesInterface interface {
 
 	// EcAnnulDocumentWithBodyWithResponse Record a document's annulment
 	//
-	// Only records an annulment you already made in the SRI's online portal; it does not request it from the SRI. The document goes to `annulled`, keeps its files, leaves your customer's portal and `<type>.annulled` is sent to your webhooks. Only for an `authorized` one, and never for one issued to a `consumidor_final` buyer, which the SRI does not annul.
+	// Only records an annulment you already made in the SRI's online portal; it does not request it from the SRI. The document goes to `annulled`, keeps its files, leaves your customer's portal and `<type>.annulled` is sent to your webhooks. Only for an `authorized` one, and never for one issued to a `consumidor_final` buyer, which the SRI does not annul. For an invoice, any pending, submitted or authorized credit notes must be resolved first.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -56970,7 +56501,7 @@ type ClientWithResponsesInterface interface {
 
 	// EcAnnulDocumentWithResponse Record a document's annulment
 	//
-	// Only records an annulment you already made in the SRI's online portal; it does not request it from the SRI. The document goes to `annulled`, keeps its files, leaves your customer's portal and `<type>.annulled` is sent to your webhooks. Only for an `authorized` one, and never for one issued to a `consumidor_final` buyer, which the SRI does not annul.
+	// Only records an annulment you already made in the SRI's online portal; it does not request it from the SRI. The document goes to `annulled`, keeps its files, leaves your customer's portal and `<type>.annulled` is sent to your webhooks. Only for an `authorized` one, and never for one issued to a `consumidor_final` buyer, which the SRI does not annul. For an invoice, any pending, submitted or authorized credit notes must be resolved first.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -57164,7 +56695,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /v1/ec/drafts/{id} (the `EcDeleteDraft` operationId).
-	EcDeleteDraftWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcDeleteDraftResponse, error)
+	EcDeleteDraftWithResponse(ctx context.Context, id ID, params *EcDeleteDraftParams, reqEditors ...RequestEditorFn) (*EcDeleteDraftResponse, error)
 
 	// EcGetDraftWithResponse Get a draft
 	//
@@ -57237,33 +56768,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /v1/ec/establishments/{id} (the `EcGetEstablishment` operationId).
 	EcGetEstablishmentWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetEstablishmentResponse, error)
-
-	// EcListHeldDocumentsWithResponse List the held sales
-	//
-	// Historical sales saved before quota exhaustion became a hard stop. New quota refusals do not create a sale or schedule an invoice.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /v1/ec/held-documents (the `EcListHeldDocuments` operationId).
-	EcListHeldDocumentsWithResponse(ctx context.Context, params *EcListHeldDocumentsParams, reqEditors ...RequestEditorFn) (*EcListHeldDocumentsResponse, error)
-
-	// EcGetHeldDocumentWithResponse Retrieve a held sale
-	//
-	// One held sale of your key's business in whatever state it is in. Unlike the list, which keeps to those that wait or failed, it also answers one that `issued`, with the `document_id` it became, or was `discarded`.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /v1/ec/held-documents/{id} (the `EcGetHeldDocument` operationId).
-	EcGetHeldDocumentWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetHeldDocumentResponse, error)
-
-	// EcDiscardHeldDocumentWithResponse Discard a held sale
-	//
-	// Discards a sale that waits or failed: it never issues. New attempts to issue require available quota.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /v1/ec/held-documents/{id}/discard (the `EcDiscardHeldDocument` operationId).
-	EcDiscardHeldDocumentWithResponse(ctx context.Context, id ID, params *EcDiscardHeldDocumentParams, reqEditors ...RequestEditorFn) (*EcDiscardHeldDocumentResponse, error)
 
 	// EcListImportsWithResponse List imports
 	//
@@ -57560,6 +57064,24 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/ec/purchase-settlements/{id}/resubmit (the `EcResubmitPurchaseSettlement` operationId).
 	EcResubmitPurchaseSettlementWithResponse(ctx context.Context, id ID, params *EcResubmitPurchaseSettlementParams, body EcResubmitPurchaseSettlementJSONRequestBody, reqEditors ...RequestEditorFn) (*EcResubmitPurchaseSettlementResponse, error)
+
+	// EcSetSettlementTaxSupportWithBodyWithResponse Set a purchase settlement's tax support
+	//
+	// Classify an authorized purchase settlement for the ATS. Send null to use the associated withholding's tax support when available.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/ec/purchase-settlements/{id}/tax-support (the `EcSetSettlementTaxSupport` operationId).
+	EcSetSettlementTaxSupportWithBodyWithResponse(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcSetSettlementTaxSupportResponse, error)
+
+	// EcSetSettlementTaxSupportWithResponse Set a purchase settlement's tax support
+	//
+	// Classify an authorized purchase settlement for the ATS. Send null to use the associated withholding's tax support when available.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/ec/purchase-settlements/{id}/tax-support (the `EcSetSettlementTaxSupport` operationId).
+	EcSetSettlementTaxSupportWithResponse(ctx context.Context, id ID, body EcSetSettlementTaxSupportJSONRequestBody, reqEditors ...RequestEditorFn) (*EcSetSettlementTaxSupportResponse, error)
 
 	// EcListQuotesWithResponse List the quotes
 	//
@@ -57878,7 +57400,7 @@ type ClientWithResponsesInterface interface {
 
 	// EcListStockMovementsWithResponse List the stock's movements
 	//
-	// Every change of stock at the establishments you reach, newest first: what each document, held sale and adjustment moved, with what the establishment held after it. With `product_id`, that product's kardex. Read it by cursor to keep a system of your own in step: there is no event per movement.
+	// Every change of stock at the establishments you reach, newest first: what each document and adjustment moved, with what the establishment held after it. With `product_id`, that product's kardex. Read it by cursor to keep a system of your own in step: there is no event per movement.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -58019,7 +57541,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateWebhookEndpointWithBodyWithResponse Create a webhook endpoint
 	//
-	// Receives the events of your key's business in its environment by POST, and no other business's, signed according to Standard Webhooks, with retries spaced over about three days. Made by an agent, it answers without its `secret`: the person it acts for rotates the secret in the console to get one.
+	// Receives the events of your key's business in its environment by POST, and no other business's, signed according to Standard Webhooks, with retries spaced over about three days. A person managing endpoints needs access to the whole business. Made by an agent, it answers without its `secret`: the person it acts for rotates the secret in the console to get one.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -58028,7 +57550,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateWebhookEndpointWithResponse Create a webhook endpoint
 	//
-	// Receives the events of your key's business in its environment by POST, and no other business's, signed according to Standard Webhooks, with retries spaced over about three days. Made by an agent, it answers without its `secret`: the person it acts for rotates the secret in the console to get one.
+	// Receives the events of your key's business in its environment by POST, and no other business's, signed according to Standard Webhooks, with retries spaced over about three days. A person managing endpoints needs access to the whole business. Made by an agent, it answers without its `secret`: the person it acts for rotates the secret in the console to get one.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -61408,6 +60930,12 @@ type EcDeleteDraftResponse404Headers struct {
 	RateLimitPolicy *string
 }
 
+// EcDeleteDraftResponse409Headers the declared response headers of an HTTP 409 response for EcDeleteDraft
+type EcDeleteDraftResponse409Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
 // EcDeleteDraftResponse422Headers the declared response headers of an HTTP 422 response for EcDeleteDraft
 type EcDeleteDraftResponse422Headers struct {
 	RateLimit       *string
@@ -61430,6 +60958,8 @@ type EcDeleteDraftResponse struct {
 	ApplicationProblemJSON403 *KeyNotPermitted
 	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
 	ApplicationProblemJSON404 *Problem
+	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationProblemJSON409 *Problem
 	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
@@ -61440,6 +60970,8 @@ type EcDeleteDraftResponse struct {
 	Headers401 *EcDeleteDraftResponse401Headers
 	// Headers404 the parsed response headers for an HTTP 404 response
 	Headers404 *EcDeleteDraftResponse404Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *EcDeleteDraftResponse409Headers
 	// Headers422 the parsed response headers for an HTTP 422 response
 	Headers422 *EcDeleteDraftResponse422Headers
 	// Headers429 the parsed response headers for an HTTP 429 response
@@ -61570,6 +61102,12 @@ type EcUpdateDraftResponse404Headers struct {
 	RateLimitPolicy *string
 }
 
+// EcUpdateDraftResponse409Headers the declared response headers of an HTTP 409 response for EcUpdateDraft
+type EcUpdateDraftResponse409Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
 // EcUpdateDraftResponse422Headers the declared response headers of an HTTP 422 response for EcUpdateDraft
 type EcUpdateDraftResponse422Headers struct {
 	RateLimit       *string
@@ -61596,6 +61134,8 @@ type EcUpdateDraftResponse struct {
 	ApplicationProblemJSON403 *KeyNotPermitted
 	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
 	ApplicationProblemJSON404 *Problem
+	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationProblemJSON409 *Problem
 	// ApplicationProblemJSON413 the response for an HTTP 413 `application/problem+json` response
 	ApplicationProblemJSON413 *BodyTooLarge
 	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
@@ -61608,6 +61148,8 @@ type EcUpdateDraftResponse struct {
 	Headers401 *EcUpdateDraftResponse401Headers
 	// Headers404 the parsed response headers for an HTTP 404 response
 	Headers404 *EcUpdateDraftResponse404Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *EcUpdateDraftResponse409Headers
 	// Headers422 the parsed response headers for an HTTP 422 response
 	Headers422 *EcUpdateDraftResponse422Headers
 	// Headers429 the parsed response headers for an HTTP 429 response
@@ -62047,246 +61589,6 @@ func (r EcGetEstablishmentResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r EcGetEstablishmentResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-// EcListHeldDocumentsResponse200Headers the declared response headers of an HTTP 200 response for EcListHeldDocuments
-type EcListHeldDocumentsResponse200Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcListHeldDocumentsResponse401Headers the declared response headers of an HTTP 401 response for EcListHeldDocuments
-type EcListHeldDocumentsResponse401Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcListHeldDocumentsResponse422Headers the declared response headers of an HTTP 422 response for EcListHeldDocuments
-type EcListHeldDocumentsResponse422Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcListHeldDocumentsResponse429Headers the declared response headers of an HTTP 429 response for EcListHeldDocuments
-type EcListHeldDocumentsResponse429Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-	RetryAfter      *string
-}
-
-type EcListHeldDocumentsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *HeldDocumentList
-	// ApplicationProblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationProblemJSON401 *Problem
-	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
-	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
-	ApplicationProblemJSON422 *Problem
-	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
-	ApplicationProblemJSON429 *RateLimited
-	// Headers200 the parsed response headers for an HTTP 200 response
-	Headers200 *EcListHeldDocumentsResponse200Headers
-	// Headers401 the parsed response headers for an HTTP 401 response
-	Headers401 *EcListHeldDocumentsResponse401Headers
-	// Headers422 the parsed response headers for an HTTP 422 response
-	Headers422 *EcListHeldDocumentsResponse422Headers
-	// Headers429 the parsed response headers for an HTTP 429 response
-	Headers429 *EcListHeldDocumentsResponse429Headers
-}
-
-// Status returns HTTPResponse.Status
-func (r EcListHeldDocumentsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r EcListHeldDocumentsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r EcListHeldDocumentsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-// EcGetHeldDocumentResponse200Headers the declared response headers of an HTTP 200 response for EcGetHeldDocument
-type EcGetHeldDocumentResponse200Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcGetHeldDocumentResponse401Headers the declared response headers of an HTTP 401 response for EcGetHeldDocument
-type EcGetHeldDocumentResponse401Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcGetHeldDocumentResponse404Headers the declared response headers of an HTTP 404 response for EcGetHeldDocument
-type EcGetHeldDocumentResponse404Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcGetHeldDocumentResponse422Headers the declared response headers of an HTTP 422 response for EcGetHeldDocument
-type EcGetHeldDocumentResponse422Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcGetHeldDocumentResponse429Headers the declared response headers of an HTTP 429 response for EcGetHeldDocument
-type EcGetHeldDocumentResponse429Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-	RetryAfter      *string
-}
-
-type EcGetHeldDocumentResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *HeldDocument
-	// ApplicationProblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationProblemJSON401 *Problem
-	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *Problem
-	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
-	ApplicationProblemJSON422 *Problem
-	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
-	ApplicationProblemJSON429 *RateLimited
-	// Headers200 the parsed response headers for an HTTP 200 response
-	Headers200 *EcGetHeldDocumentResponse200Headers
-	// Headers401 the parsed response headers for an HTTP 401 response
-	Headers401 *EcGetHeldDocumentResponse401Headers
-	// Headers404 the parsed response headers for an HTTP 404 response
-	Headers404 *EcGetHeldDocumentResponse404Headers
-	// Headers422 the parsed response headers for an HTTP 422 response
-	Headers422 *EcGetHeldDocumentResponse422Headers
-	// Headers429 the parsed response headers for an HTTP 429 response
-	Headers429 *EcGetHeldDocumentResponse429Headers
-}
-
-// Status returns HTTPResponse.Status
-func (r EcGetHeldDocumentResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r EcGetHeldDocumentResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r EcGetHeldDocumentResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-// EcDiscardHeldDocumentResponse200Headers the declared response headers of an HTTP 200 response for EcDiscardHeldDocument
-type EcDiscardHeldDocumentResponse200Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcDiscardHeldDocumentResponse401Headers the declared response headers of an HTTP 401 response for EcDiscardHeldDocument
-type EcDiscardHeldDocumentResponse401Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcDiscardHeldDocumentResponse404Headers the declared response headers of an HTTP 404 response for EcDiscardHeldDocument
-type EcDiscardHeldDocumentResponse404Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcDiscardHeldDocumentResponse422Headers the declared response headers of an HTTP 422 response for EcDiscardHeldDocument
-type EcDiscardHeldDocumentResponse422Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcDiscardHeldDocumentResponse429Headers the declared response headers of an HTTP 429 response for EcDiscardHeldDocument
-type EcDiscardHeldDocumentResponse429Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-	RetryAfter      *string
-}
-
-type EcDiscardHeldDocumentResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *HeldDocument
-	// ApplicationProblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationProblemJSON401 *Problem
-	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *Problem
-	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
-	ApplicationProblemJSON409 *IdempotencyKeyReused
-	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
-	ApplicationProblemJSON422 *Problem
-	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
-	ApplicationProblemJSON429 *RateLimited
-	// Headers200 the parsed response headers for an HTTP 200 response
-	Headers200 *EcDiscardHeldDocumentResponse200Headers
-	// Headers401 the parsed response headers for an HTTP 401 response
-	Headers401 *EcDiscardHeldDocumentResponse401Headers
-	// Headers404 the parsed response headers for an HTTP 404 response
-	Headers404 *EcDiscardHeldDocumentResponse404Headers
-	// Headers422 the parsed response headers for an HTTP 422 response
-	Headers422 *EcDiscardHeldDocumentResponse422Headers
-	// Headers429 the parsed response headers for an HTTP 429 response
-	Headers429 *EcDiscardHeldDocumentResponse429Headers
-}
-
-// Status returns HTTPResponse.Status
-func (r EcDiscardHeldDocumentResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r EcDiscardHeldDocumentResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r EcDiscardHeldDocumentResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -64156,6 +63458,90 @@ func (r EcResubmitPurchaseSettlementResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r EcResubmitPurchaseSettlementResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// EcSetSettlementTaxSupportResponse204Headers the declared response headers of an HTTP 204 response for EcSetSettlementTaxSupport
+type EcSetSettlementTaxSupportResponse204Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcSetSettlementTaxSupportResponse401Headers the declared response headers of an HTTP 401 response for EcSetSettlementTaxSupport
+type EcSetSettlementTaxSupportResponse401Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcSetSettlementTaxSupportResponse404Headers the declared response headers of an HTTP 404 response for EcSetSettlementTaxSupport
+type EcSetSettlementTaxSupportResponse404Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcSetSettlementTaxSupportResponse422Headers the declared response headers of an HTTP 422 response for EcSetSettlementTaxSupport
+type EcSetSettlementTaxSupportResponse422Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcSetSettlementTaxSupportResponse429Headers the declared response headers of an HTTP 429 response for EcSetSettlementTaxSupport
+type EcSetSettlementTaxSupportResponse429Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+	RetryAfter      *string
+}
+
+type EcSetSettlementTaxSupportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationProblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationProblemJSON400 *BodyNotJSON
+	// ApplicationProblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationProblemJSON401 *Problem
+	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationProblemJSON403 *KeyNotPermitted
+	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationProblemJSON404 *Problem
+	// ApplicationProblemJSON413 the response for an HTTP 413 `application/problem+json` response
+	ApplicationProblemJSON413 *BodyTooLarge
+	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationProblemJSON422 *Problem
+	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationProblemJSON429 *RateLimited
+	// Headers204 the parsed response headers for an HTTP 204 response
+	Headers204 *EcSetSettlementTaxSupportResponse204Headers
+	// Headers401 the parsed response headers for an HTTP 401 response
+	Headers401 *EcSetSettlementTaxSupportResponse401Headers
+	// Headers404 the parsed response headers for an HTTP 404 response
+	Headers404 *EcSetSettlementTaxSupportResponse404Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *EcSetSettlementTaxSupportResponse422Headers
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *EcSetSettlementTaxSupportResponse429Headers
+}
+
+// Status returns HTTPResponse.Status
+func (r EcSetSettlementTaxSupportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcSetSettlementTaxSupportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcSetSettlementTaxSupportResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -68076,7 +67462,7 @@ func (r RotateWebhookSecretResponse) ContentType() string {
 
 // EcGetAtsWithResponse Preview an ATS
 //
-// The Anexo Transaccional Simplificado of a period, from what your business issued and received: each section's count and totals, and what the file leaves out and why, document by document. Fiscalbase never files it: download it from `GET /v1/ec/ats/{period}/file` and upload it in SRI en línea. It comes with Pro and A medida, and every Sandbox business may try it: another plan is refused with `403 ats_plan_required`.
+// Requires access to the whole business. The Anexo Transaccional Simplificado of a period, from what your business issued and received: each section's count and totals, and what the file leaves out and why, document by document. Fiscalbase never files it: download it from `GET /v1/ec/ats/{period}/file` and upload it in SRI en línea. It comes with Pro and A medida, and every Sandbox business may try it: another plan is refused with `403 ats_plan_required`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -68091,7 +67477,7 @@ func (c *ClientWithResponses) EcGetAtsWithResponse(ctx context.Context, period P
 
 // EcDownloadAtsWithResponse Download an ATS
 //
-// The ZIP the SRI takes, `ATmmaaaa.zip`, holding the XML (declared ISO-8859-1, valid against the SRI's `ats.xsd`). The documents the preview names as blockers are left out of it. Pro and A medida, and every Sandbox business (`403 ats_plan_required` otherwise).
+// Requires access to the whole business. The ZIP the SRI takes, `ATmmaaaa.zip`, holding the XML (declared ISO-8859-1, valid against the SRI's `ats.xsd`). The documents the preview names as blockers are left out of it. Pro and A medida, and every Sandbox business (`403 ats_plan_required` otherwise).
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -68583,7 +67969,7 @@ func (c *ClientWithResponses) EcGetDocumentWithResponse(ctx context.Context, id 
 
 // EcAnnulDocumentWithBodyWithResponse Record a document's annulment
 //
-// Only records an annulment you already made in the SRI's online portal; it does not request it from the SRI. The document goes to `annulled`, keeps its files, leaves your customer's portal and `<type>.annulled` is sent to your webhooks. Only for an `authorized` one, and never for one issued to a `consumidor_final` buyer, which the SRI does not annul.
+// Only records an annulment you already made in the SRI's online portal; it does not request it from the SRI. The document goes to `annulled`, keeps its files, leaves your customer's portal and `<type>.annulled` is sent to your webhooks. Only for an `authorized` one, and never for one issued to a `consumidor_final` buyer, which the SRI does not annul. For an invoice, any pending, submitted or authorized credit notes must be resolved first.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -68598,7 +67984,7 @@ func (c *ClientWithResponses) EcAnnulDocumentWithBodyWithResponse(ctx context.Co
 
 // EcAnnulDocumentWithResponse Record a document's annulment
 //
-// Only records an annulment you already made in the SRI's online portal; it does not request it from the SRI. The document goes to `annulled`, keeps its files, leaves your customer's portal and `<type>.annulled` is sent to your webhooks. Only for an `authorized` one, and never for one issued to a `consumidor_final` buyer, which the SRI does not annul.
+// Only records an annulment you already made in the SRI's online portal; it does not request it from the SRI. The document goes to `annulled`, keeps its files, leaves your customer's portal and `<type>.annulled` is sent to your webhooks. Only for an `authorized` one, and never for one issued to a `consumidor_final` buyer, which the SRI does not annul. For an invoice, any pending, submitted or authorized credit notes must be resolved first.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -68918,8 +68304,8 @@ func (c *ClientWithResponses) EcCreateDraftWithResponse(ctx context.Context, par
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /v1/ec/drafts/{id} (the `EcDeleteDraft` operationId).
-func (c *ClientWithResponses) EcDeleteDraftWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcDeleteDraftResponse, error) {
-	rsp, err := c.EcDeleteDraft(ctx, id, reqEditors...)
+func (c *ClientWithResponses) EcDeleteDraftWithResponse(ctx context.Context, id ID, params *EcDeleteDraftParams, reqEditors ...RequestEditorFn) (*EcDeleteDraftResponse, error) {
+	rsp, err := c.EcDeleteDraft(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -69044,51 +68430,6 @@ func (c *ClientWithResponses) EcGetEstablishmentWithResponse(ctx context.Context
 		return nil, err
 	}
 	return ParseEcGetEstablishmentResponse(rsp)
-}
-
-// EcListHeldDocumentsWithResponse List the held sales
-//
-// Historical sales saved before quota exhaustion became a hard stop. New quota refusals do not create a sale or schedule an invoice.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v1/ec/held-documents (the `EcListHeldDocuments` operationId).
-func (c *ClientWithResponses) EcListHeldDocumentsWithResponse(ctx context.Context, params *EcListHeldDocumentsParams, reqEditors ...RequestEditorFn) (*EcListHeldDocumentsResponse, error) {
-	rsp, err := c.EcListHeldDocuments(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseEcListHeldDocumentsResponse(rsp)
-}
-
-// EcGetHeldDocumentWithResponse Retrieve a held sale
-//
-// One held sale of your key's business in whatever state it is in. Unlike the list, which keeps to those that wait or failed, it also answers one that `issued`, with the `document_id` it became, or was `discarded`.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v1/ec/held-documents/{id} (the `EcGetHeldDocument` operationId).
-func (c *ClientWithResponses) EcGetHeldDocumentWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetHeldDocumentResponse, error) {
-	rsp, err := c.EcGetHeldDocument(ctx, id, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseEcGetHeldDocumentResponse(rsp)
-}
-
-// EcDiscardHeldDocumentWithResponse Discard a held sale
-//
-// Discards a sale that waits or failed: it never issues. New attempts to issue require available quota.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v1/ec/held-documents/{id}/discard (the `EcDiscardHeldDocument` operationId).
-func (c *ClientWithResponses) EcDiscardHeldDocumentWithResponse(ctx context.Context, id ID, params *EcDiscardHeldDocumentParams, reqEditors ...RequestEditorFn) (*EcDiscardHeldDocumentResponse, error) {
-	rsp, err := c.EcDiscardHeldDocument(ctx, id, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseEcDiscardHeldDocumentResponse(rsp)
 }
 
 // EcListImportsWithResponse List imports
@@ -69577,6 +68918,36 @@ func (c *ClientWithResponses) EcResubmitPurchaseSettlementWithResponse(ctx conte
 		return nil, err
 	}
 	return ParseEcResubmitPurchaseSettlementResponse(rsp)
+}
+
+// EcSetSettlementTaxSupportWithBodyWithResponse Set a purchase settlement's tax support
+//
+// Classify an authorized purchase settlement for the ATS. Send null to use the associated withholding's tax support when available.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/ec/purchase-settlements/{id}/tax-support (the `EcSetSettlementTaxSupport` operationId).
+func (c *ClientWithResponses) EcSetSettlementTaxSupportWithBodyWithResponse(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcSetSettlementTaxSupportResponse, error) {
+	rsp, err := c.EcSetSettlementTaxSupportWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcSetSettlementTaxSupportResponse(rsp)
+}
+
+// EcSetSettlementTaxSupportWithResponse Set a purchase settlement's tax support
+//
+// Classify an authorized purchase settlement for the ATS. Send null to use the associated withholding's tax support when available.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/ec/purchase-settlements/{id}/tax-support (the `EcSetSettlementTaxSupport` operationId).
+func (c *ClientWithResponses) EcSetSettlementTaxSupportWithResponse(ctx context.Context, id ID, body EcSetSettlementTaxSupportJSONRequestBody, reqEditors ...RequestEditorFn) (*EcSetSettlementTaxSupportResponse, error) {
+	rsp, err := c.EcSetSettlementTaxSupport(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcSetSettlementTaxSupportResponse(rsp)
 }
 
 // EcListQuotesWithResponse List the quotes
@@ -70106,7 +69477,7 @@ func (c *ClientWithResponses) EcUpdateStockLevelWithResponse(ctx context.Context
 
 // EcListStockMovementsWithResponse List the stock's movements
 //
-// Every change of stock at the establishments you reach, newest first: what each document, held sale and adjustment moved, with what the establishment held after it. With `product_id`, that product's kardex. Read it by cursor to keep a system of your own in step: there is no event per movement.
+// Every change of stock at the establishments you reach, newest first: what each document and adjustment moved, with what the establishment held after it. With `product_id`, that product's kardex. Read it by cursor to keep a system of your own in step: there is no event per movement.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -70337,7 +69708,7 @@ func (c *ClientWithResponses) ListWebhookEndpointsWithResponse(ctx context.Conte
 
 // CreateWebhookEndpointWithBodyWithResponse Create a webhook endpoint
 //
-// Receives the events of your key's business in its environment by POST, and no other business's, signed according to Standard Webhooks, with retries spaced over about three days. Made by an agent, it answers without its `secret`: the person it acts for rotates the secret in the console to get one.
+// Receives the events of your key's business in its environment by POST, and no other business's, signed according to Standard Webhooks, with retries spaced over about three days. A person managing endpoints needs access to the whole business. Made by an agent, it answers without its `secret`: the person it acts for rotates the secret in the console to get one.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -70352,7 +69723,7 @@ func (c *ClientWithResponses) CreateWebhookEndpointWithBodyWithResponse(ctx cont
 
 // CreateWebhookEndpointWithResponse Create a webhook endpoint
 //
-// Receives the events of your key's business in its environment by POST, and no other business's, signed according to Standard Webhooks, with retries spaced over about three days. Made by an agent, it answers without its `secret`: the person it acts for rotates the secret in the console to get one.
+// Receives the events of your key's business in its environment by POST, and no other business's, signed according to Standard Webhooks, with retries spaced over about three days. A person managing endpoints needs access to the whole business. Made by an agent, it answers without its `secret`: the person it acts for rotates the secret in the console to get one.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -76995,6 +76366,13 @@ func ParseEcDeleteDraftResponse(rsp *http.Response) (*EcDeleteDraftResponse, err
 		}
 		response.ApplicationProblemJSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON409 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Problem
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -77063,6 +76441,23 @@ func ParseEcDeleteDraftResponse(rsp *http.Response) (*EcDeleteDraftResponse, err
 			headers.RateLimitPolicy = &value
 		}
 		response.Headers404 = &headers
+	case rsp.StatusCode == 409:
+		var headers EcDeleteDraftResponse409Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers409 = &headers
 	case rsp.StatusCode == 422:
 		var headers EcDeleteDraftResponse422Headers
 		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
@@ -77314,6 +76709,13 @@ func ParseEcUpdateDraftResponse(rsp *http.Response) (*EcUpdateDraftResponse, err
 		}
 		response.ApplicationProblemJSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON409 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
 		var dest BodyTooLarge
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -77389,6 +76791,23 @@ func ParseEcUpdateDraftResponse(rsp *http.Response) (*EcUpdateDraftResponse, err
 			headers.RateLimitPolicy = &value
 		}
 		response.Headers404 = &headers
+	case rsp.StatusCode == 409:
+		var headers EcUpdateDraftResponse409Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers409 = &headers
 	case rsp.StatusCode == 422:
 		var headers EcUpdateDraftResponse422Headers
 		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
@@ -78209,464 +77628,6 @@ func ParseEcGetEstablishmentResponse(rsp *http.Response) (*EcGetEstablishmentRes
 		response.Headers422 = &headers
 	case rsp.StatusCode == 429:
 		var headers EcGetEstablishmentResponse429Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RetryAfter = &value
-		}
-		response.Headers429 = &headers
-	}
-
-	return response, nil
-}
-
-// ParseEcListHeldDocumentsResponse parses an HTTP response from a EcListHeldDocumentsWithResponse call
-func ParseEcListHeldDocumentsResponse(rsp *http.Response) (*EcListHeldDocumentsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &EcListHeldDocumentsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest HeldDocumentList
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest KeyNotPermitted
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest RateLimited
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON429 = &dest
-
-	}
-
-	switch {
-	case rsp.StatusCode == 200:
-		var headers EcListHeldDocumentsResponse200Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers200 = &headers
-	case rsp.StatusCode == 401:
-		var headers EcListHeldDocumentsResponse401Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers401 = &headers
-	case rsp.StatusCode == 422:
-		var headers EcListHeldDocumentsResponse422Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers422 = &headers
-	case rsp.StatusCode == 429:
-		var headers EcListHeldDocumentsResponse429Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RetryAfter = &value
-		}
-		response.Headers429 = &headers
-	}
-
-	return response, nil
-}
-
-// ParseEcGetHeldDocumentResponse parses an HTTP response from a EcGetHeldDocumentWithResponse call
-func ParseEcGetHeldDocumentResponse(rsp *http.Response) (*EcGetHeldDocumentResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &EcGetHeldDocumentResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest HeldDocument
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest KeyNotPermitted
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest RateLimited
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON429 = &dest
-
-	}
-
-	switch {
-	case rsp.StatusCode == 200:
-		var headers EcGetHeldDocumentResponse200Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers200 = &headers
-	case rsp.StatusCode == 401:
-		var headers EcGetHeldDocumentResponse401Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers401 = &headers
-	case rsp.StatusCode == 404:
-		var headers EcGetHeldDocumentResponse404Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers404 = &headers
-	case rsp.StatusCode == 422:
-		var headers EcGetHeldDocumentResponse422Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers422 = &headers
-	case rsp.StatusCode == 429:
-		var headers EcGetHeldDocumentResponse429Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RetryAfter = &value
-		}
-		response.Headers429 = &headers
-	}
-
-	return response, nil
-}
-
-// ParseEcDiscardHeldDocumentResponse parses an HTTP response from a EcDiscardHeldDocumentWithResponse call
-func ParseEcDiscardHeldDocumentResponse(rsp *http.Response) (*EcDiscardHeldDocumentResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &EcDiscardHeldDocumentResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest HeldDocument
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest KeyNotPermitted
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
-		var dest IdempotencyKeyReused
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON409 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest RateLimited
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON429 = &dest
-
-	}
-
-	switch {
-	case rsp.StatusCode == 200:
-		var headers EcDiscardHeldDocumentResponse200Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers200 = &headers
-	case rsp.StatusCode == 401:
-		var headers EcDiscardHeldDocumentResponse401Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers401 = &headers
-	case rsp.StatusCode == 404:
-		var headers EcDiscardHeldDocumentResponse404Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers404 = &headers
-	case rsp.StatusCode == 422:
-		var headers EcDiscardHeldDocumentResponse422Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers422 = &headers
-	case rsp.StatusCode == 429:
-		var headers EcDiscardHeldDocumentResponse429Headers
 		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -82390,6 +81351,172 @@ func ParseEcResubmitPurchaseSettlementResponse(rsp *http.Response) (*EcResubmitP
 		response.Headers422 = &headers
 	case rsp.StatusCode == 429:
 		var headers EcResubmitPurchaseSettlementResponse429Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseEcSetSettlementTaxSupportResponse parses an HTTP response from a EcSetSettlementTaxSupportWithResponse call
+func ParseEcSetSettlementTaxSupportResponse(rsp *http.Response) (*EcSetSettlementTaxSupportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcSetSettlementTaxSupportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BodyNotJSON
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest KeyNotPermitted
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest BodyTooLarge
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		var headers EcSetSettlementTaxSupportResponse204Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers204 = &headers
+	case rsp.StatusCode == 401:
+		var headers EcSetSettlementTaxSupportResponse401Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers401 = &headers
+	case rsp.StatusCode == 404:
+		var headers EcSetSettlementTaxSupportResponse404Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers404 = &headers
+	case rsp.StatusCode == 422:
+		var headers EcSetSettlementTaxSupportResponse422Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 429:
+		var headers EcSetSettlementTaxSupportResponse429Headers
 		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -90266,16 +89393,6 @@ type WebhookInitiatorInterface interface {
 
 	DeliveryNoteReturned(ctx context.Context, targetURL string, body DeliveryNoteReturnedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// HeldDocumentFailedWithBody fires the held_document.failed webhook with any body
-	HeldDocumentFailedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	HeldDocumentFailed(ctx context.Context, targetURL string, body HeldDocumentFailedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// HeldDocumentIssuedWithBody fires the held_document.issued webhook with any body
-	HeldDocumentIssuedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	HeldDocumentIssued(ctx context.Context, targetURL string, body HeldDocumentIssuedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// ImportCompletedWithBody fires the import.completed webhook with any body
 	ImportCompletedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -90826,54 +89943,6 @@ func (p *WebhookInitiator) DeliveryNoteReturnedWithBody(ctx context.Context, tar
 
 func (p *WebhookInitiator) DeliveryNoteReturned(ctx context.Context, targetURL string, body DeliveryNoteReturnedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeliveryNoteReturnedWebhookRequest(targetURL, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return p.Client.Do(req)
-}
-
-func (p *WebhookInitiator) HeldDocumentFailedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewHeldDocumentFailedWebhookRequestWithBody(targetURL, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return p.Client.Do(req)
-}
-
-func (p *WebhookInitiator) HeldDocumentFailed(ctx context.Context, targetURL string, body HeldDocumentFailedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewHeldDocumentFailedWebhookRequest(targetURL, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return p.Client.Do(req)
-}
-
-func (p *WebhookInitiator) HeldDocumentIssuedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewHeldDocumentIssuedWebhookRequestWithBody(targetURL, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return p.Client.Do(req)
-}
-
-func (p *WebhookInitiator) HeldDocumentIssued(ctx context.Context, targetURL string, body HeldDocumentIssuedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewHeldDocumentIssuedWebhookRequest(targetURL, body)
 	if err != nil {
 		return nil, err
 	}
@@ -92202,68 +91271,6 @@ func NewDeliveryNoteReturnedWebhookRequest(targetURL string, body DeliveryNoteRe
 
 // NewDeliveryNoteReturnedWebhookRequestWithBody builds a POST request for the delivery_note.returned webhook with any body
 func NewDeliveryNoteReturnedWebhookRequestWithBody(targetURL string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-	_ = err
-
-	reqURL, err := url.Parse(targetURL)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, reqURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewHeldDocumentFailedWebhookRequest builds a application/json POST request for the held_document.failed webhook
-func NewHeldDocumentFailedWebhookRequest(targetURL string, body HeldDocumentFailedJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewHeldDocumentFailedWebhookRequestWithBody(targetURL, "application/json", bodyReader)
-}
-
-// NewHeldDocumentFailedWebhookRequestWithBody builds a POST request for the held_document.failed webhook with any body
-func NewHeldDocumentFailedWebhookRequestWithBody(targetURL string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-	_ = err
-
-	reqURL, err := url.Parse(targetURL)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, reqURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewHeldDocumentIssuedWebhookRequest builds a application/json POST request for the held_document.issued webhook
-func NewHeldDocumentIssuedWebhookRequest(targetURL string, body HeldDocumentIssuedJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewHeldDocumentIssuedWebhookRequestWithBody(targetURL, "application/json", bodyReader)
-}
-
-// NewHeldDocumentIssuedWebhookRequestWithBody builds a POST request for the held_document.issued webhook with any body
-func NewHeldDocumentIssuedWebhookRequestWithBody(targetURL string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 	_ = err
 

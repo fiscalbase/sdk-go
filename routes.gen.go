@@ -39,8 +39,6 @@ var knownEvents = map[string]struct{}{
 	"delivery_note.authorized":           {},
 	"delivery_note.not_authorized":       {},
 	"delivery_note.returned":             {},
-	"held_document.failed":               {},
-	"held_document.issued":               {},
 	"import.completed":                   {},
 	"import.failed":                      {},
 	"invoice.annulled":                   {},

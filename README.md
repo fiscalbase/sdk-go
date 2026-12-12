@@ -8,15 +8,15 @@ Consulta a un contribuyente por RUC o cédula desde tu servidor. Con el mismo cl
 
 [Consultar un contribuyente](#consulta-un-contribuyente-por-ruc-o-cédula) · [Emitir una factura](#emite-una-factura-en-sandbox) · [Referencia de la API](https://docs.fiscalbase.io/reference) · [In English](#in-english)
 
-## Instalación desde el código fuente
+## Instalación
 
-Necesitas Go 1.26.1 o posterior. Desde el módulo de tu aplicación, instala el SDK desde la rama `main`:
+Necesitas Go 1.26.1 o posterior. Desde el módulo de tu aplicación, instala el SDK:
 
 ```sh
-go get github.com/fiscalbase/sdk-go@main
+go get github.com/fiscalbase/sdk-go
 ```
 
-Go guarda en `go.mod` la pseudoversión del commit resuelto. Todavía no hay una versión etiquetada. Guarda tu clave en `FISCALBASE_API_KEY` del servidor. Los ejemplos usan [Sandbox](https://sandbox.fiscalbase.io/sign-up).
+Guarda tu clave en `FISCALBASE_API_KEY` del servidor. Los ejemplos usan [Sandbox](https://sandbox.fiscalbase.io/sign-up).
 
 ## Consulta un contribuyente por RUC o cédula
 
@@ -174,8 +174,8 @@ Un tipo o una versión nuevos y auténticos llegan con `Known == false`; `Data` 
 | `fb_test_` | Pruebas del SRI, con habilitación previa | `api.fiscalbase.io` |
 | `fb_live_` | Producción | `api.fiscalbase.io` |
 
-`go test ./...` usa respuestas simuladas y no necesita credenciales. `go generate ./...` regenera los tipos y el cliente con Python 3 y la versión fijada de `oapi-codegen`. La copia de la [especificación pública](https://api.fiscalbase.io/openapi.json) en `spec/openapi.json` corresponde a [`sdk-typescript` v1.0.0](https://github.com/fiscalbase/sdk-typescript/tree/v1.0.0). [Licencia Apache 2.0](./LICENSE).
+`go test ./...` usa respuestas simuladas y no necesita credenciales. `go generate ./...` regenera los tipos y el cliente con Python 3 y la versión fijada de `oapi-codegen`. La copia de la [especificación pública](https://api.fiscalbase.io/openapi.json) en `spec/openapi.json` corresponde a [`sdk-typescript` v1.1.0](https://github.com/fiscalbase/sdk-typescript/tree/v1.1.0). [Licencia Apache 2.0](./LICENSE).
 
 ## In English
 
-Look up an Ecuadorian taxpayer by RUC or cédula with `client.Taxpayers.Lookup`; try the fictional Sandbox RUC `1790012345001`. Preview an order, issue it with one stable idempotency key, and wait for a verified `invoice.authorized` event before delivering its XML and PDF. The module is available from GitHub via `go get github.com/fiscalbase/sdk-go@main`; there is no published Go release yet.
+Look up an Ecuadorian taxpayer by RUC or cédula with `client.Taxpayers.Lookup`; try the fictional Sandbox RUC `1790012345001`. Preview an order, issue it with one stable idempotency key, and wait for a verified `invoice.authorized` event before delivering its XML and PDF. Install the module with `go get github.com/fiscalbase/sdk-go`.
