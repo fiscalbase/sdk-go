@@ -1662,6 +1662,9 @@ const (
 	CreateWebhookEndpointEventsQuoteUpdated                    CreateWebhookEndpointEvents = "quote.updated"
 	CreateWebhookEndpointEventsReceivedDocumentCreated         CreateWebhookEndpointEvents = "received_document.created"
 	CreateWebhookEndpointEventsReceivedDocumentUpdated         CreateWebhookEndpointEvents = "received_document.updated"
+	CreateWebhookEndpointEventsSRISyncCompleted                CreateWebhookEndpointEvents = "sri_sync.completed"
+	CreateWebhookEndpointEventsSRISyncFailed                   CreateWebhookEndpointEvents = "sri_sync.failed"
+	CreateWebhookEndpointEventsSRISyncNeedsVerification        CreateWebhookEndpointEvents = "sri_sync.needs_verification"
 	CreateWebhookEndpointEventsSeriesCollisionDetected         CreateWebhookEndpointEvents = "series.collision_detected"
 	CreateWebhookEndpointEventsSeriesCreated                   CreateWebhookEndpointEvents = "series.created"
 	CreateWebhookEndpointEventsSeriesDuplicateDetected         CreateWebhookEndpointEvents = "series.duplicate_detected"
@@ -2153,6 +2156,9 @@ const (
 	CreatedWebhookEndpointEventsQuoteUpdated                    CreatedWebhookEndpointEvents = "quote.updated"
 	CreatedWebhookEndpointEventsReceivedDocumentCreated         CreatedWebhookEndpointEvents = "received_document.created"
 	CreatedWebhookEndpointEventsReceivedDocumentUpdated         CreatedWebhookEndpointEvents = "received_document.updated"
+	CreatedWebhookEndpointEventsSRISyncCompleted                CreatedWebhookEndpointEvents = "sri_sync.completed"
+	CreatedWebhookEndpointEventsSRISyncFailed                   CreatedWebhookEndpointEvents = "sri_sync.failed"
+	CreatedWebhookEndpointEventsSRISyncNeedsVerification        CreatedWebhookEndpointEvents = "sri_sync.needs_verification"
 	CreatedWebhookEndpointEventsSeriesCollisionDetected         CreatedWebhookEndpointEvents = "series.collision_detected"
 	CreatedWebhookEndpointEventsSeriesCreated                   CreatedWebhookEndpointEvents = "series.created"
 	CreatedWebhookEndpointEventsSeriesDuplicateDetected         CreatedWebhookEndpointEvents = "series.duplicate_detected"
@@ -5962,6 +5968,7 @@ const (
 // Defines values for ReceivedCreditNoteSources.
 const (
 	ReceivedCreditNoteSourcesReport ReceivedCreditNoteSources = "report"
+	ReceivedCreditNoteSourcesSync   ReceivedCreditNoteSources = "sync"
 	ReceivedCreditNoteSourcesXML    ReceivedCreditNoteSources = "xml"
 )
 
@@ -6122,6 +6129,7 @@ const (
 // Defines values for ReceivedDebitNoteSources.
 const (
 	ReceivedDebitNoteSourcesReport ReceivedDebitNoteSources = "report"
+	ReceivedDebitNoteSourcesSync   ReceivedDebitNoteSources = "sync"
 	ReceivedDebitNoteSourcesXML    ReceivedDebitNoteSources = "xml"
 )
 
@@ -6282,6 +6290,7 @@ const (
 // Defines values for ReceivedDeliveryNoteSources.
 const (
 	ReceivedDeliveryNoteSourcesReport ReceivedDeliveryNoteSources = "report"
+	ReceivedDeliveryNoteSourcesSync   ReceivedDeliveryNoteSources = "sync"
 	ReceivedDeliveryNoteSourcesXML    ReceivedDeliveryNoteSources = "xml"
 )
 
@@ -6447,6 +6456,7 @@ const (
 // Defines values for ReceivedInvoiceSources.
 const (
 	ReceivedInvoiceSourcesReport ReceivedInvoiceSources = "report"
+	ReceivedInvoiceSourcesSync   ReceivedInvoiceSources = "sync"
 	ReceivedInvoiceSourcesXML    ReceivedInvoiceSources = "xml"
 )
 
@@ -6607,6 +6617,7 @@ const (
 // Defines values for ReceivedPurchaseSettlementSources.
 const (
 	ReceivedPurchaseSettlementSourcesReport ReceivedPurchaseSettlementSources = "report"
+	ReceivedPurchaseSettlementSourcesSync   ReceivedPurchaseSettlementSources = "sync"
 	ReceivedPurchaseSettlementSourcesXML    ReceivedPurchaseSettlementSources = "xml"
 )
 
@@ -6767,6 +6778,7 @@ const (
 // Defines values for ReceivedWithholdingSources.
 const (
 	ReceivedWithholdingSourcesReport ReceivedWithholdingSources = "report"
+	ReceivedWithholdingSourcesSync   ReceivedWithholdingSources = "sync"
 	ReceivedWithholdingSourcesXML    ReceivedWithholdingSources = "xml"
 )
 
@@ -8431,6 +8443,38 @@ const (
 	Slow SRIStatusStatus = "slow"
 )
 
+// Defines values for SRISyncRunEnvironment.
+const (
+	SRISyncRunEnvironmentLive SRISyncRunEnvironment = "live"
+)
+
+// Defines values for SRISyncRunObject.
+const (
+	SRISync SRISyncRunObject = "sri_sync"
+)
+
+// Defines values for SRISyncRunStatus.
+const (
+	SRISyncRunStatusFailed            SRISyncRunStatus = "failed"
+	SRISyncRunStatusNeedsVerification SRISyncRunStatus = "needs_verification"
+	SRISyncRunStatusQueued            SRISyncRunStatus = "queued"
+	SRISyncRunStatusRejected          SRISyncRunStatus = "rejected"
+	SRISyncRunStatusRunning           SRISyncRunStatus = "running"
+	SRISyncRunStatusSynced            SRISyncRunStatus = "synced"
+)
+
+// Defines values for SRISyncRunTriggeredByType.
+const (
+	SRISyncRunTriggeredByTypeAPIKey   SRISyncRunTriggeredByType = "api_key"
+	SRISyncRunTriggeredByTypePerson   SRISyncRunTriggeredByType = "person"
+	SRISyncRunTriggeredByTypeSchedule SRISyncRunTriggeredByType = "schedule"
+)
+
+// Defines values for SRISyncRunListObject.
+const (
+	SRISyncRunListObjectList SRISyncRunListObject = "list"
+)
+
 // Defines values for StockAdjustmentKind.
 const (
 	StockAdjustmentKindAdjustment StockAdjustmentKind = "adjustment"
@@ -8861,6 +8905,9 @@ const (
 	UpdateWebhookEndpointEventsQuoteUpdated                    UpdateWebhookEndpointEvents = "quote.updated"
 	UpdateWebhookEndpointEventsReceivedDocumentCreated         UpdateWebhookEndpointEvents = "received_document.created"
 	UpdateWebhookEndpointEventsReceivedDocumentUpdated         UpdateWebhookEndpointEvents = "received_document.updated"
+	UpdateWebhookEndpointEventsSRISyncCompleted                UpdateWebhookEndpointEvents = "sri_sync.completed"
+	UpdateWebhookEndpointEventsSRISyncFailed                   UpdateWebhookEndpointEvents = "sri_sync.failed"
+	UpdateWebhookEndpointEventsSRISyncNeedsVerification        UpdateWebhookEndpointEvents = "sri_sync.needs_verification"
 	UpdateWebhookEndpointEventsSeriesCollisionDetected         UpdateWebhookEndpointEvents = "series.collision_detected"
 	UpdateWebhookEndpointEventsSeriesCreated                   UpdateWebhookEndpointEvents = "series.created"
 	UpdateWebhookEndpointEventsSeriesDuplicateDetected         UpdateWebhookEndpointEvents = "series.duplicate_detected"
@@ -8951,6 +8998,9 @@ const (
 	WebhookEndpointEventsQuoteUpdated                    WebhookEndpointEvents = "quote.updated"
 	WebhookEndpointEventsReceivedDocumentCreated         WebhookEndpointEvents = "received_document.created"
 	WebhookEndpointEventsReceivedDocumentUpdated         WebhookEndpointEvents = "received_document.updated"
+	WebhookEndpointEventsSRISyncCompleted                WebhookEndpointEvents = "sri_sync.completed"
+	WebhookEndpointEventsSRISyncFailed                   WebhookEndpointEvents = "sri_sync.failed"
+	WebhookEndpointEventsSRISyncNeedsVerification        WebhookEndpointEvents = "sri_sync.needs_verification"
 	WebhookEndpointEventsSeriesCollisionDetected         WebhookEndpointEvents = "series.collision_detected"
 	WebhookEndpointEventsSeriesCreated                   WebhookEndpointEvents = "series.created"
 	WebhookEndpointEventsSeriesDuplicateDetected         WebhookEndpointEvents = "series.duplicate_detected"
@@ -11384,6 +11434,51 @@ const (
 // Defines values for SeriesUpdatedJSONBodyType.
 const (
 	SeriesUpdatedJSONBodyTypeSeriesUpdated SeriesUpdatedJSONBodyType = "series.updated"
+)
+
+// Defines values for SRISyncCompletedJSONBodyAPIVersion.
+const (
+	SRISyncCompletedJSONBodyAPIVersionN1 SRISyncCompletedJSONBodyAPIVersion = "1"
+)
+
+// Defines values for SRISyncCompletedJSONBodyReplay.
+const (
+	SRISyncCompletedJSONBodyReplayTrue SRISyncCompletedJSONBodyReplay = true
+)
+
+// Defines values for SRISyncCompletedJSONBodyType.
+const (
+	SRISyncCompletedJSONBodyTypeSRISyncCompleted SRISyncCompletedJSONBodyType = "sri_sync.completed"
+)
+
+// Defines values for SRISyncFailedJSONBodyAPIVersion.
+const (
+	SRISyncFailedJSONBodyAPIVersionN1 SRISyncFailedJSONBodyAPIVersion = "1"
+)
+
+// Defines values for SRISyncFailedJSONBodyReplay.
+const (
+	SRISyncFailedJSONBodyReplayTrue SRISyncFailedJSONBodyReplay = true
+)
+
+// Defines values for SRISyncFailedJSONBodyType.
+const (
+	SRISyncFailedJSONBodyTypeSRISyncFailed SRISyncFailedJSONBodyType = "sri_sync.failed"
+)
+
+// Defines values for SRISyncNeedsVerificationJSONBodyAPIVersion.
+const (
+	SRISyncNeedsVerificationJSONBodyAPIVersionN1 SRISyncNeedsVerificationJSONBodyAPIVersion = "1"
+)
+
+// Defines values for SRISyncNeedsVerificationJSONBodyReplay.
+const (
+	SRISyncNeedsVerificationJSONBodyReplayTrue SRISyncNeedsVerificationJSONBodyReplay = true
+)
+
+// Defines values for SRISyncNeedsVerificationJSONBodyType.
+const (
+	SRISyncNeedsVerificationJSONBodyTypeSRISyncNeedsVerification SRISyncNeedsVerificationJSONBodyType = "sri_sync.needs_verification"
 )
 
 // Defines values for StockLevelFellLowJSONBodyAPIVersion.
@@ -15246,6 +15341,22 @@ type CreateSeries struct {
 // CreateSeriesType defines model for CreateSeries.Type.
 type CreateSeriesType string
 
+// CreateSRISync defines model for CreateSriSync.
+type CreateSRISync struct {
+	// Force Bypass the queried-day ledger when no other sync run is already in progress (ignored for API keys).
+	Force *bool `json:"force,omitempty"`
+
+	// From Start date (YYYY-MM-DD, Ecuador calendar). Omit to continue from the last synced date.
+	//
+	// Example: 2026-10-01
+	From *openapi_types.Date `json:"from,omitempty"`
+
+	// To End date (YYYY-MM-DD, Ecuador calendar). Capped at yesterday and up to 4 years per manual backfill (walked month by month).
+	//
+	// Example: 2026-10-15
+	To *openapi_types.Date `json:"to,omitempty"`
+}
+
 // CreateStockAdjustment defines model for CreateStockAdjustment.
 type CreateStockAdjustment struct {
 	// EstablishmentID The establishment (`GET /v1/ec/establishments`).
@@ -15295,7 +15406,7 @@ type CreateWebhookEndpoint struct {
 	URL string `json:"url"`
 }
 
-// CreateWebhookEndpointEvents One of `invoice.authorized`, `invoice.returned`, `invoice.not_authorized`, `invoice.annulled`, `credit_note.authorized`, `credit_note.returned`, `credit_note.not_authorized`, `credit_note.annulled`, `debit_note.authorized`, `debit_note.returned`, `debit_note.not_authorized`, `debit_note.annulled`, `withholding.authorized`, `withholding.returned`, `withholding.not_authorized`, `withholding.annulled`, `delivery_note.authorized`, `delivery_note.returned`, `delivery_note.not_authorized`, `delivery_note.annulled`, `purchase_settlement.authorized`, `purchase_settlement.returned`, `purchase_settlement.not_authorized`, `purchase_settlement.annulled`, `import.completed`, `import.failed`, `received_document.created`, `received_document.updated`, `series.created`, `series.gap_detected`, `series.duplicate_detected`, `series.collision_detected`, `series.gap_settled`, `series.updated`, `stock_level.fell_low`, `stock_level.ran_out`, `business.issuing_changed`, `contact.email_bounced`, `collection.recorded`, `collection.voided`, `invoice.withholding_applied`, `invoice.withholding_removed`, `invoice.collected`, `invoice.fell_overdue`, `quote.created`, `quote.updated`, `quote.sent`, `quote.accepted`, `quote.expired`, `quote.converted`, `quote.deleted`, or `*` for all events, including future ones. A `test` endpoint can't listen for a received document's events (`422 event_not_in_test`): `test` keeps no received documents. Each event's payload is in the document's `webhooks`.
+// CreateWebhookEndpointEvents One of `invoice.authorized`, `invoice.returned`, `invoice.not_authorized`, `invoice.annulled`, `credit_note.authorized`, `credit_note.returned`, `credit_note.not_authorized`, `credit_note.annulled`, `debit_note.authorized`, `debit_note.returned`, `debit_note.not_authorized`, `debit_note.annulled`, `withholding.authorized`, `withholding.returned`, `withholding.not_authorized`, `withholding.annulled`, `delivery_note.authorized`, `delivery_note.returned`, `delivery_note.not_authorized`, `delivery_note.annulled`, `purchase_settlement.authorized`, `purchase_settlement.returned`, `purchase_settlement.not_authorized`, `purchase_settlement.annulled`, `import.completed`, `import.failed`, `received_document.created`, `received_document.updated`, `sri_sync.completed`, `sri_sync.failed`, `sri_sync.needs_verification`, `series.created`, `series.gap_detected`, `series.duplicate_detected`, `series.collision_detected`, `series.gap_settled`, `series.updated`, `stock_level.fell_low`, `stock_level.ran_out`, `business.issuing_changed`, `contact.email_bounced`, `collection.recorded`, `collection.voided`, `invoice.withholding_applied`, `invoice.withholding_removed`, `invoice.collected`, `invoice.fell_overdue`, `quote.created`, `quote.updated`, `quote.sent`, `quote.accepted`, `quote.expired`, `quote.converted`, `quote.deleted`, or `*` for all events, including future ones. A `test` endpoint can't listen for a received document's events (`422 event_not_in_test`): `test` keeps no received documents. Each event's payload is in the document's `webhooks`.
 type CreateWebhookEndpointEvents string
 
 // CreateWebhookReplay defines model for CreateWebhookReplay.
@@ -16332,7 +16443,7 @@ type CreatedWebhookEndpoint struct {
 // CreatedWebhookEndpointEnvironment defines model for CreatedWebhookEndpoint.Environment.
 type CreatedWebhookEndpointEnvironment string
 
-// CreatedWebhookEndpointEvents One of `invoice.authorized`, `invoice.returned`, `invoice.not_authorized`, `invoice.annulled`, `credit_note.authorized`, `credit_note.returned`, `credit_note.not_authorized`, `credit_note.annulled`, `debit_note.authorized`, `debit_note.returned`, `debit_note.not_authorized`, `debit_note.annulled`, `withholding.authorized`, `withholding.returned`, `withholding.not_authorized`, `withholding.annulled`, `delivery_note.authorized`, `delivery_note.returned`, `delivery_note.not_authorized`, `delivery_note.annulled`, `purchase_settlement.authorized`, `purchase_settlement.returned`, `purchase_settlement.not_authorized`, `purchase_settlement.annulled`, `import.completed`, `import.failed`, `received_document.created`, `received_document.updated`, `series.created`, `series.gap_detected`, `series.duplicate_detected`, `series.collision_detected`, `series.gap_settled`, `series.updated`, `stock_level.fell_low`, `stock_level.ran_out`, `business.issuing_changed`, `contact.email_bounced`, `collection.recorded`, `collection.voided`, `invoice.withholding_applied`, `invoice.withholding_removed`, `invoice.collected`, `invoice.fell_overdue`, `quote.created`, `quote.updated`, `quote.sent`, `quote.accepted`, `quote.expired`, `quote.converted`, `quote.deleted`, or `*` for all events, including future ones. A `test` endpoint can't listen for a received document's events (`422 event_not_in_test`): `test` keeps no received documents. Each event's payload is in the document's `webhooks`.
+// CreatedWebhookEndpointEvents One of `invoice.authorized`, `invoice.returned`, `invoice.not_authorized`, `invoice.annulled`, `credit_note.authorized`, `credit_note.returned`, `credit_note.not_authorized`, `credit_note.annulled`, `debit_note.authorized`, `debit_note.returned`, `debit_note.not_authorized`, `debit_note.annulled`, `withholding.authorized`, `withholding.returned`, `withholding.not_authorized`, `withholding.annulled`, `delivery_note.authorized`, `delivery_note.returned`, `delivery_note.not_authorized`, `delivery_note.annulled`, `purchase_settlement.authorized`, `purchase_settlement.returned`, `purchase_settlement.not_authorized`, `purchase_settlement.annulled`, `import.completed`, `import.failed`, `received_document.created`, `received_document.updated`, `sri_sync.completed`, `sri_sync.failed`, `sri_sync.needs_verification`, `series.created`, `series.gap_detected`, `series.duplicate_detected`, `series.collision_detected`, `series.gap_settled`, `series.updated`, `stock_level.fell_low`, `stock_level.ran_out`, `business.issuing_changed`, `contact.email_bounced`, `collection.recorded`, `collection.voided`, `invoice.withholding_applied`, `invoice.withholding_removed`, `invoice.collected`, `invoice.fell_overdue`, `quote.created`, `quote.updated`, `quote.sent`, `quote.accepted`, `quote.expired`, `quote.converted`, `quote.deleted`, or `*` for all events, including future ones. A `test` endpoint can't listen for a received document's events (`422 event_not_in_test`): `test` keeps no received documents. Each event's payload is in the document's `webhooks`.
 type CreatedWebhookEndpointEvents string
 
 // CreatedWebhookEndpointObject defines model for CreatedWebhookEndpoint.Object.
@@ -27783,6 +27894,77 @@ type SRIStatusObject string
 // SRIStatusStatus `slow` when one of your documents has waited more than 5 minutes for the SRI to receive it or more than 10 for its decision; `ok` otherwise. Judged by your own documents in the environment, not by asking the SRI.
 type SRIStatusStatus string
 
+// SRISyncCounts defines model for SriSyncCounts.
+type SRISyncCounts struct {
+	Duplicates int `json:"duplicates"`
+	Failed     int `json:"failed"`
+	Found      int `json:"found"`
+	Skipped    int `json:"skipped"`
+	Stored     int `json:"stored"`
+}
+
+// SRISyncProgress defines model for SriSyncProgress.
+type SRISyncProgress struct {
+	CompletedMonths int                       `json:"completed_months"`
+	ReceivedThrough nullable.Nullable[string] `json:"received_through"`
+	TotalMonths     int                       `json:"total_months"`
+}
+
+// SRISyncRun defines model for SriSyncRun.
+type SRISyncRun struct {
+	BusinessID  string                           `json:"business_id"`
+	Counts      nullable.Nullable[SRISyncCounts] `json:"counts"`
+	CreatedAt   time.Time                        `json:"created_at"`
+	Environment SRISyncRunEnvironment            `json:"environment"`
+	FinishedAt  nullable.Nullable[time.Time]     `json:"finished_at"`
+
+	// From First Ecuadorian calendar date covered by this run, inclusive.
+	From      openapi_types.Date           `json:"from"`
+	ID        string                       `json:"id"`
+	Object    SRISyncRunObject             `json:"object"`
+	Progress  SRISyncProgress              `json:"progress"`
+	StartedAt nullable.Nullable[time.Time] `json:"started_at"`
+	Status    SRISyncRunStatus             `json:"status"`
+
+	// To Last Ecuadorian calendar date covered by this run, inclusive.
+	To          openapi_types.Date     `json:"to"`
+	TriggeredBy SRISyncRun_TriggeredBy `json:"triggered_by"`
+	UpdatedAt   time.Time              `json:"updated_at"`
+}
+
+// SRISyncRunEnvironment defines model for SRISyncRun.Environment.
+type SRISyncRunEnvironment string
+
+// SRISyncRunObject defines model for SRISyncRun.Object.
+type SRISyncRunObject string
+
+// SRISyncRunStatus defines model for SRISyncRun.Status.
+type SRISyncRunStatus string
+
+// SRISyncRunTriggeredByType defines model for SRISyncRun.TriggeredBy.Type.
+type SRISyncRunTriggeredByType string
+
+// SRISyncRun_TriggeredBy defines model for SRISyncRun.TriggeredBy.
+type SRISyncRun_TriggeredBy struct {
+	ID   nullable.Nullable[string] `json:"id"`
+	Type SRISyncRunTriggeredByType `json:"type"`
+}
+
+// SRISyncRunList defines model for SriSyncRunList.
+type SRISyncRunList struct {
+	Data []SRISyncRun `json:"data"`
+
+	// NextCursor The next page (older); null if there are no more.
+	NextCursor nullable.Nullable[string] `json:"next_cursor"`
+	Object     SRISyncRunListObject      `json:"object"`
+
+	// PrevCursor The previous page (newer); null on the first.
+	PrevCursor nullable.Nullable[string] `json:"prev_cursor"`
+}
+
+// SRISyncRunListObject defines model for SRISyncRunList.Object.
+type SRISyncRunListObject string
+
 // StockAdjustment defines model for StockAdjustment.
 type StockAdjustment struct {
 	CreatedAt time.Time `json:"created_at"`
@@ -28406,7 +28588,7 @@ type UpdateWebhookEndpoint struct {
 	URL      *string                        `json:"url,omitempty"`
 }
 
-// UpdateWebhookEndpointEvents One of `invoice.authorized`, `invoice.returned`, `invoice.not_authorized`, `invoice.annulled`, `credit_note.authorized`, `credit_note.returned`, `credit_note.not_authorized`, `credit_note.annulled`, `debit_note.authorized`, `debit_note.returned`, `debit_note.not_authorized`, `debit_note.annulled`, `withholding.authorized`, `withholding.returned`, `withholding.not_authorized`, `withholding.annulled`, `delivery_note.authorized`, `delivery_note.returned`, `delivery_note.not_authorized`, `delivery_note.annulled`, `purchase_settlement.authorized`, `purchase_settlement.returned`, `purchase_settlement.not_authorized`, `purchase_settlement.annulled`, `import.completed`, `import.failed`, `received_document.created`, `received_document.updated`, `series.created`, `series.gap_detected`, `series.duplicate_detected`, `series.collision_detected`, `series.gap_settled`, `series.updated`, `stock_level.fell_low`, `stock_level.ran_out`, `business.issuing_changed`, `contact.email_bounced`, `collection.recorded`, `collection.voided`, `invoice.withholding_applied`, `invoice.withholding_removed`, `invoice.collected`, `invoice.fell_overdue`, `quote.created`, `quote.updated`, `quote.sent`, `quote.accepted`, `quote.expired`, `quote.converted`, `quote.deleted`, or `*` for all events, including future ones. A `test` endpoint can't listen for a received document's events (`422 event_not_in_test`): `test` keeps no received documents. Each event's payload is in the document's `webhooks`.
+// UpdateWebhookEndpointEvents One of `invoice.authorized`, `invoice.returned`, `invoice.not_authorized`, `invoice.annulled`, `credit_note.authorized`, `credit_note.returned`, `credit_note.not_authorized`, `credit_note.annulled`, `debit_note.authorized`, `debit_note.returned`, `debit_note.not_authorized`, `debit_note.annulled`, `withholding.authorized`, `withholding.returned`, `withholding.not_authorized`, `withholding.annulled`, `delivery_note.authorized`, `delivery_note.returned`, `delivery_note.not_authorized`, `delivery_note.annulled`, `purchase_settlement.authorized`, `purchase_settlement.returned`, `purchase_settlement.not_authorized`, `purchase_settlement.annulled`, `import.completed`, `import.failed`, `received_document.created`, `received_document.updated`, `sri_sync.completed`, `sri_sync.failed`, `sri_sync.needs_verification`, `series.created`, `series.gap_detected`, `series.duplicate_detected`, `series.collision_detected`, `series.gap_settled`, `series.updated`, `stock_level.fell_low`, `stock_level.ran_out`, `business.issuing_changed`, `contact.email_bounced`, `collection.recorded`, `collection.voided`, `invoice.withholding_applied`, `invoice.withholding_removed`, `invoice.collected`, `invoice.fell_overdue`, `quote.created`, `quote.updated`, `quote.sent`, `quote.accepted`, `quote.expired`, `quote.converted`, `quote.deleted`, or `*` for all events, including future ones. A `test` endpoint can't listen for a received document's events (`422 event_not_in_test`): `test` keeps no received documents. Each event's payload is in the document's `webhooks`.
 type UpdateWebhookEndpointEvents string
 
 // Usage defines model for Usage.
@@ -28564,7 +28746,7 @@ type WebhookEndpoint struct {
 // WebhookEndpointEnvironment defines model for WebhookEndpoint.Environment.
 type WebhookEndpointEnvironment string
 
-// WebhookEndpointEvents One of `invoice.authorized`, `invoice.returned`, `invoice.not_authorized`, `invoice.annulled`, `credit_note.authorized`, `credit_note.returned`, `credit_note.not_authorized`, `credit_note.annulled`, `debit_note.authorized`, `debit_note.returned`, `debit_note.not_authorized`, `debit_note.annulled`, `withholding.authorized`, `withholding.returned`, `withholding.not_authorized`, `withholding.annulled`, `delivery_note.authorized`, `delivery_note.returned`, `delivery_note.not_authorized`, `delivery_note.annulled`, `purchase_settlement.authorized`, `purchase_settlement.returned`, `purchase_settlement.not_authorized`, `purchase_settlement.annulled`, `import.completed`, `import.failed`, `received_document.created`, `received_document.updated`, `series.created`, `series.gap_detected`, `series.duplicate_detected`, `series.collision_detected`, `series.gap_settled`, `series.updated`, `stock_level.fell_low`, `stock_level.ran_out`, `business.issuing_changed`, `contact.email_bounced`, `collection.recorded`, `collection.voided`, `invoice.withholding_applied`, `invoice.withholding_removed`, `invoice.collected`, `invoice.fell_overdue`, `quote.created`, `quote.updated`, `quote.sent`, `quote.accepted`, `quote.expired`, `quote.converted`, `quote.deleted`, or `*` for all events, including future ones. A `test` endpoint can't listen for a received document's events (`422 event_not_in_test`): `test` keeps no received documents. Each event's payload is in the document's `webhooks`.
+// WebhookEndpointEvents One of `invoice.authorized`, `invoice.returned`, `invoice.not_authorized`, `invoice.annulled`, `credit_note.authorized`, `credit_note.returned`, `credit_note.not_authorized`, `credit_note.annulled`, `debit_note.authorized`, `debit_note.returned`, `debit_note.not_authorized`, `debit_note.annulled`, `withholding.authorized`, `withholding.returned`, `withholding.not_authorized`, `withholding.annulled`, `delivery_note.authorized`, `delivery_note.returned`, `delivery_note.not_authorized`, `delivery_note.annulled`, `purchase_settlement.authorized`, `purchase_settlement.returned`, `purchase_settlement.not_authorized`, `purchase_settlement.annulled`, `import.completed`, `import.failed`, `received_document.created`, `received_document.updated`, `sri_sync.completed`, `sri_sync.failed`, `sri_sync.needs_verification`, `series.created`, `series.gap_detected`, `series.duplicate_detected`, `series.collision_detected`, `series.gap_settled`, `series.updated`, `stock_level.fell_low`, `stock_level.ran_out`, `business.issuing_changed`, `contact.email_bounced`, `collection.recorded`, `collection.voided`, `invoice.withholding_applied`, `invoice.withholding_removed`, `invoice.collected`, `invoice.fell_overdue`, `quote.created`, `quote.updated`, `quote.sent`, `quote.accepted`, `quote.expired`, `quote.converted`, `quote.deleted`, or `*` for all events, including future ones. A `test` endpoint can't listen for a received document's events (`422 event_not_in_test`): `test` keeps no received documents. Each event's payload is in the document's `webhooks`.
 type WebhookEndpointEvents string
 
 // WebhookEndpointObject defines model for WebhookEndpoint.Object.
@@ -31695,6 +31877,33 @@ type EcListSeriesGapsParams struct {
 	UpdatedAtLte *time.Time `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
 }
 
+// EcListSRISyncRunsParams defines parameters for EcListSRISyncRuns.
+type EcListSRISyncRunsParams struct {
+	// Limit How many per page, from 1 to 100.
+	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Cursor The `next_cursor` or `prev_cursor` of a previous response. Without a cursor, the first page.
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// CreatedAtGte Only what was created at or after this moment, ISO 8601 with its offset.
+	CreatedAtGte *time.Time `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
+
+	// CreatedAtLte Only what was created at or before this moment, ISO 8601 with its offset.
+	CreatedAtLte *time.Time `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
+
+	// UpdatedAtGte Only what last changed at or after this moment, ISO 8601 with its offset: poll with the time of your last read to get what changed since.
+	UpdatedAtGte *time.Time `form:"updated_at[gte],omitempty" json:"updated_at[gte],omitempty"`
+
+	// UpdatedAtLte Only what last changed at or before this moment, ISO 8601 with its offset.
+	UpdatedAtLte *time.Time `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
+}
+
+// EcCreateSRISyncParams defines parameters for EcCreateSRISync.
+type EcCreateSRISyncParams struct {
+	// IdempotencyKey Send the same key to retry safely: a repeat of the same request answers what the first answered, without doing it again. Keys are scoped to the business the call acts for and its environment; the same key with another request is `409 idempotency_key_reused`.
+	IdempotencyKey *string `json:"idempotency-key,omitempty"`
+}
+
 // EcCreateStockAdjustmentParams defines parameters for EcCreateStockAdjustment.
 type EcCreateStockAdjustmentParams struct {
 	// IdempotencyKey Required. Without it a retry could move the stock again. A retry with the same key and body answers the first answer instead; the same key with another body is `409 idempotency_key_reused`.
@@ -31795,7 +32004,7 @@ type StreamEventsParams struct {
 	// Cursor The `id` of an event to start after, for a client that can't send `Last-Event-ID`: the cursor the stream's messages carry as their `id`.
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 
-	// Types Only these event types, separated by commas, such as `invoice.authorized,invoice.returned`; every type when left out. One of `invoice.authorized`, `invoice.returned`, `invoice.not_authorized`, `invoice.annulled`, `credit_note.authorized`, `credit_note.returned`, `credit_note.not_authorized`, `credit_note.annulled`, `debit_note.authorized`, `debit_note.returned`, `debit_note.not_authorized`, `debit_note.annulled`, `withholding.authorized`, `withholding.returned`, `withholding.not_authorized`, `withholding.annulled`, `delivery_note.authorized`, `delivery_note.returned`, `delivery_note.not_authorized`, `delivery_note.annulled`, `purchase_settlement.authorized`, `purchase_settlement.returned`, `purchase_settlement.not_authorized`, `purchase_settlement.annulled`, `import.completed`, `import.failed`, `received_document.created`, `received_document.updated`, `series.created`, `series.gap_detected`, `series.duplicate_detected`, `series.collision_detected`, `series.gap_settled`, `series.updated`, `stock_level.fell_low`, `stock_level.ran_out`, `business.issuing_changed`, `contact.email_bounced`, `collection.recorded`, `collection.voided`, `invoice.withholding_applied`, `invoice.withholding_removed`, `invoice.collected`, `invoice.fell_overdue`, `quote.created`, `quote.updated`, `quote.sent`, `quote.accepted`, `quote.expired`, `quote.converted`, `quote.deleted`. A `test` key can't ask for a received document's events (`422 event_not_in_test`): `test` keeps no received documents.
+	// Types Only these event types, separated by commas, such as `invoice.authorized,invoice.returned`; every type when left out. One of `invoice.authorized`, `invoice.returned`, `invoice.not_authorized`, `invoice.annulled`, `credit_note.authorized`, `credit_note.returned`, `credit_note.not_authorized`, `credit_note.annulled`, `debit_note.authorized`, `debit_note.returned`, `debit_note.not_authorized`, `debit_note.annulled`, `withholding.authorized`, `withholding.returned`, `withholding.not_authorized`, `withholding.annulled`, `delivery_note.authorized`, `delivery_note.returned`, `delivery_note.not_authorized`, `delivery_note.annulled`, `purchase_settlement.authorized`, `purchase_settlement.returned`, `purchase_settlement.not_authorized`, `purchase_settlement.annulled`, `import.completed`, `import.failed`, `received_document.created`, `received_document.updated`, `sri_sync.completed`, `sri_sync.failed`, `sri_sync.needs_verification`, `series.created`, `series.gap_detected`, `series.duplicate_detected`, `series.collision_detected`, `series.gap_settled`, `series.updated`, `stock_level.fell_low`, `stock_level.ran_out`, `business.issuing_changed`, `contact.email_bounced`, `collection.recorded`, `collection.voided`, `invoice.withholding_applied`, `invoice.withholding_removed`, `invoice.collected`, `invoice.fell_overdue`, `quote.created`, `quote.updated`, `quote.sent`, `quote.accepted`, `quote.expired`, `quote.converted`, `quote.deleted`. A `test` key can't ask for a received document's events (`422 event_not_in_test`): `test` keeps no received documents.
 	Types *string `form:"types,omitempty" json:"types,omitempty"`
 
 	// LastEventID The `id` of the last event received: the stream starts after it. It wins over `cursor`.
@@ -31850,7 +32059,7 @@ type ListWebhookDeliveriesParams struct {
 	UpdatedAtLte *time.Time                         `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
 	Status       *ListWebhookDeliveriesParamsStatus `form:"status,omitempty" json:"status,omitempty"`
 
-	// Type Only those of this event type, one of `invoice.authorized`, `invoice.returned`, `invoice.not_authorized`, `invoice.annulled`, `credit_note.authorized`, `credit_note.returned`, `credit_note.not_authorized`, `credit_note.annulled`, `debit_note.authorized`, `debit_note.returned`, `debit_note.not_authorized`, `debit_note.annulled`, `withholding.authorized`, `withholding.returned`, `withholding.not_authorized`, `withholding.annulled`, `delivery_note.authorized`, `delivery_note.returned`, `delivery_note.not_authorized`, `delivery_note.annulled`, `purchase_settlement.authorized`, `purchase_settlement.returned`, `purchase_settlement.not_authorized`, `purchase_settlement.annulled`, `import.completed`, `import.failed`, `received_document.created`, `received_document.updated`, `series.created`, `series.gap_detected`, `series.duplicate_detected`, `series.collision_detected`, `series.gap_settled`, `series.updated`, `stock_level.fell_low`, `stock_level.ran_out`, `business.issuing_changed`, `contact.email_bounced`, `collection.recorded`, `collection.voided`, `invoice.withholding_applied`, `invoice.withholding_removed`, `invoice.collected`, `invoice.fell_overdue`, `quote.created`, `quote.updated`, `quote.sent`, `quote.accepted`, `quote.expired`, `quote.converted`, `quote.deleted`: an unknown one is `422 webhook_event_unknown`, as on the endpoint itself.
+	// Type Only those of this event type, one of `invoice.authorized`, `invoice.returned`, `invoice.not_authorized`, `invoice.annulled`, `credit_note.authorized`, `credit_note.returned`, `credit_note.not_authorized`, `credit_note.annulled`, `debit_note.authorized`, `debit_note.returned`, `debit_note.not_authorized`, `debit_note.annulled`, `withholding.authorized`, `withholding.returned`, `withholding.not_authorized`, `withholding.annulled`, `delivery_note.authorized`, `delivery_note.returned`, `delivery_note.not_authorized`, `delivery_note.annulled`, `purchase_settlement.authorized`, `purchase_settlement.returned`, `purchase_settlement.not_authorized`, `purchase_settlement.annulled`, `import.completed`, `import.failed`, `received_document.created`, `received_document.updated`, `sri_sync.completed`, `sri_sync.failed`, `sri_sync.needs_verification`, `series.created`, `series.gap_detected`, `series.duplicate_detected`, `series.collision_detected`, `series.gap_settled`, `series.updated`, `stock_level.fell_low`, `stock_level.ran_out`, `business.issuing_changed`, `contact.email_bounced`, `collection.recorded`, `collection.voided`, `invoice.withholding_applied`, `invoice.withholding_removed`, `invoice.collected`, `invoice.fell_overdue`, `quote.created`, `quote.updated`, `quote.sent`, `quote.accepted`, `quote.expired`, `quote.converted`, `quote.deleted`: an unknown one is `422 webhook_event_unknown`, as on the endpoint itself.
 	Type *string `form:"type,omitempty" json:"type,omitempty"`
 
 	// ResourceID Only those of events about this resource, the `id` of their `data`: a document, a series, a stock level …
@@ -32970,6 +33179,78 @@ type SeriesUpdatedJSONBodyReplay bool
 // SeriesUpdatedJSONBodyType defines model for SeriesUpdatedJSONBody.Type.
 type SeriesUpdatedJSONBodyType string
 
+// SRISyncCompletedJSONBody defines body for SRISyncCompleted for application/json ContentType.
+type SRISyncCompletedJSONBody struct {
+	// APIVersion The version of the API the envelope and its `data` are written in. `/v1` only adds to them; a change that breaks a receiver would come under another version.
+	APIVersion SRISyncCompletedJSONBodyAPIVersion `json:"api_version"`
+	Data       SRISyncRun                         `json:"data"`
+
+	// ID The event's id, also its `webhook-id` header: deduplicate by it.
+	ID string `json:"id"`
+
+	// Replay Present, and true, only on a delivery a replay replayed (`POST /v1/webhook-endpoints/{id}/replay`).
+	Replay    *SRISyncCompletedJSONBodyReplay `json:"replay,omitempty"`
+	Timestamp time.Time                       `json:"timestamp"`
+	Type      SRISyncCompletedJSONBodyType    `json:"type"`
+}
+
+// SRISyncCompletedJSONBodyAPIVersion defines model for SRISyncCompletedJSONBody.APIVersion.
+type SRISyncCompletedJSONBodyAPIVersion string
+
+// SRISyncCompletedJSONBodyReplay defines model for SRISyncCompletedJSONBody.Replay.
+type SRISyncCompletedJSONBodyReplay bool
+
+// SRISyncCompletedJSONBodyType defines model for SRISyncCompletedJSONBody.Type.
+type SRISyncCompletedJSONBodyType string
+
+// SRISyncFailedJSONBody defines body for SRISyncFailed for application/json ContentType.
+type SRISyncFailedJSONBody struct {
+	// APIVersion The version of the API the envelope and its `data` are written in. `/v1` only adds to them; a change that breaks a receiver would come under another version.
+	APIVersion SRISyncFailedJSONBodyAPIVersion `json:"api_version"`
+	Data       SRISyncRun                      `json:"data"`
+
+	// ID The event's id, also its `webhook-id` header: deduplicate by it.
+	ID string `json:"id"`
+
+	// Replay Present, and true, only on a delivery a replay replayed (`POST /v1/webhook-endpoints/{id}/replay`).
+	Replay    *SRISyncFailedJSONBodyReplay `json:"replay,omitempty"`
+	Timestamp time.Time                    `json:"timestamp"`
+	Type      SRISyncFailedJSONBodyType    `json:"type"`
+}
+
+// SRISyncFailedJSONBodyAPIVersion defines model for SRISyncFailedJSONBody.APIVersion.
+type SRISyncFailedJSONBodyAPIVersion string
+
+// SRISyncFailedJSONBodyReplay defines model for SRISyncFailedJSONBody.Replay.
+type SRISyncFailedJSONBodyReplay bool
+
+// SRISyncFailedJSONBodyType defines model for SRISyncFailedJSONBody.Type.
+type SRISyncFailedJSONBodyType string
+
+// SRISyncNeedsVerificationJSONBody defines body for SRISyncNeedsVerification for application/json ContentType.
+type SRISyncNeedsVerificationJSONBody struct {
+	// APIVersion The version of the API the envelope and its `data` are written in. `/v1` only adds to them; a change that breaks a receiver would come under another version.
+	APIVersion SRISyncNeedsVerificationJSONBodyAPIVersion `json:"api_version"`
+	Data       SRISyncRun                                 `json:"data"`
+
+	// ID The event's id, also its `webhook-id` header: deduplicate by it.
+	ID string `json:"id"`
+
+	// Replay Present, and true, only on a delivery a replay replayed (`POST /v1/webhook-endpoints/{id}/replay`).
+	Replay    *SRISyncNeedsVerificationJSONBodyReplay `json:"replay,omitempty"`
+	Timestamp time.Time                               `json:"timestamp"`
+	Type      SRISyncNeedsVerificationJSONBodyType    `json:"type"`
+}
+
+// SRISyncNeedsVerificationJSONBodyAPIVersion defines model for SRISyncNeedsVerificationJSONBody.APIVersion.
+type SRISyncNeedsVerificationJSONBodyAPIVersion string
+
+// SRISyncNeedsVerificationJSONBodyReplay defines model for SRISyncNeedsVerificationJSONBody.Replay.
+type SRISyncNeedsVerificationJSONBodyReplay bool
+
+// SRISyncNeedsVerificationJSONBodyType defines model for SRISyncNeedsVerificationJSONBody.Type.
+type SRISyncNeedsVerificationJSONBodyType string
+
 // StockLevelFellLowJSONBody defines body for StockLevelFellLow for application/json ContentType.
 type StockLevelFellLowJSONBody struct {
 	// APIVersion The version of the API the envelope and its `data` are written in. `/v1` only adds to them; a change that breaks a receiver would come under another version.
@@ -33231,6 +33512,9 @@ type EcCreateSeriesJSONRequestBody = CreateSeries
 // EcUpdateSeriesJSONRequestBody defines body for EcUpdateSeries for application/json ContentType.
 type EcUpdateSeriesJSONRequestBody EcUpdateSeriesJSONBody
 
+// EcCreateSRISyncJSONRequestBody defines body for EcCreateSRISync for application/json ContentType.
+type EcCreateSRISyncJSONRequestBody = CreateSRISync
+
 // EcCreateStockAdjustmentJSONRequestBody defines body for EcCreateStockAdjustment for application/json ContentType.
 type EcCreateStockAdjustmentJSONRequestBody = CreateStockAdjustment
 
@@ -33398,6 +33682,15 @@ type SeriesGapSettledJSONRequestBody SeriesGapSettledJSONBody
 
 // SeriesUpdatedJSONRequestBody defines body for SeriesUpdated for application/json ContentType.
 type SeriesUpdatedJSONRequestBody SeriesUpdatedJSONBody
+
+// SRISyncCompletedJSONRequestBody defines body for SRISyncCompleted for application/json ContentType.
+type SRISyncCompletedJSONRequestBody SRISyncCompletedJSONBody
+
+// SRISyncFailedJSONRequestBody defines body for SRISyncFailed for application/json ContentType.
+type SRISyncFailedJSONRequestBody SRISyncFailedJSONBody
+
+// SRISyncNeedsVerificationJSONRequestBody defines body for SRISyncNeedsVerification for application/json ContentType.
+type SRISyncNeedsVerificationJSONRequestBody SRISyncNeedsVerificationJSONBody
 
 // StockLevelFellLowJSONRequestBody defines body for StockLevelFellLow for application/json ContentType.
 type StockLevelFellLowJSONRequestBody StockLevelFellLowJSONBody
@@ -44849,6 +45142,38 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/ec/series/{id}/gaps (the `EcListSeriesGaps` operationId).
 	EcListSeriesGaps(ctx context.Context, id ID, params *EcListSeriesGapsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// EcListSRISyncRuns List SRI received-document sync runs
+	//
+	// Lists automatic and manual SRI received-document sync runs for the business, newest first.
+	//
+	// Corresponds with GET /v1/ec/sri-sync (the `EcListSRISyncRuns` operationId).
+	EcListSRISyncRuns(ctx context.Context, params *EcListSRISyncRunsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcCreateSRISyncWithBody Trigger an automatic SRI received-documents sync
+	//
+	// Queues a received-documents sync (automatic catch-up up to 31 days, or an explicit historical backfill up to 4 years walked month by month, ending yesterday) for a connected live business on Pro or higher. Returns an existing in-flight run when one is already queued or running.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/ec/sri-sync (the `EcCreateSRISync` operationId).
+	EcCreateSRISyncWithBody(ctx context.Context, params *EcCreateSRISyncParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcCreateSRISync Trigger an automatic SRI received-documents sync
+	//
+	// Queues a received-documents sync (automatic catch-up up to 31 days, or an explicit historical backfill up to 4 years walked month by month, ending yesterday) for a connected live business on Pro or higher. Returns an existing in-flight run when one is already queued or running.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/ec/sri-sync (the `EcCreateSRISync` operationId).
+	EcCreateSRISync(ctx context.Context, params *EcCreateSRISyncParams, body EcCreateSRISyncJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcGetSRISyncRun Get one SRI sync run
+	//
+	// Returns the current status, date window and document counts of one SRI received-documents sync run.
+	//
+	// Corresponds with GET /v1/ec/sri-sync/{id} (the `EcGetSRISyncRun` operationId).
+	EcGetSRISyncRun(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// EcGetSRIInvoice Read an invoice from the SRI
 	//
 	// Asks the SRI for an invoice addressed to anyone, including one whose annulment is pending, and reads it without storing it: enough to issue a withholding on it. A `test` key asks the SRI's testing service and a `live` key its real one; the access key must belong to the same environment. The SRI only answers for documents from the last 60 days. `sandbox` never asks it: its SRI simulator answers for the Sandbox business's received invoices (keyed `ambiente 1`), and any other key is not found. An answer may be kept for a minute (`Cache-Control`). To keep a document in your records, upload its XML or the SRI's report with `POST /v1/ec/imports`.
@@ -47429,6 +47754,78 @@ func (c *Client) EcUpdateSeries(ctx context.Context, id ID, body EcUpdateSeriesJ
 // Corresponds with GET /v1/ec/series/{id}/gaps (the `EcListSeriesGaps` operationId).
 func (c *Client) EcListSeriesGaps(ctx context.Context, id ID, params *EcListSeriesGapsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcListSeriesGapsRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcListSRISyncRuns List SRI received-document sync runs
+//
+// Lists automatic and manual SRI received-document sync runs for the business, newest first.
+//
+// Corresponds with GET /v1/ec/sri-sync (the `EcListSRISyncRuns` operationId).
+func (c *Client) EcListSRISyncRuns(ctx context.Context, params *EcListSRISyncRunsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcListSRISyncRunsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcCreateSRISyncWithBody Trigger an automatic SRI received-documents sync
+//
+// Queues a received-documents sync (automatic catch-up up to 31 days, or an explicit historical backfill up to 4 years walked month by month, ending yesterday) for a connected live business on Pro or higher. Returns an existing in-flight run when one is already queued or running.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/ec/sri-sync (the `EcCreateSRISync` operationId).
+func (c *Client) EcCreateSRISyncWithBody(ctx context.Context, params *EcCreateSRISyncParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcCreateSRISyncRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcCreateSRISync Trigger an automatic SRI received-documents sync
+//
+// Queues a received-documents sync (automatic catch-up up to 31 days, or an explicit historical backfill up to 4 years walked month by month, ending yesterday) for a connected live business on Pro or higher. Returns an existing in-flight run when one is already queued or running.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/ec/sri-sync (the `EcCreateSRISync` operationId).
+func (c *Client) EcCreateSRISync(ctx context.Context, params *EcCreateSRISyncParams, body EcCreateSRISyncJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcCreateSRISyncRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcGetSRISyncRun Get one SRI sync run
+//
+// Returns the current status, date window and document counts of one SRI received-documents sync run.
+//
+// Corresponds with GET /v1/ec/sri-sync/{id} (the `EcGetSRISyncRun` operationId).
+func (c *Client) EcGetSRISyncRun(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcGetSRISyncRunRequest(c.Server, id)
 	if err != nil {
 		return nil, err
 	}
@@ -54483,6 +54880,209 @@ func NewEcListSeriesGapsRequest(server string, id ID, params *EcListSeriesGapsPa
 	return req, nil
 }
 
+// NewEcListSRISyncRunsRequest constructs an http.Request for the EcListSRISyncRuns method
+func NewEcListSRISyncRunsRequest(server string, params *EcListSRISyncRunsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/ec/sri-sync"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CreatedAtGte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_at[gte]", *params.CreatedAtGte, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CreatedAtLte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_at[lte]", *params.CreatedAtLte, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.UpdatedAtGte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "updated_at[gte]", *params.UpdatedAtGte, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.UpdatedAtLte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "updated_at[lte]", *params.UpdatedAtLte, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEcCreateSRISyncRequest calls the generic EcCreateSRISync builder with application/json body
+func NewEcCreateSRISyncRequest(server string, params *EcCreateSRISyncParams, body EcCreateSRISyncJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewEcCreateSRISyncRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewEcCreateSRISyncRequestWithBody constructs an http.Request for the EcCreateSRISync method, with any body, and a specified content type
+func NewEcCreateSRISyncRequestWithBody(server string, params *EcCreateSRISyncParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/ec/sri-sync"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("idempotency-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewEcGetSRISyncRunRequest constructs an http.Request for the EcGetSRISyncRun method
+func NewEcGetSRISyncRunRequest(server string, id ID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/ec/sri-sync/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewEcGetSRIInvoiceRequest constructs an http.Request for the EcGetSRIInvoice method
 func NewEcGetSRIInvoiceRequest(server string, accessKey string) (*http.Request, error) {
 	var err error
@@ -57316,6 +57916,42 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /v1/ec/series/{id}/gaps (the `EcListSeriesGaps` operationId).
 	EcListSeriesGapsWithResponse(ctx context.Context, id ID, params *EcListSeriesGapsParams, reqEditors ...RequestEditorFn) (*EcListSeriesGapsResponse, error)
+
+	// EcListSRISyncRunsWithResponse List SRI received-document sync runs
+	//
+	// Lists automatic and manual SRI received-document sync runs for the business, newest first.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/ec/sri-sync (the `EcListSRISyncRuns` operationId).
+	EcListSRISyncRunsWithResponse(ctx context.Context, params *EcListSRISyncRunsParams, reqEditors ...RequestEditorFn) (*EcListSRISyncRunsResponse, error)
+
+	// EcCreateSRISyncWithBodyWithResponse Trigger an automatic SRI received-documents sync
+	//
+	// Queues a received-documents sync (automatic catch-up up to 31 days, or an explicit historical backfill up to 4 years walked month by month, ending yesterday) for a connected live business on Pro or higher. Returns an existing in-flight run when one is already queued or running.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/ec/sri-sync (the `EcCreateSRISync` operationId).
+	EcCreateSRISyncWithBodyWithResponse(ctx context.Context, params *EcCreateSRISyncParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcCreateSRISyncResponse, error)
+
+	// EcCreateSRISyncWithResponse Trigger an automatic SRI received-documents sync
+	//
+	// Queues a received-documents sync (automatic catch-up up to 31 days, or an explicit historical backfill up to 4 years walked month by month, ending yesterday) for a connected live business on Pro or higher. Returns an existing in-flight run when one is already queued or running.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/ec/sri-sync (the `EcCreateSRISync` operationId).
+	EcCreateSRISyncWithResponse(ctx context.Context, params *EcCreateSRISyncParams, body EcCreateSRISyncJSONRequestBody, reqEditors ...RequestEditorFn) (*EcCreateSRISyncResponse, error)
+
+	// EcGetSRISyncRunWithResponse Get one SRI sync run
+	//
+	// Returns the current status, date window and document counts of one SRI received-documents sync run.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/ec/sri-sync/{id} (the `EcGetSRISyncRun` operationId).
+	EcGetSRISyncRunWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetSRISyncRunResponse, error)
 
 	// EcGetSRIInvoiceWithResponse Read an invoice from the SRI
 	//
@@ -65228,6 +65864,278 @@ func (r EcListSeriesGapsResponse) ContentType() string {
 	return ""
 }
 
+// EcListSRISyncRunsResponse200Headers the declared response headers of an HTTP 200 response for EcListSRISyncRuns
+type EcListSRISyncRunsResponse200Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcListSRISyncRunsResponse401Headers the declared response headers of an HTTP 401 response for EcListSRISyncRuns
+type EcListSRISyncRunsResponse401Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcListSRISyncRunsResponse409Headers the declared response headers of an HTTP 409 response for EcListSRISyncRuns
+type EcListSRISyncRunsResponse409Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcListSRISyncRunsResponse422Headers the declared response headers of an HTTP 422 response for EcListSRISyncRuns
+type EcListSRISyncRunsResponse422Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcListSRISyncRunsResponse429Headers the declared response headers of an HTTP 429 response for EcListSRISyncRuns
+type EcListSRISyncRunsResponse429Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+	RetryAfter      *string
+}
+
+type EcListSRISyncRunsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SRISyncRunList
+	// ApplicationProblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationProblemJSON401 *Problem
+	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationProblemJSON403 *KeyNotPermitted
+	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationProblemJSON404 *BusinessNotFound
+	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationProblemJSON409 *Problem
+	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationProblemJSON422 *Problem
+	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationProblemJSON429 *RateLimited
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *EcListSRISyncRunsResponse200Headers
+	// Headers401 the parsed response headers for an HTTP 401 response
+	Headers401 *EcListSRISyncRunsResponse401Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *EcListSRISyncRunsResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *EcListSRISyncRunsResponse422Headers
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *EcListSRISyncRunsResponse429Headers
+}
+
+// Status returns HTTPResponse.Status
+func (r EcListSRISyncRunsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcListSRISyncRunsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcListSRISyncRunsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// EcCreateSRISyncResponse202Headers the declared response headers of an HTTP 202 response for EcCreateSRISync
+type EcCreateSRISyncResponse202Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcCreateSRISyncResponse401Headers the declared response headers of an HTTP 401 response for EcCreateSRISync
+type EcCreateSRISyncResponse401Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcCreateSRISyncResponse403Headers the declared response headers of an HTTP 403 response for EcCreateSRISync
+type EcCreateSRISyncResponse403Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcCreateSRISyncResponse409Headers the declared response headers of an HTTP 409 response for EcCreateSRISync
+type EcCreateSRISyncResponse409Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcCreateSRISyncResponse422Headers the declared response headers of an HTTP 422 response for EcCreateSRISync
+type EcCreateSRISyncResponse422Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcCreateSRISyncResponse429Headers the declared response headers of an HTTP 429 response for EcCreateSRISync
+type EcCreateSRISyncResponse429Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+	RetryAfter      *string
+}
+
+type EcCreateSRISyncResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *SRISyncRun
+	// ApplicationProblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationProblemJSON400 *BodyNotJSON
+	// ApplicationProblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationProblemJSON401 *Problem
+	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationProblemJSON403 *Problem
+	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationProblemJSON404 *BusinessNotFound
+	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationProblemJSON409 *Problem
+	// ApplicationProblemJSON413 the response for an HTTP 413 `application/problem+json` response
+	ApplicationProblemJSON413 *BodyTooLarge
+	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationProblemJSON422 *Problem
+	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationProblemJSON429 *RateLimited
+	// Headers202 the parsed response headers for an HTTP 202 response
+	Headers202 *EcCreateSRISyncResponse202Headers
+	// Headers401 the parsed response headers for an HTTP 401 response
+	Headers401 *EcCreateSRISyncResponse401Headers
+	// Headers403 the parsed response headers for an HTTP 403 response
+	Headers403 *EcCreateSRISyncResponse403Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *EcCreateSRISyncResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *EcCreateSRISyncResponse422Headers
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *EcCreateSRISyncResponse429Headers
+}
+
+// Status returns HTTPResponse.Status
+func (r EcCreateSRISyncResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcCreateSRISyncResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcCreateSRISyncResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// EcGetSRISyncRunResponse200Headers the declared response headers of an HTTP 200 response for EcGetSRISyncRun
+type EcGetSRISyncRunResponse200Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcGetSRISyncRunResponse401Headers the declared response headers of an HTTP 401 response for EcGetSRISyncRun
+type EcGetSRISyncRunResponse401Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcGetSRISyncRunResponse404Headers the declared response headers of an HTTP 404 response for EcGetSRISyncRun
+type EcGetSRISyncRunResponse404Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcGetSRISyncRunResponse409Headers the declared response headers of an HTTP 409 response for EcGetSRISyncRun
+type EcGetSRISyncRunResponse409Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcGetSRISyncRunResponse422Headers the declared response headers of an HTTP 422 response for EcGetSRISyncRun
+type EcGetSRISyncRunResponse422Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcGetSRISyncRunResponse429Headers the declared response headers of an HTTP 429 response for EcGetSRISyncRun
+type EcGetSRISyncRunResponse429Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+	RetryAfter      *string
+}
+
+type EcGetSRISyncRunResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SRISyncRun
+	// ApplicationProblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationProblemJSON401 *Problem
+	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationProblemJSON403 *KeyNotPermitted
+	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationProblemJSON404 *Problem
+	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationProblemJSON409 *Problem
+	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationProblemJSON422 *Problem
+	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationProblemJSON429 *RateLimited
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *EcGetSRISyncRunResponse200Headers
+	// Headers401 the parsed response headers for an HTTP 401 response
+	Headers401 *EcGetSRISyncRunResponse401Headers
+	// Headers404 the parsed response headers for an HTTP 404 response
+	Headers404 *EcGetSRISyncRunResponse404Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *EcGetSRISyncRunResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *EcGetSRISyncRunResponse422Headers
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *EcGetSRISyncRunResponse429Headers
+}
+
+// Status returns HTTPResponse.Status
+func (r EcGetSRISyncRunResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcGetSRISyncRunResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcGetSRISyncRunResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // EcGetSRIInvoiceResponse200Headers the declared response headers of an HTTP 200 response for EcGetSRIInvoice
 type EcGetSRIInvoiceResponse200Headers struct {
 	RateLimit       *string
@@ -69338,6 +70246,66 @@ func (c *ClientWithResponses) EcListSeriesGapsWithResponse(ctx context.Context, 
 		return nil, err
 	}
 	return ParseEcListSeriesGapsResponse(rsp)
+}
+
+// EcListSRISyncRunsWithResponse List SRI received-document sync runs
+//
+// Lists automatic and manual SRI received-document sync runs for the business, newest first.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/ec/sri-sync (the `EcListSRISyncRuns` operationId).
+func (c *ClientWithResponses) EcListSRISyncRunsWithResponse(ctx context.Context, params *EcListSRISyncRunsParams, reqEditors ...RequestEditorFn) (*EcListSRISyncRunsResponse, error) {
+	rsp, err := c.EcListSRISyncRuns(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcListSRISyncRunsResponse(rsp)
+}
+
+// EcCreateSRISyncWithBodyWithResponse Trigger an automatic SRI received-documents sync
+//
+// Queues a received-documents sync (automatic catch-up up to 31 days, or an explicit historical backfill up to 4 years walked month by month, ending yesterday) for a connected live business on Pro or higher. Returns an existing in-flight run when one is already queued or running.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/ec/sri-sync (the `EcCreateSRISync` operationId).
+func (c *ClientWithResponses) EcCreateSRISyncWithBodyWithResponse(ctx context.Context, params *EcCreateSRISyncParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcCreateSRISyncResponse, error) {
+	rsp, err := c.EcCreateSRISyncWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcCreateSRISyncResponse(rsp)
+}
+
+// EcCreateSRISyncWithResponse Trigger an automatic SRI received-documents sync
+//
+// Queues a received-documents sync (automatic catch-up up to 31 days, or an explicit historical backfill up to 4 years walked month by month, ending yesterday) for a connected live business on Pro or higher. Returns an existing in-flight run when one is already queued or running.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/ec/sri-sync (the `EcCreateSRISync` operationId).
+func (c *ClientWithResponses) EcCreateSRISyncWithResponse(ctx context.Context, params *EcCreateSRISyncParams, body EcCreateSRISyncJSONRequestBody, reqEditors ...RequestEditorFn) (*EcCreateSRISyncResponse, error) {
+	rsp, err := c.EcCreateSRISync(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcCreateSRISyncResponse(rsp)
+}
+
+// EcGetSRISyncRunWithResponse Get one SRI sync run
+//
+// Returns the current status, date window and document counts of one SRI received-documents sync run.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/ec/sri-sync/{id} (the `EcGetSRISyncRun` operationId).
+func (c *ClientWithResponses) EcGetSRISyncRunWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetSRISyncRunResponse, error) {
+	rsp, err := c.EcGetSRISyncRun(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcGetSRISyncRunResponse(rsp)
 }
 
 // EcGetSRIInvoiceWithResponse Read an invoice from the SRI
@@ -84864,6 +85832,543 @@ func ParseEcListSeriesGapsResponse(rsp *http.Response) (*EcListSeriesGapsRespons
 	return response, nil
 }
 
+// ParseEcListSRISyncRunsResponse parses an HTTP response from a EcListSRISyncRunsWithResponse call
+func ParseEcListSRISyncRunsResponse(rsp *http.Response) (*EcListSRISyncRunsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcListSRISyncRunsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SRISyncRunList
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest KeyNotPermitted
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest BusinessNotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers EcListSRISyncRunsResponse200Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers200 = &headers
+	case rsp.StatusCode == 401:
+		var headers EcListSRISyncRunsResponse401Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers401 = &headers
+	case rsp.StatusCode == 409:
+		var headers EcListSRISyncRunsResponse409Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers EcListSRISyncRunsResponse422Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 429:
+		var headers EcListSRISyncRunsResponse429Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseEcCreateSRISyncResponse parses an HTTP response from a EcCreateSRISyncWithResponse call
+func ParseEcCreateSRISyncResponse(rsp *http.Response) (*EcCreateSRISyncResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcCreateSRISyncResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest SRISyncRun
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BodyNotJSON
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest BusinessNotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest BodyTooLarge
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 202:
+		var headers EcCreateSRISyncResponse202Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers202 = &headers
+	case rsp.StatusCode == 401:
+		var headers EcCreateSRISyncResponse401Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers401 = &headers
+	case rsp.StatusCode == 403:
+		var headers EcCreateSRISyncResponse403Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers403 = &headers
+	case rsp.StatusCode == 409:
+		var headers EcCreateSRISyncResponse409Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers EcCreateSRISyncResponse422Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 429:
+		var headers EcCreateSRISyncResponse429Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseEcGetSRISyncRunResponse parses an HTTP response from a EcGetSRISyncRunWithResponse call
+func ParseEcGetSRISyncRunResponse(rsp *http.Response) (*EcGetSRISyncRunResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcGetSRISyncRunResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SRISyncRun
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest KeyNotPermitted
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers EcGetSRISyncRunResponse200Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers200 = &headers
+	case rsp.StatusCode == 401:
+		var headers EcGetSRISyncRunResponse401Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers401 = &headers
+	case rsp.StatusCode == 404:
+		var headers EcGetSRISyncRunResponse404Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers404 = &headers
+	case rsp.StatusCode == 409:
+		var headers EcGetSRISyncRunResponse409Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers EcGetSRISyncRunResponse422Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 429:
+		var headers EcGetSRISyncRunResponse429Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
 // ParseEcGetSRIInvoiceResponse parses an HTTP response from a EcGetSRIInvoiceWithResponse call
 func ParseEcGetSRIInvoiceResponse(rsp *http.Response) (*EcGetSRIInvoiceResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -89538,6 +91043,21 @@ type WebhookInitiatorInterface interface {
 
 	SeriesUpdated(ctx context.Context, targetURL string, body SeriesUpdatedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// SRISyncCompletedWithBody fires the sri_sync.completed webhook with any body
+	SRISyncCompletedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	SRISyncCompleted(ctx context.Context, targetURL string, body SRISyncCompletedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SRISyncFailedWithBody fires the sri_sync.failed webhook with any body
+	SRISyncFailedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	SRISyncFailed(ctx context.Context, targetURL string, body SRISyncFailedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SRISyncNeedsVerificationWithBody fires the sri_sync.needs_verification webhook with any body
+	SRISyncNeedsVerificationWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	SRISyncNeedsVerification(ctx context.Context, targetURL string, body SRISyncNeedsVerificationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// StockLevelFellLowWithBody fires the stock_level.fell_low webhook with any body
 	StockLevelFellLowWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -90639,6 +92159,78 @@ func (p *WebhookInitiator) SeriesUpdatedWithBody(ctx context.Context, targetURL 
 
 func (p *WebhookInitiator) SeriesUpdated(ctx context.Context, targetURL string, body SeriesUpdatedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSeriesUpdatedWebhookRequest(targetURL, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) SRISyncCompletedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSRISyncCompletedWebhookRequestWithBody(targetURL, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) SRISyncCompleted(ctx context.Context, targetURL string, body SRISyncCompletedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSRISyncCompletedWebhookRequest(targetURL, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) SRISyncFailedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSRISyncFailedWebhookRequestWithBody(targetURL, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) SRISyncFailed(ctx context.Context, targetURL string, body SRISyncFailedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSRISyncFailedWebhookRequest(targetURL, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) SRISyncNeedsVerificationWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSRISyncNeedsVerificationWebhookRequestWithBody(targetURL, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) SRISyncNeedsVerification(ctx context.Context, targetURL string, body SRISyncNeedsVerificationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSRISyncNeedsVerificationWebhookRequest(targetURL, body)
 	if err != nil {
 		return nil, err
 	}
@@ -92170,6 +93762,99 @@ func NewSeriesUpdatedWebhookRequest(targetURL string, body SeriesUpdatedJSONRequ
 
 // NewSeriesUpdatedWebhookRequestWithBody builds a POST request for the series.updated webhook with any body
 func NewSeriesUpdatedWebhookRequestWithBody(targetURL string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+	_ = err
+
+	reqURL, err := url.Parse(targetURL)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, reqURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewSRISyncCompletedWebhookRequest builds a application/json POST request for the sri_sync.completed webhook
+func NewSRISyncCompletedWebhookRequest(targetURL string, body SRISyncCompletedJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSRISyncCompletedWebhookRequestWithBody(targetURL, "application/json", bodyReader)
+}
+
+// NewSRISyncCompletedWebhookRequestWithBody builds a POST request for the sri_sync.completed webhook with any body
+func NewSRISyncCompletedWebhookRequestWithBody(targetURL string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+	_ = err
+
+	reqURL, err := url.Parse(targetURL)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, reqURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewSRISyncFailedWebhookRequest builds a application/json POST request for the sri_sync.failed webhook
+func NewSRISyncFailedWebhookRequest(targetURL string, body SRISyncFailedJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSRISyncFailedWebhookRequestWithBody(targetURL, "application/json", bodyReader)
+}
+
+// NewSRISyncFailedWebhookRequestWithBody builds a POST request for the sri_sync.failed webhook with any body
+func NewSRISyncFailedWebhookRequestWithBody(targetURL string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+	_ = err
+
+	reqURL, err := url.Parse(targetURL)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, reqURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewSRISyncNeedsVerificationWebhookRequest builds a application/json POST request for the sri_sync.needs_verification webhook
+func NewSRISyncNeedsVerificationWebhookRequest(targetURL string, body SRISyncNeedsVerificationJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSRISyncNeedsVerificationWebhookRequestWithBody(targetURL, "application/json", bodyReader)
+}
+
+// NewSRISyncNeedsVerificationWebhookRequestWithBody builds a POST request for the sri_sync.needs_verification webhook with any body
+func NewSRISyncNeedsVerificationWebhookRequestWithBody(targetURL string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 	_ = err
 
