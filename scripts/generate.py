@@ -19,12 +19,6 @@ for _, _, op in operations:
             param['schema'] = array
             param['schema']['x-go-type-skip-optional-pointer'] = True
 
-# UUIDs and the 'none' sentinel are both plain strings in this header.
-cash = spec['components']['parameters']['FiscalbaseCashShift']['schema']
-assert all(option['type'] == 'string' for option in cash['anyOf'])
-cash.clear()
-cash['type'] = 'string'
-
 # Give the identical document union one name across the list and get APIs.
 union = schemas['DocumentPage']['properties']['data']['items']
 for _, _, op in operations:
@@ -68,11 +62,21 @@ with tempfile.NamedTemporaryFile(suffix='.json', mode='w') as f:
     subprocess.run(['go', 'run', 'github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@v2.9.0',
                     '-config', 'scripts/codegen.yaml', f.name], check=True)
 
+params = spec['components'].get('parameters', {})
+
+def resolve_param(p):
+    if '$ref' in p:
+        prefix = '#/components/parameters/'
+        assert p['$ref'].startswith(prefix)
+        return params[p['$ref'][len(prefix):]]
+    return p
+
 banner = '// Code generated from spec/openapi.json; DO NOT EDIT.\npackage fiscalbase\n\n'
 with Path('routes.gen.go').open('w') as out:
     out.write(banner + 'var requiredKeyPaths = []string{\n')
     for method, path, op in operations:
-        if any(p.get('name') == 'idempotency-key' and p['required'] for p in op.get('parameters', [])):
+        if any((rp := resolve_param(p)).get('name', '').lower() == 'idempotency-key' and rp.get('required')
+               for p in op.get('parameters', [])):
             assert method == 'post'
             out.write('\t' + json.dumps(path.replace('{id}', '*')) + ',\n')
     out.write('}\n\nvar knownEvents = map[string]struct{}{\n')
@@ -101,7 +105,7 @@ func (s {name}Service) Preview(ctx context.Context, body Create{name}, opts *Pre
 
 // Create issues the document with the stable key saved for this order.
 func (s {name}Service) Create(ctx context.Context, body Create{name}, opts IssueOptions) (*Result[contract.{name}], error) {{
-    p := contract.EcCreate{name}Params{{IdempotencyKey:opts.IdempotencyKey, PreviewID:opts.PreviewID, FiscalbaseDraft:opts.Draft, FiscalbaseCashShift:opts.CashShift, FiscalbaseEmissionPoint:opts.EmissionPoint}}
+    p := contract.EcCreate{name}Params{{IdempotencyKey:opts.IdempotencyKey, PreviewID:opts.PreviewID, FiscalbaseEmissionPoint:opts.EmissionPoint}}
     return readJSON[contract.{name}](s.api.EcCreate{name}(ctx, &p, body))
 }}
 

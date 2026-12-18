@@ -78,15 +78,13 @@ type QuoteFilters = contract.EcListQuotesParams
 type IssueOptions struct {
 	IdempotencyKey string
 	PreviewID      *string
-	Draft          *string
-	CashShift      *string
 	EmissionPoint  *string
 }
 type PreviewOptions struct{ EmissionPoint *string }
 type CommandOptions struct{ IdempotencyKey string }
 type ConvertOptions struct {
-	IdempotencyKey           string
-	CashShift, EmissionPoint *string
+	IdempotencyKey string
+	EmissionPoint  *string
 }
 
 func (s AccountService) Me(ctx context.Context) (*Result[contract.Me], error) {
@@ -94,9 +92,6 @@ func (s AccountService) Me(ctx context.Context) (*Result[contract.Me], error) {
 }
 func (s TaxpayerService) Lookup(ctx context.Context, identification string) (*Result[contract.Taxpayer], error) {
 	return readJSON[contract.Taxpayer](s.api.EcGetTaxpayer(ctx, identification))
-}
-func (s InvoiceService) Returnable(ctx context.Context, id string) (*Result[contract.Returnable], error) {
-	return readJSON[contract.Returnable](s.api.EcGetInvoiceReturnable(ctx, id))
 }
 func (s DocumentService) Get(ctx context.Context, id string) (*Result[contract.Document], error) {
 	return readJSON[contract.Document](s.api.EcGetDocument(ctx, id))
@@ -192,11 +187,8 @@ func (s QuoteService) Send(ctx context.Context, id string, body contract.SendQuo
 func (s QuoteService) Accept(ctx context.Context, id string, opts *CommandOptions) (*Result[contract.Quote], error) {
 	return readJSON[contract.Quote](s.api.EcAcceptQuote(ctx, id, &contract.EcAcceptQuoteParams{IdempotencyKey: commandKey(opts)}))
 }
-func (s QuoteService) Duplicate(ctx context.Context, id string, opts *CommandOptions) (*Result[contract.Quote], error) {
-	return readJSON[contract.Quote](s.api.EcDuplicateQuote(ctx, id, &contract.EcDuplicateQuoteParams{IdempotencyKey: commandKey(opts)}))
-}
 func (s QuoteService) Convert(ctx context.Context, id string, body contract.ConvertQuote, opts ConvertOptions) (*Result[contract.Invoice], error) {
-	p := contract.EcConvertQuoteParams{IdempotencyKey: opts.IdempotencyKey, FiscalbaseCashShift: opts.CashShift, FiscalbaseEmissionPoint: opts.EmissionPoint}
+	p := contract.EcConvertQuoteParams{IdempotencyKey: opts.IdempotencyKey, FiscalbaseEmissionPoint: opts.EmissionPoint}
 	return readJSON[contract.Invoice](s.api.EcConvertQuote(ctx, id, &p, body))
 }
 func (s QuoteService) PDF(ctx context.Context, id string) (*Result[[]byte], error) {

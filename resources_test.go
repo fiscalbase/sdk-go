@@ -24,7 +24,7 @@ func testFamily[C, R, P, D any](t *testing.T, path string,
 	if _, err := preview(t.Context(), c, &PreviewOptions{EmissionPoint: &empty}); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := create(t.Context(), c, IssueOptions{"order", &hash, &empty, &empty, &empty}); err != nil {
+	if _, err := create(t.Context(), c, IssueOptions{"order", &hash, &empty}); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := resubmit(t.Context(), "doc", r, "correction"); err != nil {
@@ -42,11 +42,6 @@ func testFamily[C, R, P, D any](t *testing.T, path string,
 	}
 	if seen[1].Header.Get("Idempotency-Key") != "order" || seen[1].URL.Query().Get("preview_id") != hash || seen[2].Header.Get("Idempotency-Key") != "correction" {
 		t.Fatal("wrong issuance inputs")
-	}
-	for _, h := range []string{"Fiscalbase-Cash-Shift", "Fiscalbase-Draft"} {
-		if !slices.Equal(seen[1].Header.Values(h), []string{""}) {
-			t.Fatal(h)
-		}
 	}
 	if _, err := create(t.Context(), c, IssueOptions{}); err == nil {
 		t.Fatal("missing key accepted")
@@ -72,9 +67,6 @@ func TestDocumentFamilies(t *testing.T) {
 	testFamily(t, "delivery-notes", c.DeliveryNotes.Preview, c.DeliveryNotes.Create, c.DeliveryNotes.Resubmit, &seen)
 	testFamily(t, "purchase-settlements", c.PurchaseSettlements.Preview, c.PurchaseSettlements.Create, c.PurchaseSettlements.Resubmit, &seen)
 	testFamily(t, "withholdings", c.Withholdings.Preview, c.Withholdings.Create, c.Withholdings.Resubmit, &seen)
-	if _, err := c.Invoices.Returnable(t.Context(), "id"); err != nil || seen[0].URL.Path != "/v1/ec/invoices/id/returnable" {
-		t.Fatal(err)
-	}
 }
 
 func TestQuotes(t *testing.T) {
@@ -110,9 +102,6 @@ func TestQuotes(t *testing.T) {
 	if _, err := c.Quotes.Accept(ctx, "id", opts); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := c.Quotes.Duplicate(ctx, "id", opts); err != nil {
-		t.Fatal(err)
-	}
 	if _, err := c.Quotes.Convert(ctx, "id", contract.ConvertQuote{}, ConvertOptions{IdempotencyKey: "convert"}); err != nil {
 		t.Fatal(err)
 	}
@@ -122,7 +111,7 @@ func TestQuotes(t *testing.T) {
 	if _, err := c.Quotes.Delete(ctx, "id"); err != nil {
 		t.Fatal(err)
 	}
-	expected := []string{"POST /v1/ec/quotes", "GET /v1/ec/quotes?status=sent&status=accepted", "GET /v1/ec/quotes/id", "PATCH /v1/ec/quotes/id", "POST /v1/ec/quotes/id/send", "POST /v1/ec/quotes/id/accept", "POST /v1/ec/quotes/id/duplicate", "POST /v1/ec/quotes/id/convert", "GET /v1/ec/quotes/id/pdf", "DELETE /v1/ec/quotes/id"}
+	expected := []string{"POST /v1/ec/quotes", "GET /v1/ec/quotes?status=sent&status=accepted", "GET /v1/ec/quotes/id", "PATCH /v1/ec/quotes/id", "POST /v1/ec/quotes/id/send", "POST /v1/ec/quotes/id/accept", "POST /v1/ec/quotes/id/convert", "GET /v1/ec/quotes/id/pdf", "DELETE /v1/ec/quotes/id"}
 	if !slices.Equal(expected, sequence) {
 		t.Fatal(sequence)
 	}

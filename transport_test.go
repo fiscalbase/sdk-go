@@ -132,7 +132,7 @@ func TestStableRetry(t *testing.T) {
 				resp.Header.Set("X-Request-ID", "trace")
 				return resp, nil
 			})
-			opts := IssueOptions{"order-7", optional("hash"), optional("draft"), optional("none"), optional("emitter")}
+			opts := IssueOptions{"order-7", optional("hash"), optional("emitter")}
 			r, err := c.CreditNotes.Create(t.Context(), CreateCreditNote{Reason: "Devolución"}, opts)
 			if err != nil {
 				t.Fatal(err)

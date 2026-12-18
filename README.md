@@ -103,9 +103,8 @@ La vista previa no emite nada. La primera emisión responde `201`; `pending` sig
 | --- | --- |
 | Ver el negocio y el ambiente de la clave | `client.Account.Me` |
 | Calcular, emitir o corregir un comprobante devuelto | `Preview`, `Create` y `Resubmit` en `Invoices`, `CreditNotes`, `DebitNotes`, `Withholdings`, `PurchaseSettlements` y `DeliveryNotes` |
-| Consultar cantidades que aún se pueden acreditar | `client.Invoices.Returnable` |
 | Recuperar un comprobante y sus archivos | `client.Documents.Get`, `XML` y `PDF` |
-| Gestionar proformas | `client.Quotes.Create`, `List`, `Get`, `Update`, `Delete`, `Send`, `Accept`, `Duplicate`, `PDF` |
+| Gestionar proformas | `client.Quotes.Create`, `List`, `Get`, `Update`, `Delete`, `Send`, `Accept`, `PDF` |
 | Emitir la factura de una proforma | `client.Quotes.Convert`, con su propia clave de idempotencia |
 
 Una nota de crédito no devuelve dinero en la pasarela de pago. Enviar o aceptar una proforma tampoco emite una factura. Tras la emisión, espera un evento firmado `invoice.authorized` antes de entregar los archivos. `XML` y `PDF` devuelven `[]byte`; si recibes `409 file_not_ready`, vuelve a pedir **el archivo** con el mismo ID.
@@ -174,7 +173,7 @@ Un tipo o una versión nuevos y auténticos llegan con `Known == false`; `Data` 
 | `fb_test_` | Pruebas del SRI, con habilitación previa | `api.fiscalbase.io` |
 | `fb_live_` | Producción | `api.fiscalbase.io` |
 
-`go test ./...` usa respuestas simuladas y no necesita credenciales. `go generate ./...` regenera los tipos y el cliente con Python 3 y la versión fijada de `oapi-codegen`. La copia de la [especificación pública](https://api.fiscalbase.io/openapi.json) en `spec/openapi.json` corresponde a [`sdk-typescript` v1.1.0](https://github.com/fiscalbase/sdk-typescript/tree/v1.1.0). [Licencia Apache 2.0](./LICENSE).
+`go test ./...` usa respuestas simuladas y no necesita credenciales. `go generate ./...` regenera los tipos y el cliente con Python 3 y la versión fijada de `oapi-codegen` a partir de la [especificación pública](https://api.fiscalbase.io/openapi.json) en `spec/openapi.json`. [Licencia Apache 2.0](./LICENSE).
 
 ## In English
 

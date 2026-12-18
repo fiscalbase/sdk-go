@@ -21,7 +21,7 @@ func (s InvoiceService) Preview(ctx context.Context, body CreateInvoice, opts *P
 
 // Create issues the document with the stable key saved for this order.
 func (s InvoiceService) Create(ctx context.Context, body CreateInvoice, opts IssueOptions) (*Result[contract.Invoice], error) {
-	p := contract.EcCreateInvoiceParams{IdempotencyKey: opts.IdempotencyKey, PreviewID: opts.PreviewID, FiscalbaseDraft: opts.Draft, FiscalbaseCashShift: opts.CashShift, FiscalbaseEmissionPoint: opts.EmissionPoint}
+	p := contract.EcCreateInvoiceParams{IdempotencyKey: opts.IdempotencyKey, PreviewID: opts.PreviewID, FiscalbaseEmissionPoint: opts.EmissionPoint}
 	return readJSON[contract.Invoice](s.api.EcCreateInvoice(ctx, &p, body))
 }
 
@@ -45,7 +45,7 @@ func (s CreditNoteService) Preview(ctx context.Context, body CreateCreditNote, o
 
 // Create issues the document with the stable key saved for this order.
 func (s CreditNoteService) Create(ctx context.Context, body CreateCreditNote, opts IssueOptions) (*Result[contract.CreditNote], error) {
-	p := contract.EcCreateCreditNoteParams{IdempotencyKey: opts.IdempotencyKey, PreviewID: opts.PreviewID, FiscalbaseDraft: opts.Draft, FiscalbaseCashShift: opts.CashShift, FiscalbaseEmissionPoint: opts.EmissionPoint}
+	p := contract.EcCreateCreditNoteParams{IdempotencyKey: opts.IdempotencyKey, PreviewID: opts.PreviewID, FiscalbaseEmissionPoint: opts.EmissionPoint}
 	return readJSON[contract.CreditNote](s.api.EcCreateCreditNote(ctx, &p, body))
 }
 
@@ -69,7 +69,7 @@ func (s DebitNoteService) Preview(ctx context.Context, body CreateDebitNote, opt
 
 // Create issues the document with the stable key saved for this order.
 func (s DebitNoteService) Create(ctx context.Context, body CreateDebitNote, opts IssueOptions) (*Result[contract.DebitNote], error) {
-	p := contract.EcCreateDebitNoteParams{IdempotencyKey: opts.IdempotencyKey, PreviewID: opts.PreviewID, FiscalbaseDraft: opts.Draft, FiscalbaseCashShift: opts.CashShift, FiscalbaseEmissionPoint: opts.EmissionPoint}
+	p := contract.EcCreateDebitNoteParams{IdempotencyKey: opts.IdempotencyKey, PreviewID: opts.PreviewID, FiscalbaseEmissionPoint: opts.EmissionPoint}
 	return readJSON[contract.DebitNote](s.api.EcCreateDebitNote(ctx, &p, body))
 }
 
@@ -93,7 +93,7 @@ func (s WithholdingService) Preview(ctx context.Context, body CreateWithholding,
 
 // Create issues the document with the stable key saved for this order.
 func (s WithholdingService) Create(ctx context.Context, body CreateWithholding, opts IssueOptions) (*Result[contract.Withholding], error) {
-	p := contract.EcCreateWithholdingParams{IdempotencyKey: opts.IdempotencyKey, PreviewID: opts.PreviewID, FiscalbaseDraft: opts.Draft, FiscalbaseCashShift: opts.CashShift, FiscalbaseEmissionPoint: opts.EmissionPoint}
+	p := contract.EcCreateWithholdingParams{IdempotencyKey: opts.IdempotencyKey, PreviewID: opts.PreviewID, FiscalbaseEmissionPoint: opts.EmissionPoint}
 	return readJSON[contract.Withholding](s.api.EcCreateWithholding(ctx, &p, body))
 }
 
@@ -117,7 +117,7 @@ func (s DeliveryNoteService) Preview(ctx context.Context, body CreateDeliveryNot
 
 // Create issues the document with the stable key saved for this order.
 func (s DeliveryNoteService) Create(ctx context.Context, body CreateDeliveryNote, opts IssueOptions) (*Result[contract.DeliveryNote], error) {
-	p := contract.EcCreateDeliveryNoteParams{IdempotencyKey: opts.IdempotencyKey, PreviewID: opts.PreviewID, FiscalbaseDraft: opts.Draft, FiscalbaseCashShift: opts.CashShift, FiscalbaseEmissionPoint: opts.EmissionPoint}
+	p := contract.EcCreateDeliveryNoteParams{IdempotencyKey: opts.IdempotencyKey, PreviewID: opts.PreviewID, FiscalbaseEmissionPoint: opts.EmissionPoint}
 	return readJSON[contract.DeliveryNote](s.api.EcCreateDeliveryNote(ctx, &p, body))
 }
 
@@ -141,7 +141,7 @@ func (s PurchaseSettlementService) Preview(ctx context.Context, body CreatePurch
 
 // Create issues the document with the stable key saved for this order.
 func (s PurchaseSettlementService) Create(ctx context.Context, body CreatePurchaseSettlement, opts IssueOptions) (*Result[contract.PurchaseSettlement], error) {
-	p := contract.EcCreatePurchaseSettlementParams{IdempotencyKey: opts.IdempotencyKey, PreviewID: opts.PreviewID, FiscalbaseDraft: opts.Draft, FiscalbaseCashShift: opts.CashShift, FiscalbaseEmissionPoint: opts.EmissionPoint}
+	p := contract.EcCreatePurchaseSettlementParams{IdempotencyKey: opts.IdempotencyKey, PreviewID: opts.PreviewID, FiscalbaseEmissionPoint: opts.EmissionPoint}
 	return readJSON[contract.PurchaseSettlement](s.api.EcCreatePurchaseSettlement(ctx, &p, body))
 }
 
