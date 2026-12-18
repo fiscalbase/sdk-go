@@ -141,6 +141,21 @@ const (
 	BusinessRegimeRimpeNegocioPopular BusinessRegime = "rimpe_negocio_popular"
 )
 
+// Defines values for BusinessRegistryIssue.
+const (
+	BusinessRegistryIssueLessThanNil      BusinessRegistryIssue = "<nil>"
+	BusinessRegistryIssueRUCFlagged       BusinessRegistryIssue = "ruc_flagged"
+	BusinessRegistryIssueRUCNotActive     BusinessRegistryIssue = "ruc_not_active"
+	BusinessRegistryIssueRUCNotRegistered BusinessRegistryIssue = "ruc_not_registered"
+)
+
+// Defines values for BusinessRegistryStatus.
+const (
+	BusinessRegistryStatusAttention BusinessRegistryStatus = "attention"
+	BusinessRegistryStatusPending   BusinessRegistryStatus = "pending"
+	BusinessRegistryStatusVerified  BusinessRegistryStatus = "verified"
+)
+
 // Defines values for BusinessStockPolicy.
 const (
 	BusinessStockPolicyBlock       BusinessStockPolicy = "block"
@@ -197,6 +212,21 @@ const (
 	BusinessIssuingChangedDataRegimeGeneral             BusinessIssuingChangedDataRegime = "general"
 	BusinessIssuingChangedDataRegimeRimpeEmprendedor    BusinessIssuingChangedDataRegime = "rimpe_emprendedor"
 	BusinessIssuingChangedDataRegimeRimpeNegocioPopular BusinessIssuingChangedDataRegime = "rimpe_negocio_popular"
+)
+
+// Defines values for BusinessIssuingChangedDataRegistryIssue.
+const (
+	BusinessIssuingChangedDataRegistryIssueLessThanNil      BusinessIssuingChangedDataRegistryIssue = "<nil>"
+	BusinessIssuingChangedDataRegistryIssueRUCFlagged       BusinessIssuingChangedDataRegistryIssue = "ruc_flagged"
+	BusinessIssuingChangedDataRegistryIssueRUCNotActive     BusinessIssuingChangedDataRegistryIssue = "ruc_not_active"
+	BusinessIssuingChangedDataRegistryIssueRUCNotRegistered BusinessIssuingChangedDataRegistryIssue = "ruc_not_registered"
+)
+
+// Defines values for BusinessIssuingChangedDataRegistryStatus.
+const (
+	BusinessIssuingChangedDataRegistryStatusAttention BusinessIssuingChangedDataRegistryStatus = "attention"
+	BusinessIssuingChangedDataRegistryStatusPending   BusinessIssuingChangedDataRegistryStatus = "pending"
+	BusinessIssuingChangedDataRegistryStatusVerified  BusinessIssuingChangedDataRegistryStatus = "verified"
 )
 
 // Defines values for BusinessIssuingChangedDataStockPolicy.
@@ -3199,6 +3229,11 @@ const (
 	EventAPIVersionN1 EventAPIVersion = "1"
 )
 
+// Defines values for EventObject.
+const (
+	EventObjectEvent EventObject = "event"
+)
+
 // Defines values for FinalConsumerBuyerIdentificationType.
 const (
 	FinalConsumerBuyerIdentificationTypeConsumidorFinal FinalConsumerBuyerIdentificationType = "consumidor_final"
@@ -4320,6 +4355,21 @@ const (
 	MeBusinessRegimeRimpeNegocioPopular MeBusinessRegime = "rimpe_negocio_popular"
 )
 
+// Defines values for MeBusinessRegistryIssue.
+const (
+	MeBusinessRegistryIssueLessThanNil      MeBusinessRegistryIssue = "<nil>"
+	MeBusinessRegistryIssueRUCFlagged       MeBusinessRegistryIssue = "ruc_flagged"
+	MeBusinessRegistryIssueRUCNotActive     MeBusinessRegistryIssue = "ruc_not_active"
+	MeBusinessRegistryIssueRUCNotRegistered MeBusinessRegistryIssue = "ruc_not_registered"
+)
+
+// Defines values for MeBusinessRegistryStatus.
+const (
+	MeBusinessRegistryStatusAttention MeBusinessRegistryStatus = "attention"
+	MeBusinessRegistryStatusPending   MeBusinessRegistryStatus = "pending"
+	MeBusinessRegistryStatusVerified  MeBusinessRegistryStatus = "verified"
+)
+
 // Defines values for MeBusinessStockPolicy.
 const (
 	MeBusinessStockPolicyBlock       MeBusinessStockPolicy = "block"
@@ -4493,31 +4543,9 @@ const (
 	ProductTaxes2TypeIrbpnr ProductTaxes2Type = "irbpnr"
 )
 
-// Defines values for ProductCategoryEnvironment.
-const (
-	ProductCategoryEnvironmentLive    ProductCategoryEnvironment = "live"
-	ProductCategoryEnvironmentSandbox ProductCategoryEnvironment = "sandbox"
-	ProductCategoryEnvironmentTest    ProductCategoryEnvironment = "test"
-)
-
-// Defines values for ProductCategoryObject.
-const (
-	ProductCategoryObjectProductCategory ProductCategoryObject = "product_category"
-)
-
-// Defines values for ProductCategoryListObject.
-const (
-	ProductCategoryListObjectList ProductCategoryListObject = "list"
-)
-
 // Defines values for ProductListObject.
 const (
 	ProductListObjectList ProductListObject = "list"
-)
-
-// Defines values for ProductPageObject.
-const (
-	ProductPageObjectList ProductPageObject = "list"
 )
 
 // Defines values for PurchaseSettlementChannel.
@@ -8152,11 +8180,6 @@ const (
 	ResubmitWithholdingSupportDocumentsWithholdings2TaxIsd ResubmitWithholdingSupportDocumentsWithholdings2Tax = "isd"
 )
 
-// Defines values for ReturnableObject.
-const (
-	ReturnableObjectReturnable ReturnableObject = "returnable"
-)
-
 // Defines values for RUCRegistrationRegime.
 const (
 	RUCRegistrationRegimeGeneral             RUCRegistrationRegime = "general"
@@ -8450,7 +8473,7 @@ const (
 
 // Defines values for SRISyncRunObject.
 const (
-	SRISync SRISyncRunObject = "sri_sync"
+	SRISyncRunObjectSRISyncRun SRISyncRunObject = "sri_sync_run"
 )
 
 // Defines values for SRISyncRunStatus.
@@ -8714,13 +8737,6 @@ const (
 // Defines values for TimelineEntryListObject.
 const (
 	TimelineEntryListObjectList TimelineEntryListObject = "list"
-)
-
-// Defines values for UpdateBusinessRegime.
-const (
-	UpdateBusinessRegimeGeneral             UpdateBusinessRegime = "general"
-	UpdateBusinessRegimeRimpeEmprendedor    UpdateBusinessRegime = "rimpe_emprendedor"
-	UpdateBusinessRegimeRimpeNegocioPopular UpdateBusinessRegime = "rimpe_negocio_popular"
 )
 
 // Defines values for UpdateProductSoldBy.
@@ -10645,35 +10661,10 @@ const (
 	EcListProductsParamsFavoriteTrue  EcListProductsParamsFavorite = "true"
 )
 
-// Defines values for EcListProductsParamsFallback.
-const (
-	EcListProductsParamsFallbackAll EcListProductsParamsFallback = "all"
-)
-
 // Defines values for EcListProductsParamsArchived.
 const (
 	EcListProductsParamsArchivedFalse EcListProductsParamsArchived = "false"
 	EcListProductsParamsArchivedTrue  EcListProductsParamsArchived = "true"
-)
-
-// Defines values for EcSetSettlementTaxSupportJSONBodyTaxSupport.
-const (
-	EcSetSettlementTaxSupportJSONBodyTaxSupportLessThanNil EcSetSettlementTaxSupportJSONBodyTaxSupport = "<nil>"
-	EcSetSettlementTaxSupportJSONBodyTaxSupportN01         EcSetSettlementTaxSupportJSONBodyTaxSupport = "01"
-	EcSetSettlementTaxSupportJSONBodyTaxSupportN02         EcSetSettlementTaxSupportJSONBodyTaxSupport = "02"
-	EcSetSettlementTaxSupportJSONBodyTaxSupportN03         EcSetSettlementTaxSupportJSONBodyTaxSupport = "03"
-	EcSetSettlementTaxSupportJSONBodyTaxSupportN04         EcSetSettlementTaxSupportJSONBodyTaxSupport = "04"
-	EcSetSettlementTaxSupportJSONBodyTaxSupportN05         EcSetSettlementTaxSupportJSONBodyTaxSupport = "05"
-	EcSetSettlementTaxSupportJSONBodyTaxSupportN06         EcSetSettlementTaxSupportJSONBodyTaxSupport = "06"
-	EcSetSettlementTaxSupportJSONBodyTaxSupportN07         EcSetSettlementTaxSupportJSONBodyTaxSupport = "07"
-	EcSetSettlementTaxSupportJSONBodyTaxSupportN08         EcSetSettlementTaxSupportJSONBodyTaxSupport = "08"
-	EcSetSettlementTaxSupportJSONBodyTaxSupportN09         EcSetSettlementTaxSupportJSONBodyTaxSupport = "09"
-	EcSetSettlementTaxSupportJSONBodyTaxSupportN10         EcSetSettlementTaxSupportJSONBodyTaxSupport = "10"
-	EcSetSettlementTaxSupportJSONBodyTaxSupportN11         EcSetSettlementTaxSupportJSONBodyTaxSupport = "11"
-	EcSetSettlementTaxSupportJSONBodyTaxSupportN12         EcSetSettlementTaxSupportJSONBodyTaxSupport = "12"
-	EcSetSettlementTaxSupportJSONBodyTaxSupportN13         EcSetSettlementTaxSupportJSONBodyTaxSupport = "13"
-	EcSetSettlementTaxSupportJSONBodyTaxSupportN14         EcSetSettlementTaxSupportJSONBodyTaxSupport = "14"
-	EcSetSettlementTaxSupportJSONBodyTaxSupportN15         EcSetSettlementTaxSupportJSONBodyTaxSupport = "15"
 )
 
 // Defines values for EcListQuotesParamsStatus.
@@ -11872,13 +11863,13 @@ type AtsDocument struct {
 	// Number Example: 001-001-000000123
 	Number string `json:"number"`
 
-	// Object Which records hold it: a document your business issued (`GET /v1/ec/{type}s/{id}`), or one it received (`GET /v1/ec/received-documents/{id}`).
+	// Object Which records hold it: a document your business issued (`GET /v1/ec/documents/{id}`), or one it received (`GET /v1/ec/received-documents/{id}`).
 	Object AtsDocumentObject         `json:"object"`
 	Total  nullable.Nullable[string] `json:"total"`
 	Type   AtsDocumentType           `json:"type"`
 }
 
-// AtsDocumentObject Which records hold it: a document your business issued (`GET /v1/ec/{type}s/{id}`), or one it received (`GET /v1/ec/received-documents/{id}`).
+// AtsDocumentObject Which records hold it: a document your business issued (`GET /v1/ec/documents/{id}`), or one it received (`GET /v1/ec/received-documents/{id}`).
 type AtsDocumentObject string
 
 // AtsDocumentType defines model for AtsDocument.Type.
@@ -11937,8 +11928,14 @@ type Business struct {
 	// PortalURL Where the business's customers open its recipient portal: its own domain once it is active, otherwise Fiscalbase's portal with the business's id (`portal-sandbox.fiscalbase.io` for a `sandbox` business). The address every emailed document link starts from.
 	//
 	// Example: https://portal.fiscalbase.io/0192f3a0-0001-7000-8000-000000000001
-	PortalURL                 string                    `json:"portal_url"`
-	Regime                    BusinessRegime            `json:"regime"`
+	PortalURL string         `json:"portal_url"`
+	Regime    BusinessRegime `json:"regime"`
+
+	// RegistryIssue Why async SRI verification flagged a manually registered business (`ruc_not_registered`, `ruc_not_active`, or `ruc_flagged`); null unless `registry_status` is `attention`.
+	RegistryIssue nullable.Nullable[BusinessRegistryIssue] `json:"registry_issue"`
+
+	// RegistryStatus `verified` when confirmed against the SRI registry, `pending` when registered manually during an SRI outage and awaiting async verification, or `attention` when the SRI later reported an issue (`registry_issue`).
+	RegistryStatus            BusinessRegistryStatus    `json:"registry_status"`
 	ReplyToEmail              nullable.Nullable[string] `json:"reply_to_email"`
 	RUC                       string                    `json:"ruc"`
 	SpecialTaxpayerResolution nullable.Nullable[string] `json:"special_taxpayer_resolution"`
@@ -11975,6 +11972,12 @@ type BusinessObject string
 
 // BusinessRegime defines model for Business.Regime.
 type BusinessRegime string
+
+// BusinessRegistryIssue Why async SRI verification flagged a manually registered business (`ruc_not_registered`, `ruc_not_active`, or `ruc_flagged`); null unless `registry_status` is `attention`.
+type BusinessRegistryIssue string
+
+// BusinessRegistryStatus `verified` when confirmed against the SRI registry, `pending` when registered manually during an SRI outage and awaiting async verification, or `attention` when the SRI later reported an issue (`registry_issue`).
+type BusinessRegistryStatus string
 
 // BusinessStockPolicy Whether the business keeps its inventory (set in the console), and what a sale its establishment can't cover does: `warn` sells it into negative and shows it, `block` refuses it (`409 insufficient_stock`) before a number is taken. `null`: no inventory, and documents move no stock.
 type BusinessStockPolicy string
@@ -12073,11 +12076,17 @@ type BusinessIssuingChangedData struct {
 	PortalURL string `json:"portal_url"`
 
 	// PreviousAttributes Each top-level field that changed, with the value it had: `issuing`, as it was last told, or `null` the first time Fiscalbase tells it.
-	PreviousAttributes        map[string]any                   `json:"previous_attributes"`
-	Regime                    BusinessIssuingChangedDataRegime `json:"regime"`
-	ReplyToEmail              nullable.Nullable[string]        `json:"reply_to_email"`
-	RUC                       string                           `json:"ruc"`
-	SpecialTaxpayerResolution nullable.Nullable[string]        `json:"special_taxpayer_resolution"`
+	PreviousAttributes map[string]any                   `json:"previous_attributes"`
+	Regime             BusinessIssuingChangedDataRegime `json:"regime"`
+
+	// RegistryIssue Why async SRI verification flagged a manually registered business (`ruc_not_registered`, `ruc_not_active`, or `ruc_flagged`); null unless `registry_status` is `attention`.
+	RegistryIssue nullable.Nullable[BusinessIssuingChangedDataRegistryIssue] `json:"registry_issue"`
+
+	// RegistryStatus `verified` when confirmed against the SRI registry, `pending` when registered manually during an SRI outage and awaiting async verification, or `attention` when the SRI later reported an issue (`registry_issue`).
+	RegistryStatus            BusinessIssuingChangedDataRegistryStatus `json:"registry_status"`
+	ReplyToEmail              nullable.Nullable[string]                `json:"reply_to_email"`
+	RUC                       string                                   `json:"ruc"`
+	SpecialTaxpayerResolution nullable.Nullable[string]                `json:"special_taxpayer_resolution"`
 
 	// StockPolicy Whether the business keeps its inventory (set in the console), and what a sale its establishment can't cover does: `warn` sells it into negative and shows it, `block` refuses it (`409 insufficient_stock`) before a number is taken. `null`: no inventory, and documents move no stock.
 	StockPolicy                nullable.Nullable[BusinessIssuingChangedDataStockPolicy] `json:"stock_policy"`
@@ -12111,6 +12120,12 @@ type BusinessIssuingChangedDataObject string
 
 // BusinessIssuingChangedDataRegime defines model for BusinessIssuingChangedData.Regime.
 type BusinessIssuingChangedDataRegime string
+
+// BusinessIssuingChangedDataRegistryIssue Why async SRI verification flagged a manually registered business (`ruc_not_registered`, `ruc_not_active`, or `ruc_flagged`); null unless `registry_status` is `attention`.
+type BusinessIssuingChangedDataRegistryIssue string
+
+// BusinessIssuingChangedDataRegistryStatus `verified` when confirmed against the SRI registry, `pending` when registered manually during an SRI outage and awaiting async verification, or `attention` when the SRI later reported an issue (`registry_issue`).
+type BusinessIssuingChangedDataRegistryStatus string
 
 // BusinessIssuingChangedDataStockPolicy Whether the business keeps its inventory (set in the console), and what a sale its establishment can't cover does: `warn` sells it into negative and shows it, `block` refuses it (`409 insufficient_stock`) before a number is taken. `null`: no inventory, and documents move no stock.
 type BusinessIssuingChangedDataStockPolicy string
@@ -12202,8 +12217,8 @@ type CatalogEntryListObject string
 type CedulaBuyer struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it.
-	Email string `json:"email"`
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
+	Email *string `json:"email,omitempty"`
 
 	// Identification A cédula: 10 digits, a province code and its check digit, checked before a number is taken. One that doesn't add up is `cedula_invalid`.
 	Identification string `json:"identification"`
@@ -13177,8 +13192,8 @@ type CreateCreditNoteBuyer0IdentificationType string
 type CreateCreditNote_Buyer_0 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it.
-	Email string `json:"email"`
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
+	Email *string `json:"email,omitempty"`
 
 	// Identification A RUC: 13 digits ending in `001`, checked before a number is taken. A natural person's carries its cédula's check digit, and one that doesn't add up is `ruc_invalid`; a company's, a public entity's and a foreign natural person's carry none.
 	Identification string `json:"identification"`
@@ -13200,8 +13215,8 @@ type CreateCreditNoteBuyer1IdentificationType string
 type CreateCreditNote_Buyer_1 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it.
-	Email string `json:"email"`
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
+	Email *string `json:"email,omitempty"`
 
 	// Identification A cédula: 10 digits, a province code and its check digit, checked before a number is taken. One that doesn't add up is `cedula_invalid`.
 	Identification string `json:"identification"`
@@ -13223,9 +13238,9 @@ type CreateCreditNoteBuyer2IdentificationType string
 type CreateCreditNote_Buyer_2 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it.
-	Email          string `json:"email"`
-	Identification string `json:"identification"`
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
+	Email          *string `json:"email,omitempty"`
+	Identification string  `json:"identification"`
 
 	// IdentificationType A passport number.
 	IdentificationType CreateCreditNoteBuyer2IdentificationType `json:"identification_type"`
@@ -13244,7 +13259,7 @@ type CreateCreditNoteBuyer3IdentificationType string
 type CreateCreditNote_Buyer_3 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it. Optional for `exterior`: without one the document is not emailed.
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
 	Email          *string `json:"email,omitempty"`
 	Identification string  `json:"identification"`
 
@@ -13493,8 +13508,8 @@ type CreateDebitNoteBuyer0IdentificationType string
 type CreateDebitNote_Buyer_0 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it.
-	Email string `json:"email"`
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
+	Email *string `json:"email,omitempty"`
 
 	// Identification A RUC: 13 digits ending in `001`, checked before a number is taken. A natural person's carries its cédula's check digit, and one that doesn't add up is `ruc_invalid`; a company's, a public entity's and a foreign natural person's carry none.
 	Identification string `json:"identification"`
@@ -13516,8 +13531,8 @@ type CreateDebitNoteBuyer1IdentificationType string
 type CreateDebitNote_Buyer_1 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it.
-	Email string `json:"email"`
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
+	Email *string `json:"email,omitempty"`
 
 	// Identification A cédula: 10 digits, a province code and its check digit, checked before a number is taken. One that doesn't add up is `cedula_invalid`.
 	Identification string `json:"identification"`
@@ -13539,9 +13554,9 @@ type CreateDebitNoteBuyer2IdentificationType string
 type CreateDebitNote_Buyer_2 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it.
-	Email          string `json:"email"`
-	Identification string `json:"identification"`
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
+	Email          *string `json:"email,omitempty"`
+	Identification string  `json:"identification"`
 
 	// IdentificationType A passport number.
 	IdentificationType CreateDebitNoteBuyer2IdentificationType `json:"identification_type"`
@@ -13560,7 +13575,7 @@ type CreateDebitNoteBuyer3IdentificationType string
 type CreateDebitNote_Buyer_3 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it. Optional for `exterior`: without one the document is not emailed.
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
 	Email          *string `json:"email,omitempty"`
 	Identification string  `json:"identification"`
 
@@ -13986,7 +14001,7 @@ type CreateDeliveryNote_Recipients struct {
 
 	// DestinationEstablishment Destination establishment (`codEstabDestino`), when it is one of the same issuer.
 	DestinationEstablishment *string                               `json:"destination_establishment,omitempty"`
-	Email                    string                                `json:"email"`
+	Email                    *string                               `json:"email,omitempty"`
 	Identification           string                                `json:"identification"`
 	Items                    []CreateDeliveryNote_Recipients_Items `json:"items"`
 	Name                     string                                `json:"name"`
@@ -14011,14 +14026,14 @@ type CreateDraft struct {
 	// Document The body `POST /v1/ec/{resource}` takes for the draft's `type`, complete or not: any field may be missing, and the rules that join fields wait until it is issued. What no body could hold is refused at once (`422` at `document.<path>`): a field the body doesn't know, a value of the wrong kind or outside its closed set, or a row (a tax, a withholding) that doesn't say which kind it is.
 	Document map[string]any `json:"document"`
 
-	// Source Where the draft started. A counter draft uses the paired device's cash shift when reopened in the console.
+	// Source Where the draft started.
 	Source *CreateDraftSource `json:"source,omitempty"`
 
 	// Type The family the document is of: `invoice`, `credit_note`, `debit_note`, `withholding`, `delivery_note` or `purchase_settlement`.
 	Type CreateDraftType `json:"type"`
 }
 
-// CreateDraftSource Where the draft started. A counter draft uses the paired device's cash shift when reopened in the console.
+// CreateDraftSource Where the draft started.
 type CreateDraftSource string
 
 // CreateDraftType The family the document is of: `invoice`, `credit_note`, `debit_note`, `withholding`, `delivery_note` or `purchase_settlement`.
@@ -14611,9 +14626,6 @@ type CreateProduct struct {
 	// Barcode The code printed on the package or the shelf, up to 50 characters, unique among the business's products for sale in the environment. One of 8, 12, 13 or 14 digits is an EAN or a UPC and must end in its check digit.
 	Barcode *string `json:"barcode,omitempty"`
 
-	// CategoryID A product category of the same business and environment.
-	CategoryID *string `json:"category_id,omitempty"`
-
 	// Code Main code of the product or service (`codigoPrincipal`).
 	//
 	// A fuel line carries its fuel's code from tabla 30, with that fuel's name as its `description` (annexes 12 and 16; `GET /v1/ec/catalogs/fuels`). The plastic bags handed out at the till go on a line of their own, with code `ICE-FPN-01`, `ICE-FPR-02` (the 50 % rebate) or `ICE-FPE-03` (exempt), the first two with the specific ICE `3680` per bag (annex 18).
@@ -14727,15 +14739,6 @@ type CreateProduct_Taxes_2 struct {
 // CreateProduct_Taxes defines model for CreateProduct.Taxes.
 type CreateProduct_Taxes struct {
 	union json.RawMessage
-}
-
-// CreateProductCategory defines model for CreateProductCategory.
-type CreateProductCategory struct {
-	// Name What the category is called, up to 60 characters.
-	Name string `json:"name"`
-
-	// Position Where it sits among the categories, from the smallest.
-	Position *int `json:"position,omitempty"`
 }
 
 // CreatePurchaseSettlement The issue date is always today in Ecuador: documents are transmitted when issued.
@@ -15217,8 +15220,8 @@ type CreatePurchaseSettlementSupplier0IdentificationType string
 type CreatePurchaseSettlement_Supplier_0 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it.
-	Email string `json:"email"`
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
+	Email *string `json:"email,omitempty"`
 
 	// Identification A RUC: 13 digits ending in `001`, checked before a number is taken. A natural person's carries its cédula's check digit, and one that doesn't add up is `ruc_invalid`; a company's, a public entity's and a foreign natural person's carry none.
 	Identification string `json:"identification"`
@@ -15240,8 +15243,8 @@ type CreatePurchaseSettlementSupplier1IdentificationType string
 type CreatePurchaseSettlement_Supplier_1 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it.
-	Email string `json:"email"`
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
+	Email *string `json:"email,omitempty"`
 
 	// Identification A cédula: 10 digits, a province code and its check digit, checked before a number is taken. One that doesn't add up is `cedula_invalid`.
 	Identification string `json:"identification"`
@@ -15263,9 +15266,9 @@ type CreatePurchaseSettlementSupplier2IdentificationType string
 type CreatePurchaseSettlement_Supplier_2 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it.
-	Email          string `json:"email"`
-	Identification string `json:"identification"`
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
+	Email          *string `json:"email,omitempty"`
+	Identification string  `json:"identification"`
 
 	// IdentificationType A passport number.
 	IdentificationType CreatePurchaseSettlementSupplier2IdentificationType `json:"identification_type"`
@@ -15284,7 +15287,7 @@ type CreatePurchaseSettlementSupplier3IdentificationType string
 type CreatePurchaseSettlement_Supplier_3 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it. Optional for `exterior`: without one the document is not emailed.
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
 	Email          *string `json:"email,omitempty"`
 	Identification string  `json:"identification"`
 
@@ -15321,11 +15324,13 @@ type CreateQuote struct {
 type CreateSeries struct {
 	EmissionPoint string `json:"emission_point"`
 
-	// EmissionPointName A name for the emission point, which is not printed.
+	// EmissionPointName A name for the emission point, not printed on documents. Sets the name when creating a sandbox point or when an existing point has none.
 	//
 	// Example: Mostrador
-	EmissionPointName    *string `json:"emission_point_name,omitempty"`
-	Establishment        string  `json:"establishment"`
+	EmissionPointName *string `json:"emission_point_name,omitempty"`
+	Establishment     string  `json:"establishment"`
+
+	// EstablishmentAddress Address of the establishment. Outside `sandbox`, defaults to the address registered at the SRI when omitted.
 	EstablishmentAddress *string `json:"establishment_address,omitempty"`
 
 	// EstablishmentName A name for the establishment, which is not printed on documents. All the establishment's series share it: it is stored on each one.
@@ -15343,9 +15348,6 @@ type CreateSeriesType string
 
 // CreateSRISync defines model for CreateSriSync.
 type CreateSRISync struct {
-	// Force Bypass the queried-day ledger when no other sync run is already in progress (ignored for API keys).
-	Force *bool `json:"force,omitempty"`
-
 	// From Start date (YYYY-MM-DD, Ecuador calendar). Omit to continue from the last synced date.
 	//
 	// Example: 2026-10-01
@@ -15443,6 +15445,11 @@ type CreateWithholding struct {
 	// FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
 	FiscalMachine *CreateWithholding_FiscalMachine `json:"fiscal_machine,omitempty"`
 
+	// FiscalPeriod Fiscal period (YYYY-MM); defaults to support docs' shared issue month or withholding's issue month.
+	//
+	// Example: 2026-11
+	FiscalPeriod *string `json:"fiscal_period,omitempty"`
+
 	// Metadata Up to 20 pairs of your own, such as your order id, returned as sent and never interpreted; lists filter by them (`metadata[key]=value`).
 	Metadata *map[string]string `json:"metadata,omitempty"`
 
@@ -15503,8 +15510,8 @@ type CreateWithholdingSupplier0IdentificationType string
 type CreateWithholding_Supplier_0 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it.
-	Email string `json:"email"`
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
+	Email *string `json:"email,omitempty"`
 
 	// Identification A RUC: 13 digits ending in `001`, checked before a number is taken. A natural person's carries its cédula's check digit, and one that doesn't add up is `ruc_invalid`; a company's, a public entity's and a foreign natural person's carry none.
 	Identification string `json:"identification"`
@@ -15526,8 +15533,8 @@ type CreateWithholdingSupplier1IdentificationType string
 type CreateWithholding_Supplier_1 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it.
-	Email string `json:"email"`
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
+	Email *string `json:"email,omitempty"`
 
 	// Identification A cédula: 10 digits, a province code and its check digit, checked before a number is taken. One that doesn't add up is `cedula_invalid`.
 	Identification string `json:"identification"`
@@ -15549,9 +15556,9 @@ type CreateWithholdingSupplier2IdentificationType string
 type CreateWithholding_Supplier_2 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it.
-	Email          string `json:"email"`
-	Identification string `json:"identification"`
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
+	Email          *string `json:"email,omitempty"`
+	Identification string  `json:"identification"`
 
 	// IdentificationType A passport number.
 	IdentificationType CreateWithholdingSupplier2IdentificationType `json:"identification_type"`
@@ -15570,7 +15577,7 @@ type CreateWithholdingSupplier3IdentificationType string
 type CreateWithholding_Supplier_3 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it. Optional for `exterior`: without one the document is not emailed.
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
 	Email          *string `json:"email,omitempty"`
 	Identification string  `json:"identification"`
 
@@ -16186,7 +16193,7 @@ type CreateWithholding_SupportDocuments_Withholdings_0 struct {
 	// - `346C`: Self-withholding on mining or selling minerals and other goods (0 % to 10 %).
 	// - `346D`: Self-withholding on the sale of forest products (0 % or 10 %).
 	//
-	// `GET /v1/ec/catalogs/renta_withholdings` gives each one's percent on a date. `POST /v1/ec/withholding-suggestions` suggests the code and the IVA percent for a supplier's invoice. A payment to a non-resident takes one of the catalog's codes 500 to 525 (501 business services, 501A technical services and royalties, 509 licences…), only on a support with `foreign_payment`, with its `percent`: 25, or 37 to a tax haven or preferential regime (NAC-DGERCGC26-00000009 art. 4), or a treaty's. Another code of the ATS catalog is accepted with its `percent`.
+	// `GET /v1/ec/catalogs/renta_withholdings` gives rates; `POST /v1/ec/withholding-suggestions` suggests renta/IVA for an invoice. Non-resident codes 500–525 (501 services, 501A technical/royalties, 509 licences…) require `foreign_payment` and `percent` (25, 37 for tax havens per NAC-DGERCGC26-00000009 art. 4, or treaty). Other ATS codes require `percent`.
 	Code string `json:"code"`
 
 	// Dividends Required when the support (`tax_support`) is 10, dividend distribution.
@@ -16221,7 +16228,7 @@ type CreateWithholding_SupportDocuments_Withholdings_1_Dividends struct {
 	PaymentDate openapi_types.Date `json:"payment_date"`
 }
 
-// CreateWithholdingSupportDocumentsWithholdings1Rate IVA withholding (tabla 20), as a share of the IVA the support document charged; which one applies depends on who sells what to whom (NAC-DGERCGC20-00000061):
+// CreateWithholdingSupportDocumentsWithholdings1Rate IVA withholding (tabla 20), share of support IVA by buyer/seller/item (NAC-DGERCGC20-00000061):
 //
 // - `iva_10` (`9`): Withholds 10 % of the IVA: goods bought from a special taxpayer ("contribuyente especial").
 // - `iva_20` (`10`): Withholds 20 % of the IVA: services bought from a special taxpayer.
@@ -16249,7 +16256,7 @@ type CreateWithholding_SupportDocuments_Withholdings_1 struct {
 	// Dividends Required when the support (`tax_support`) is 10, dividend distribution.
 	Dividends *CreateWithholding_SupportDocuments_Withholdings_1_Dividends `json:"dividends,omitempty"`
 
-	// Rate IVA withholding (tabla 20), as a share of the IVA the support document charged; which one applies depends on who sells what to whom (NAC-DGERCGC20-00000061):
+	// Rate IVA withholding (tabla 20), share of support IVA by buyer/seller/item (NAC-DGERCGC20-00000061):
 	//
 	// - `iva_10` (`9`): Withholds 10 % of the IVA: goods bought from a special taxpayer ("contribuyente especial").
 	// - `iva_20` (`10`): Withholds 20 % of the IVA: services bought from a special taxpayer.
@@ -18346,17 +18353,15 @@ type DocumentReference struct {
 
 // Draft defines model for Draft.
 type Draft struct {
-	BusinessID         string                    `json:"business_id"`
-	CollectionDeviceID nullable.Nullable[string] `json:"collection_device_id,omitempty"`
-	CreatedAt          time.Time                 `json:"created_at"`
+	BusinessID string    `json:"business_id"`
+	CreatedAt  time.Time `json:"created_at"`
 
 	// Document The body `POST /v1/ec/{resource}` takes for the draft's `type`, complete or not: any field may be missing, and the rules that join fields wait until it is issued. What no body could hold is refused at once (`422` at `document.<path>`): a field the body doesn't know, a value of the wrong kind or outside its closed set, or a row (a tax, a withholding) that doesn't say which kind it is.
-	Document    map[string]any                   `json:"document"`
-	Environment DraftEnvironment                 `json:"environment"`
-	Handoff     nullable.Nullable[Draft_Handoff] `json:"handoff,omitempty"`
-	ID          string                           `json:"id"`
-	Object      DraftObject                      `json:"object"`
-	Source      DraftSource                      `json:"source"`
+	Document    map[string]any   `json:"document"`
+	Environment DraftEnvironment `json:"environment"`
+	ID          string           `json:"id"`
+	Object      DraftObject      `json:"object"`
+	Source      DraftSource      `json:"source"`
 
 	// Type The family the document is of: `invoice`, `credit_note`, `debit_note`, `withholding`, `delivery_note` or `purchase_settlement`.
 	Type      DraftType `json:"type"`
@@ -18365,12 +18370,6 @@ type Draft struct {
 
 // DraftEnvironment defines model for Draft.Environment.
 type DraftEnvironment string
-
-// Draft_Handoff defines model for Draft.Handoff.
-type Draft_Handoff struct {
-	DeviceID string `json:"device_id"`
-	OfferID  string `json:"offer_id"`
-}
 
 // DraftObject defines model for Draft.Object.
 type DraftObject string
@@ -18580,8 +18579,9 @@ type Event struct {
 	Data map[string]any `json:"data"`
 
 	// ID The event's id, the `webhook-id` of its deliveries.
-	ID        string    `json:"id"`
-	Timestamp time.Time `json:"timestamp"`
+	ID        string      `json:"id"`
+	Object    EventObject `json:"object"`
+	Timestamp time.Time   `json:"timestamp"`
 
 	// Type What happened, one of the types of the document's `webhooks`.
 	//
@@ -18591,6 +18591,9 @@ type Event struct {
 
 // EventAPIVersion The version of the API the envelope and its `data` are written in. `/v1` only adds to them; a change that breaks a receiver would come under another version.
 type EventAPIVersion string
+
+// EventObject defines model for Event.Object.
+type EventObject string
 
 // FinalConsumerBuyer defines model for FinalConsumerBuyer.
 type FinalConsumerBuyer struct {
@@ -18608,7 +18611,7 @@ type FinalConsumerBuyerIdentificationType string
 type ForeignBuyer struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it. Optional for `exterior`: without one the document is not emailed.
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
 	Email          *string `json:"email,omitempty"`
 	Identification string  `json:"identification"`
 
@@ -20408,6 +20411,12 @@ type MeBusinessObject string
 // MeBusinessRegime defines model for Me.Business.Regime.
 type MeBusinessRegime string
 
+// MeBusinessRegistryIssue Why async SRI verification flagged a manually registered business (`ruc_not_registered`, `ruc_not_active`, or `ruc_flagged`); null unless `registry_status` is `attention`.
+type MeBusinessRegistryIssue string
+
+// MeBusinessRegistryStatus `verified` when confirmed against the SRI registry, `pending` when registered manually during an SRI outage and awaiting async verification, or `attention` when the SRI later reported an issue (`registry_issue`).
+type MeBusinessRegistryStatus string
+
 // MeBusinessStockPolicy Whether the business keeps its inventory (set in the console), and what a sale its establishment can't cover does: `warn` sells it into negative and shows it, `block` refuses it (`409 insufficient_stock`) before a number is taken. `null`: no inventory, and documents move no stock.
 type MeBusinessStockPolicy string
 
@@ -20446,8 +20455,14 @@ type Me_Business struct {
 	// PortalURL Where the business's customers open its recipient portal: its own domain once it is active, otherwise Fiscalbase's portal with the business's id (`portal-sandbox.fiscalbase.io` for a `sandbox` business). The address every emailed document link starts from.
 	//
 	// Example: https://portal.fiscalbase.io/0192f3a0-0001-7000-8000-000000000001
-	PortalURL                 string                    `json:"portal_url"`
-	Regime                    MeBusinessRegime          `json:"regime"`
+	PortalURL string           `json:"portal_url"`
+	Regime    MeBusinessRegime `json:"regime"`
+
+	// RegistryIssue Why async SRI verification flagged a manually registered business (`ruc_not_registered`, `ruc_not_active`, or `ruc_flagged`); null unless `registry_status` is `attention`.
+	RegistryIssue nullable.Nullable[MeBusinessRegistryIssue] `json:"registry_issue"`
+
+	// RegistryStatus `verified` when confirmed against the SRI registry, `pending` when registered manually during an SRI outage and awaiting async verification, or `attention` when the SRI later reported an issue (`registry_issue`).
+	RegistryStatus            MeBusinessRegistryStatus  `json:"registry_status"`
 	ReplyToEmail              nullable.Nullable[string] `json:"reply_to_email"`
 	RUC                       string                    `json:"ruc"`
 	SpecialTaxpayerResolution nullable.Nullable[string] `json:"special_taxpayer_resolution"`
@@ -20462,7 +20477,7 @@ type Me_Business struct {
 // MeCredential0 defines model for Me.Credential.0.
 type MeCredential0 Me_Credential_0
 
-// MeCredential0Permission What the key may do: `full`, everything its environment allows; `read_only`, only reading. A call the key may not make answers `403 key_not_permitted`.
+// MeCredential0Permission What the key may do: `full`, everything its environment allows; `read_only`, only reading. A call the key may not make answers `403` (`type: "key_not_permitted"`, `code: "key_permission_insufficient"`).
 type MeCredential0Permission string
 
 // MeCredential0Type defines model for Me.Credential.0.Type.
@@ -20474,7 +20489,7 @@ type Me_Credential_0 struct {
 	EmissionPointID nullable.Nullable[string] `json:"emission_point_id"`
 	ID              string                    `json:"id"`
 
-	// Permission What the key may do: `full`, everything its environment allows; `read_only`, only reading. A call the key may not make answers `403 key_not_permitted`.
+	// Permission What the key may do: `full`, everything its environment allows; `read_only`, only reading. A call the key may not make answers `403` (`type: "key_not_permitted"`, `code: "key_permission_insufficient"`).
 	Permission MeCredential0Permission `json:"permission"`
 	Type       MeCredential0Type       `json:"type"`
 }
@@ -20524,9 +20539,9 @@ type Me_Organization struct {
 type PassportBuyer struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it.
-	Email          string `json:"email"`
-	Identification string `json:"identification"`
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
+	Email          *string `json:"email,omitempty"`
+	Identification string  `json:"identification"`
 
 	// IdentificationType A passport number.
 	IdentificationType PassportBuyerIdentificationType `json:"identification_type"`
@@ -20604,7 +20619,6 @@ type Product struct {
 	AuxiliaryCode nullable.Nullable[string] `json:"auxiliary_code"`
 	Barcode       nullable.Nullable[string] `json:"barcode"`
 	BusinessID    string                    `json:"business_id"`
-	CategoryID    nullable.Nullable[string] `json:"category_id"`
 
 	// Code The line's `code`: the product's main code.
 	Code      nullable.Nullable[string] `json:"code"`
@@ -20684,7 +20698,7 @@ type ProductStockStatus string
 
 // Product_Stock Its stock, when it tracks it and the business keeps its inventory on a plan that includes it; `null` otherwise. `GET /v1/ec/stock-levels?product_id=` lists it per establishment.
 type Product_Stock struct {
-	// OnHand What the establishments you reach hold together; the one `Fiscalbase-Establishment` names, from the console.
+	// OnHand What the business's establishments hold together.
 	OnHand string             `json:"on_hand"`
 	Status ProductStockStatus `json:"status"`
 }
@@ -20762,47 +20776,9 @@ type Product_Taxes struct {
 	union json.RawMessage
 }
 
-// ProductCategory defines model for ProductCategory.
-type ProductCategory struct {
-	BusinessID  string                     `json:"business_id"`
-	CreatedAt   time.Time                  `json:"created_at"`
-	Environment ProductCategoryEnvironment `json:"environment"`
-	ID          string                     `json:"id"`
-
-	// Name Example: Bebidas
-	Name   string                `json:"name"`
-	Object ProductCategoryObject `json:"object"`
-
-	// Position Where it sits among the categories, from the smallest.
-	Position  int       `json:"position"`
-	UpdatedAt time.Time `json:"updated_at"`
-}
-
-// ProductCategoryEnvironment defines model for ProductCategory.Environment.
-type ProductCategoryEnvironment string
-
-// ProductCategoryObject defines model for ProductCategory.Object.
-type ProductCategoryObject string
-
-// ProductCategoryList defines model for ProductCategoryList.
-type ProductCategoryList struct {
-	Data []ProductCategory `json:"data"`
-
-	// NextCursor The next page (older); null if there are no more.
-	NextCursor nullable.Nullable[string] `json:"next_cursor"`
-	Object     ProductCategoryListObject `json:"object"`
-
-	// PrevCursor The previous page (newer); null on the first.
-	PrevCursor nullable.Nullable[string] `json:"prev_cursor"`
-}
-
-// ProductCategoryListObject defines model for ProductCategoryList.Object.
-type ProductCategoryListObject string
-
 // ProductList defines model for ProductList.
 type ProductList struct {
-	Data     []Product    `json:"data"`
-	Fallback *ProductPage `json:"fallback,omitempty"`
+	Data []Product `json:"data"`
 
 	// NextCursor The next page (older); null if there are no more.
 	NextCursor nullable.Nullable[string] `json:"next_cursor"`
@@ -20814,21 +20790,6 @@ type ProductList struct {
 
 // ProductListObject defines model for ProductList.Object.
 type ProductListObject string
-
-// ProductPage defines model for ProductPage.
-type ProductPage struct {
-	Data []Product `json:"data"`
-
-	// NextCursor The next page (older); null if there are no more.
-	NextCursor nullable.Nullable[string] `json:"next_cursor"`
-	Object     ProductPageObject         `json:"object"`
-
-	// PrevCursor The previous page (newer); null on the first.
-	PrevCursor nullable.Nullable[string] `json:"prev_cursor"`
-}
-
-// ProductPageObject defines model for ProductPage.Object.
-type ProductPageObject string
 
 // PurchaseSettlement defines model for PurchaseSettlement.
 type PurchaseSettlement struct {
@@ -22879,8 +22840,8 @@ type QuoteUpdatedData_StatusTransitions struct {
 type RUCBuyer struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it.
-	Email string `json:"email"`
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
+	Email *string `json:"email,omitempty"`
 
 	// Identification A RUC: 13 digits ending in `001`, checked before a number is taken. A natural person's carries its cédula's check digit, and one that doesn't add up is `ruc_invalid`; a company's, a public entity's and a foreign natural person's carry none.
 	Identification string `json:"identification"`
@@ -24278,8 +24239,8 @@ type ResubmitCreditNoteBuyer0IdentificationType string
 type ResubmitCreditNote_Buyer_0 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it.
-	Email string `json:"email"`
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
+	Email *string `json:"email,omitempty"`
 
 	// Identification A RUC: 13 digits ending in `001`, checked before a number is taken. A natural person's carries its cédula's check digit, and one that doesn't add up is `ruc_invalid`; a company's, a public entity's and a foreign natural person's carry none.
 	Identification string `json:"identification"`
@@ -24301,8 +24262,8 @@ type ResubmitCreditNoteBuyer1IdentificationType string
 type ResubmitCreditNote_Buyer_1 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it.
-	Email string `json:"email"`
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
+	Email *string `json:"email,omitempty"`
 
 	// Identification A cédula: 10 digits, a province code and its check digit, checked before a number is taken. One that doesn't add up is `cedula_invalid`.
 	Identification string `json:"identification"`
@@ -24324,9 +24285,9 @@ type ResubmitCreditNoteBuyer2IdentificationType string
 type ResubmitCreditNote_Buyer_2 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it.
-	Email          string `json:"email"`
-	Identification string `json:"identification"`
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
+	Email          *string `json:"email,omitempty"`
+	Identification string  `json:"identification"`
 
 	// IdentificationType A passport number.
 	IdentificationType ResubmitCreditNoteBuyer2IdentificationType `json:"identification_type"`
@@ -24345,7 +24306,7 @@ type ResubmitCreditNoteBuyer3IdentificationType string
 type ResubmitCreditNote_Buyer_3 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it. Optional for `exterior`: without one the document is not emailed.
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
 	Email          *string `json:"email,omitempty"`
 	Identification string  `json:"identification"`
 
@@ -24586,8 +24547,8 @@ type ResubmitDebitNoteBuyer0IdentificationType string
 type ResubmitDebitNote_Buyer_0 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it.
-	Email string `json:"email"`
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
+	Email *string `json:"email,omitempty"`
 
 	// Identification A RUC: 13 digits ending in `001`, checked before a number is taken. A natural person's carries its cédula's check digit, and one that doesn't add up is `ruc_invalid`; a company's, a public entity's and a foreign natural person's carry none.
 	Identification string `json:"identification"`
@@ -24609,8 +24570,8 @@ type ResubmitDebitNoteBuyer1IdentificationType string
 type ResubmitDebitNote_Buyer_1 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it.
-	Email string `json:"email"`
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
+	Email *string `json:"email,omitempty"`
 
 	// Identification A cédula: 10 digits, a province code and its check digit, checked before a number is taken. One that doesn't add up is `cedula_invalid`.
 	Identification string `json:"identification"`
@@ -24632,9 +24593,9 @@ type ResubmitDebitNoteBuyer2IdentificationType string
 type ResubmitDebitNote_Buyer_2 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it.
-	Email          string `json:"email"`
-	Identification string `json:"identification"`
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
+	Email          *string `json:"email,omitempty"`
+	Identification string  `json:"identification"`
 
 	// IdentificationType A passport number.
 	IdentificationType ResubmitDebitNoteBuyer2IdentificationType `json:"identification_type"`
@@ -24653,7 +24614,7 @@ type ResubmitDebitNoteBuyer3IdentificationType string
 type ResubmitDebitNote_Buyer_3 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it. Optional for `exterior`: without one the document is not emailed.
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
 	Email          *string `json:"email,omitempty"`
 	Identification string  `json:"identification"`
 
@@ -25071,7 +25032,7 @@ type ResubmitDeliveryNote_Recipients struct {
 
 	// DestinationEstablishment Destination establishment (`codEstabDestino`), when it is one of the same issuer.
 	DestinationEstablishment *string                                 `json:"destination_establishment,omitempty"`
-	Email                    string                                  `json:"email"`
+	Email                    *string                                 `json:"email,omitempty"`
 	Identification           string                                  `json:"identification"`
 	Items                    []ResubmitDeliveryNote_Recipients_Items `json:"items"`
 	Name                     string                                  `json:"name"`
@@ -26107,8 +26068,8 @@ type ResubmitPurchaseSettlementSupplier0IdentificationType string
 type ResubmitPurchaseSettlement_Supplier_0 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it.
-	Email string `json:"email"`
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
+	Email *string `json:"email,omitempty"`
 
 	// Identification A RUC: 13 digits ending in `001`, checked before a number is taken. A natural person's carries its cédula's check digit, and one that doesn't add up is `ruc_invalid`; a company's, a public entity's and a foreign natural person's carry none.
 	Identification string `json:"identification"`
@@ -26130,8 +26091,8 @@ type ResubmitPurchaseSettlementSupplier1IdentificationType string
 type ResubmitPurchaseSettlement_Supplier_1 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it.
-	Email string `json:"email"`
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
+	Email *string `json:"email,omitempty"`
 
 	// Identification A cédula: 10 digits, a province code and its check digit, checked before a number is taken. One that doesn't add up is `cedula_invalid`.
 	Identification string `json:"identification"`
@@ -26153,9 +26114,9 @@ type ResubmitPurchaseSettlementSupplier2IdentificationType string
 type ResubmitPurchaseSettlement_Supplier_2 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it.
-	Email          string `json:"email"`
-	Identification string `json:"identification"`
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
+	Email          *string `json:"email,omitempty"`
+	Identification string  `json:"identification"`
 
 	// IdentificationType A passport number.
 	IdentificationType ResubmitPurchaseSettlementSupplier2IdentificationType `json:"identification_type"`
@@ -26174,7 +26135,7 @@ type ResubmitPurchaseSettlementSupplier3IdentificationType string
 type ResubmitPurchaseSettlement_Supplier_3 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it. Optional for `exterior`: without one the document is not emailed.
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
 	Email          *string `json:"email,omitempty"`
 	Identification string  `json:"identification"`
 
@@ -26202,6 +26163,11 @@ type ResubmitWithholding struct {
 
 	// FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
 	FiscalMachine *ResubmitWithholding_FiscalMachine `json:"fiscal_machine,omitempty"`
+
+	// FiscalPeriod Fiscal period (YYYY-MM); defaults to support docs' shared issue month or withholding's issue month.
+	//
+	// Example: 2026-11
+	FiscalPeriod *string `json:"fiscal_period,omitempty"`
 
 	// Metadata Up to 20 pairs of your own, such as your order id, returned as sent and never interpreted; lists filter by them (`metadata[key]=value`).
 	Metadata *map[string]string `json:"metadata,omitempty"`
@@ -26263,8 +26229,8 @@ type ResubmitWithholdingSupplier0IdentificationType string
 type ResubmitWithholding_Supplier_0 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it.
-	Email string `json:"email"`
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
+	Email *string `json:"email,omitempty"`
 
 	// Identification A RUC: 13 digits ending in `001`, checked before a number is taken. A natural person's carries its cédula's check digit, and one that doesn't add up is `ruc_invalid`; a company's, a public entity's and a foreign natural person's carry none.
 	Identification string `json:"identification"`
@@ -26286,8 +26252,8 @@ type ResubmitWithholdingSupplier1IdentificationType string
 type ResubmitWithholding_Supplier_1 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it.
-	Email string `json:"email"`
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
+	Email *string `json:"email,omitempty"`
 
 	// Identification A cédula: 10 digits, a province code and its check digit, checked before a number is taken. One that doesn't add up is `cedula_invalid`.
 	Identification string `json:"identification"`
@@ -26309,9 +26275,9 @@ type ResubmitWithholdingSupplier2IdentificationType string
 type ResubmitWithholding_Supplier_2 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it.
-	Email          string `json:"email"`
-	Identification string `json:"identification"`
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
+	Email          *string `json:"email,omitempty"`
+	Identification string  `json:"identification"`
 
 	// IdentificationType A passport number.
 	IdentificationType ResubmitWithholdingSupplier2IdentificationType `json:"identification_type"`
@@ -26330,7 +26296,7 @@ type ResubmitWithholdingSupplier3IdentificationType string
 type ResubmitWithholding_Supplier_3 struct {
 	Address *string `json:"address,omitempty"`
 
-	// Email Where the document is emailed once authorized, in Pruebas and Producción (Sandbox emails no document, but still requires it); the recipient's portal also signs in with it. Optional for `exterior`: without one the document is not emailed.
+	// Email Optional. Where the document is emailed once authorized (never in Sandbox); omit if none. Also signs into the recipient portal.
 	Email          *string `json:"email,omitempty"`
 	Identification string  `json:"identification"`
 
@@ -26946,7 +26912,7 @@ type ResubmitWithholding_SupportDocuments_Withholdings_0 struct {
 	// - `346C`: Self-withholding on mining or selling minerals and other goods (0 % to 10 %).
 	// - `346D`: Self-withholding on the sale of forest products (0 % or 10 %).
 	//
-	// `GET /v1/ec/catalogs/renta_withholdings` gives each one's percent on a date. `POST /v1/ec/withholding-suggestions` suggests the code and the IVA percent for a supplier's invoice. A payment to a non-resident takes one of the catalog's codes 500 to 525 (501 business services, 501A technical services and royalties, 509 licences…), only on a support with `foreign_payment`, with its `percent`: 25, or 37 to a tax haven or preferential regime (NAC-DGERCGC26-00000009 art. 4), or a treaty's. Another code of the ATS catalog is accepted with its `percent`.
+	// `GET /v1/ec/catalogs/renta_withholdings` gives rates; `POST /v1/ec/withholding-suggestions` suggests renta/IVA for an invoice. Non-resident codes 500–525 (501 services, 501A technical/royalties, 509 licences…) require `foreign_payment` and `percent` (25, 37 for tax havens per NAC-DGERCGC26-00000009 art. 4, or treaty). Other ATS codes require `percent`.
 	Code string `json:"code"`
 
 	// Dividends Required when the support (`tax_support`) is 10, dividend distribution.
@@ -26981,7 +26947,7 @@ type ResubmitWithholding_SupportDocuments_Withholdings_1_Dividends struct {
 	PaymentDate openapi_types.Date `json:"payment_date"`
 }
 
-// ResubmitWithholdingSupportDocumentsWithholdings1Rate IVA withholding (tabla 20), as a share of the IVA the support document charged; which one applies depends on who sells what to whom (NAC-DGERCGC20-00000061):
+// ResubmitWithholdingSupportDocumentsWithholdings1Rate IVA withholding (tabla 20), share of support IVA by buyer/seller/item (NAC-DGERCGC20-00000061):
 //
 // - `iva_10` (`9`): Withholds 10 % of the IVA: goods bought from a special taxpayer ("contribuyente especial").
 // - `iva_20` (`10`): Withholds 20 % of the IVA: services bought from a special taxpayer.
@@ -27009,7 +26975,7 @@ type ResubmitWithholding_SupportDocuments_Withholdings_1 struct {
 	// Dividends Required when the support (`tax_support`) is 10, dividend distribution.
 	Dividends *ResubmitWithholding_SupportDocuments_Withholdings_1_Dividends `json:"dividends,omitempty"`
 
-	// Rate IVA withholding (tabla 20), as a share of the IVA the support document charged; which one applies depends on who sells what to whom (NAC-DGERCGC20-00000061):
+	// Rate IVA withholding (tabla 20), share of support IVA by buyer/seller/item (NAC-DGERCGC20-00000061):
 	//
 	// - `iva_10` (`9`): Withholds 10 % of the IVA: goods bought from a special taxpayer ("contribuyente especial").
 	// - `iva_20` (`10`): Withholds 20 % of the IVA: services bought from a special taxpayer.
@@ -27169,47 +27135,6 @@ type ResubmitWithholding_SupportDocuments struct {
 
 	// Withholdings What you withhold on this document: renta, IVA or ISD.
 	Withholdings []ResubmitWithholding_SupportDocuments_Withholdings `json:"withholdings"`
-}
-
-// Returnable defines model for Returnable.
-type Returnable struct {
-	// CreditBalance The invoice's `credit_balance`, which caps a credit note by amount whatever its lines say. `null` for an invoice issued to `consumidor_final`, which takes no credit note.
-	CreditBalance nullable.Nullable[string] `json:"credit_balance"`
-
-	// Currency The ISO 4217 code of its amounts' currency.
-	//
-	// Example: USD
-	Currency  string           `json:"currency"`
-	InvoiceID string           `json:"invoice_id"`
-	Lines     []ReturnableLine `json:"lines"`
-	Object    ReturnableObject `json:"object"`
-}
-
-// ReturnableObject defines model for Returnable.Object.
-type ReturnableObject string
-
-// ReturnableLine defines model for ReturnableLine.
-type ReturnableLine struct {
-	// Code The line's `code`: what a credit note names it by. A line without one can only be credited in full, with the line typed out.
-	Code        nullable.Nullable[string] `json:"code"`
-	Description string                    `json:"description"`
-
-	// LineIndex Its position among the invoice's `lines`, from 0.
-	LineIndex int `json:"line_index"`
-
-	// ProductID The catalog product named by the original invoice line, when recorded.
-	ProductID nullable.Nullable[string] `json:"product_id"`
-
-	// QuantityLeft `quantity_sold` less `quantity_returned`.
-	QuantityLeft string `json:"quantity_left"`
-
-	// QuantityReturned What the credit notes that stand against the invoice returned of it: the authorized ones and those still on their way to the SRI.
-	QuantityReturned string                    `json:"quantity_returned"`
-	QuantitySold     string                    `json:"quantity_sold"`
-	Unit             nullable.Nullable[string] `json:"unit"`
-
-	// UnitPrice Before IVA. A credit note line at another price is a correction of a price, not a return, and takes nothing from the quantity left.
-	UnitPrice string `json:"unit_price"`
 }
 
 // RotateWebhookSecret defines model for RotateWebhookSecret.
@@ -28334,46 +28259,6 @@ type TimelineEntryList struct {
 // TimelineEntryListObject defines model for TimelineEntryList.Object.
 type TimelineEntryListObject string
 
-// UpdateBusiness defines model for UpdateBusiness.
-type UpdateBusiness struct {
-	// FooterLegend A line printed at the foot of every PDF and of the emails to your customers. The SRI's XML does not carry it.
-	//
-	// Example: Gracias por su compra
-	FooterLegend      nullable.Nullable[string] `json:"footer_legend,omitempty"`
-	HeadOfficeAddress *string                   `json:"head_office_address,omitempty"`
-
-	// HeadOfficeEmail The head office's email. It is printed on the PDF; the SRI's XML does not carry it.
-	//
-	// Example: facturacion@andina.example
-	HeadOfficeEmail nullable.Nullable[string] `json:"head_office_email,omitempty"`
-
-	// HeadOfficePhone The head office's phone number. It is printed on the PDF; the SRI's XML does not carry it.
-	//
-	// Example: +593 2 555 0100
-	HeadOfficePhone nullable.Nullable[string] `json:"head_office_phone,omitempty"`
-
-	// KeepsAccounting The SRI registry's, like `legal_name`: `422`.
-	KeepsAccounting         *bool                     `json:"keeps_accounting,omitempty"`
-	LargeTaxpayerResolution nullable.Nullable[string] `json:"large_taxpayer_resolution,omitempty"`
-
-	// LegalName Never changed here: the legal name is the SRI registry's, in `sandbox` as in `live`, so sending it is `422 registry_field_locked`. A person takes the registry's again in the console, in Negocio.
-	LegalName *string `json:"legal_name,omitempty"`
-
-	// Regime The SRI registry's, like `legal_name`: `422`.
-	Regime *UpdateBusinessRegime `json:"regime,omitempty"`
-
-	// ReplyToEmail Where your customers' replies go when they answer an email from Fiscalbase: it is sent as Reply-To. Without it, they reply to Fiscalbase's sender.
-	//
-	// Example: ayuda@andina.example
-	ReplyToEmail               nullable.Nullable[string] `json:"reply_to_email,omitempty"`
-	SpecialTaxpayerResolution  nullable.Nullable[string] `json:"special_taxpayer_resolution,omitempty"`
-	TradeName                  nullable.Nullable[string] `json:"trade_name,omitempty"`
-	WithholdingAgentResolution nullable.Nullable[string] `json:"withholding_agent_resolution,omitempty"`
-}
-
-// UpdateBusinessRegime The SRI registry's, like `legal_name`: `422`.
-type UpdateBusinessRegime string
-
 // UpdateContact defines model for UpdateContact.
 type UpdateContact struct {
 	// Address `null` clears it.
@@ -28420,9 +28305,6 @@ type UpdateProduct struct {
 
 	// Barcode The code printed on the package or the shelf, up to 50 characters, unique among the business's products for sale in the environment. One of 8, 12, 13 or 14 digits is an EAN or a UPC and must end in its check digit.
 	Barcode nullable.Nullable[string] `json:"barcode,omitempty"`
-
-	// CategoryID A product category of the same business and environment.
-	CategoryID nullable.Nullable[string] `json:"category_id,omitempty"`
 
 	// Code Main code of the product or service (`codigoPrincipal`).
 	//
@@ -28537,15 +28419,6 @@ type UpdateProduct_Taxes_2 struct {
 // UpdateProduct_Taxes defines model for UpdateProduct.Taxes.
 type UpdateProduct_Taxes struct {
 	union json.RawMessage
-}
-
-// UpdateProductCategory defines model for UpdateProductCategory.
-type UpdateProductCategory struct {
-	// Name What the category is called, up to 60 characters.
-	Name *string `json:"name,omitempty"`
-
-	// Position Where it sits among the categories, from the smallest.
-	Position *int `json:"position,omitempty"`
 }
 
 // UpdateQuote defines model for UpdateQuote.
@@ -30654,7 +30527,7 @@ type WithholdingSuggestion_SupportDocuments_Withholdings_0 struct {
 	// - `346C`: Self-withholding on mining or selling minerals and other goods (0 % to 10 %).
 	// - `346D`: Self-withholding on the sale of forest products (0 % or 10 %).
 	//
-	// `GET /v1/ec/catalogs/renta_withholdings` gives each one's percent on a date. `POST /v1/ec/withholding-suggestions` suggests the code and the IVA percent for a supplier's invoice. A payment to a non-resident takes one of the catalog's codes 500 to 525 (501 business services, 501A technical services and royalties, 509 licences…), only on a support with `foreign_payment`, with its `percent`: 25, or 37 to a tax haven or preferential regime (NAC-DGERCGC26-00000009 art. 4), or a treaty's. Another code of the ATS catalog is accepted with its `percent`.
+	// `GET /v1/ec/catalogs/renta_withholdings` gives rates; `POST /v1/ec/withholding-suggestions` suggests renta/IVA for an invoice. Non-resident codes 500–525 (501 services, 501A technical/royalties, 509 licences…) require `foreign_payment` and `percent` (25, 37 for tax havens per NAC-DGERCGC26-00000009 art. 4, or treaty). Other ATS codes require `percent`.
 	Code string `json:"code"`
 
 	// Dividends Required when the support (`tax_support`) is 10, dividend distribution.
@@ -30689,7 +30562,7 @@ type WithholdingSuggestion_SupportDocuments_Withholdings_1_Dividends struct {
 	PaymentDate openapi_types.Date `json:"payment_date"`
 }
 
-// WithholdingSuggestionSupportDocumentsWithholdings1Rate IVA withholding (tabla 20), as a share of the IVA the support document charged; which one applies depends on who sells what to whom (NAC-DGERCGC20-00000061):
+// WithholdingSuggestionSupportDocumentsWithholdings1Rate IVA withholding (tabla 20), share of support IVA by buyer/seller/item (NAC-DGERCGC20-00000061):
 //
 // - `iva_10` (`9`): Withholds 10 % of the IVA: goods bought from a special taxpayer ("contribuyente especial").
 // - `iva_20` (`10`): Withholds 20 % of the IVA: services bought from a special taxpayer.
@@ -30717,7 +30590,7 @@ type WithholdingSuggestion_SupportDocuments_Withholdings_1 struct {
 	// Dividends Required when the support (`tax_support`) is 10, dividend distribution.
 	Dividends *WithholdingSuggestion_SupportDocuments_Withholdings_1_Dividends `json:"dividends,omitempty"`
 
-	// Rate IVA withholding (tabla 20), as a share of the IVA the support document charged; which one applies depends on who sells what to whom (NAC-DGERCGC20-00000061):
+	// Rate IVA withholding (tabla 20), share of support IVA by buyer/seller/item (NAC-DGERCGC20-00000061):
 	//
 	// - `iva_10` (`9`): Withholds 10 % of the IVA: goods bought from a special taxpayer ("contribuyente especial").
 	// - `iva_20` (`10`): Withholds 20 % of the IVA: services bought from a special taxpayer.
@@ -30930,20 +30803,30 @@ type WithholdingSuggestionRequest struct {
 // WithholdingSuggestionRequestKind What was bought, which decides the renta code and the IVA percent: `goods` (renta 312, IVA 30 %, or 10 % from a special taxpayer), `services` (renta 3440, "other withholdings at 3 %", for a service no specific code covers: labour, advertising, transport and rent have their own in `GET /v1/ec/catalogs/renta_withholdings`; IVA 70 %, or 20 % from a special taxpayer) or `professional_services` (fees: renta 303 and IVA 100 % from a natural person, renta 303A and the services IVA from a company). A RIMPE emprendedor supplier is withheld renta 343 (1 %) whatever was bought. A supplier abroad is not suggested for: its payment takes a non-resident code (500 to 525) with `foreign_payment`.
 type WithholdingSuggestionRequestKind string
 
-// DeliveryID defines model for DeliveryId.
+// CreatedAtGte Only what was created at or after this moment, ISO 8601 with its offset.
+type CreatedAtGte = time.Time
+
+// CreatedAtLte Only what was created at or before this moment, ISO 8601 with its offset.
+type CreatedAtLte = time.Time
+
+// DeliveryID The webhook delivery UUID.
 type DeliveryID = string
-
-// FiscalbaseCashShift defines model for FiscalbaseCashShift.
-type FiscalbaseCashShift = string
-
-// FiscalbaseDraft defines model for FiscalbaseDraft.
-type FiscalbaseDraft = string
 
 // FiscalbaseEmissionPoint defines model for FiscalbaseEmissionPoint.
 type FiscalbaseEmissionPoint = string
 
-// ID defines model for Id.
+// ID The resource UUID.
 type ID = string
+
+// IdempotencyKeyOptional Send the same key to retry safely: a repeat of the same request answers what the first answered, without doing it again. Keys are scoped to the business the call acts for and its environment; the same key with another request is `409 idempotency_key_reused`.
+//
+// Example: pedido-1041
+type IdempotencyKeyOptional = string
+
+// IdempotencyKeyRequired Required. Prevents duplicate side effects on retries: a repeat with the same key and request returns the first response; reusing the key with a different request answers `409 idempotency_key_reused`.
+//
+// Example: pedido-1041
+type IdempotencyKeyRequired = string
 
 // Limit How many per page, from 1 to 100.
 type Limit = int
@@ -30958,8 +30841,8 @@ type Metadata map[string]string
 // Example: 2026-10
 type Period = string
 
-// ProductID defines model for ProductId.
-type ProductID = string
+// UpdatedAtLte Only what last changed at or before this moment, ISO 8601 with its offset.
+type UpdatedAtLte = time.Time
 
 // BodyNotForm An RFC 9457 problem. Its `code`'s parameters, as members beside it: `minimum`, `maximum`, `inclusive` and `origin` for `too_small` and `too_big`; `expected` for `invalid_type`; `format` and `pattern` for `invalid_format`; `values` for `invalid_value`; and each of Fiscalbase's codes its own, such as `certificate_tax_id` and `business_tax_id` for `tax_id_mismatch`.
 type BodyNotForm = Problem
@@ -30973,9 +30856,6 @@ type BodyNotJSONOrForm = Problem
 // BodyTooLarge An RFC 9457 problem. Its `code`'s parameters, as members beside it: `minimum`, `maximum`, `inclusive` and `origin` for `too_small` and `too_big`; `expected` for `invalid_type`; `format` and `pattern` for `invalid_format`; `values` for `invalid_value`; and each of Fiscalbase's codes its own, such as `certificate_tax_id` and `business_tax_id` for `tax_id_mismatch`.
 type BodyTooLarge = Problem
 
-// BusinessNotFound An RFC 9457 problem. Its `code`'s parameters, as members beside it: `minimum`, `maximum`, `inclusive` and `origin` for `too_small` and `too_big`; `expected` for `invalid_type`; `format` and `pattern` for `invalid_format`; `values` for `invalid_value`; and each of Fiscalbase's codes its own, such as `certificate_tax_id` and `business_tax_id` for `tax_id_mismatch`.
-type BusinessNotFound = Problem
-
 // HeaderNotValid An RFC 9457 problem. Its `code`'s parameters, as members beside it: `minimum`, `maximum`, `inclusive` and `origin` for `too_small` and `too_big`; `expected` for `invalid_type`; `format` and `pattern` for `invalid_format`; `values` for `invalid_value`; and each of Fiscalbase's codes its own, such as `certificate_tax_id` and `business_tax_id` for `tax_id_mismatch`.
 type HeaderNotValid = Problem
 
@@ -30984,12 +30864,6 @@ type IdempotencyKeyReused = Problem
 
 // KeyNotPermitted An RFC 9457 problem. Its `code`'s parameters, as members beside it: `minimum`, `maximum`, `inclusive` and `origin` for `too_small` and `too_big`; `expected` for `invalid_type`; `format` and `pattern` for `invalid_format`; `values` for `invalid_value`; and each of Fiscalbase's codes its own, such as `certificate_tax_id` and `business_tax_id` for `tax_id_mismatch`.
 type KeyNotPermitted = Problem
-
-// OperatorRequired An RFC 9457 problem. Its `code`'s parameters, as members beside it: `minimum`, `maximum`, `inclusive` and `origin` for `too_small` and `too_big`; `expected` for `invalid_type`; `format` and `pattern` for `invalid_format`; `values` for `invalid_value`; and each of Fiscalbase's codes its own, such as `certificate_tax_id` and `business_tax_id` for `tax_id_mismatch`.
-type OperatorRequired = Problem
-
-// PersonRequired An RFC 9457 problem. Its `code`'s parameters, as members beside it: `minimum`, `maximum`, `inclusive` and `origin` for `too_small` and `too_big`; `expected` for `invalid_type`; `format` and `pattern` for `invalid_format`; `values` for `invalid_value`; and each of Fiscalbase's codes its own, such as `certificate_tax_id` and `business_tax_id` for `tax_id_mismatch`.
-type PersonRequired = Problem
 
 // RateLimited An RFC 9457 problem. Its `code`'s parameters, as members beside it: `minimum`, `maximum`, `inclusive` and `origin` for `too_small` and `too_big`; `expected` for `invalid_type`; `format` and `pattern` for `invalid_format`; `values` for `invalid_value`; and each of Fiscalbase's codes its own, such as `certificate_tax_id` and `business_tax_id` for `tax_id_mismatch`.
 type RateLimited = Problem
@@ -31021,16 +30895,16 @@ type EcListCollectionsParams struct {
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 
 	// CreatedAtGte Only what was created at or after this moment, ISO 8601 with its offset.
-	CreatedAtGte *time.Time `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
+	CreatedAtGte *CreatedAtGte `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
 
 	// CreatedAtLte Only what was created at or before this moment, ISO 8601 with its offset.
-	CreatedAtLte *time.Time `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
+	CreatedAtLte *CreatedAtLte `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
 
 	// UpdatedAtGte Only what last changed at or after this moment, ISO 8601 with its offset: poll with the time of your last read to get what changed since.
 	UpdatedAtGte *time.Time `form:"updated_at[gte],omitempty" json:"updated_at[gte],omitempty"`
 
 	// UpdatedAtLte Only what last changed at or before this moment, ISO 8601 with its offset.
-	UpdatedAtLte *time.Time `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
+	UpdatedAtLte *UpdatedAtLte `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
 
 	// CollectedOnGte The first day the money came in.
 	CollectedOnGte *openapi_types.Date `form:"collected_on[gte],omitempty" json:"collected_on[gte],omitempty"`
@@ -31063,16 +30937,16 @@ type EcListContactsParams struct {
 	Identification *string `form:"identification,omitempty" json:"identification,omitempty"`
 
 	// CreatedAtGte Only what was created at or after this moment, ISO 8601 with its offset.
-	CreatedAtGte *time.Time `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
+	CreatedAtGte *CreatedAtGte `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
 
 	// CreatedAtLte Only what was created at or before this moment, ISO 8601 with its offset.
-	CreatedAtLte *time.Time `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
+	CreatedAtLte *CreatedAtLte `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
 
 	// UpdatedAtGte Only what last changed at or after this moment, ISO 8601 with its offset: poll with the time of your last read to get what changed since.
 	UpdatedAtGte *time.Time `form:"updated_at[gte],omitempty" json:"updated_at[gte],omitempty"`
 
 	// UpdatedAtLte Only what last changed at or before this moment, ISO 8601 with its offset.
-	UpdatedAtLte *time.Time `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
+	UpdatedAtLte *UpdatedAtLte `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
 }
 
 // EcListContactsParamsArchived defines parameters for EcListContacts.
@@ -31081,7 +30955,7 @@ type EcListContactsParamsArchived string
 // EcCreateContactParams defines parameters for EcCreateContact.
 type EcCreateContactParams struct {
 	// IdempotencyKey Send the same key to retry safely: a repeat of the same request answers what the first answered, without doing it again. Keys are scoped to the business the call acts for and its environment; the same key with another request is `409 idempotency_key_reused`.
-	IdempotencyKey *string `json:"idempotency-key,omitempty"`
+	IdempotencyKey *IdempotencyKeyOptional `json:"Idempotency-Key,omitempty"`
 }
 
 // EcCreateCreditNoteParams defines parameters for EcCreateCreditNote.
@@ -31089,10 +30963,8 @@ type EcCreateCreditNoteParams struct {
 	// PreviewID The `preview_id` of `POST /v1/ec/credit-notes/preview` for this same body: if the body isn't the one previewed, or the preview is from an earlier day, nothing is issued and the answer is `409 preview_mismatch`.
 	PreviewID *string `form:"preview_id,omitempty" json:"preview_id,omitempty"`
 
-	// IdempotencyKey Required. Without it a retry could number another document or reach the SRI again. A retry with the same key and body answers the first answer instead; the same key with another body is `409 idempotency_key_reused`.
-	IdempotencyKey      string               `json:"idempotency-key"`
-	FiscalbaseDraft     *FiscalbaseDraft     `json:"fiscalbase-draft,omitempty"`
-	FiscalbaseCashShift *FiscalbaseCashShift `json:"fiscalbase-cash-shift,omitempty"`
+	// IdempotencyKey Required. Prevents duplicate side effects on retries: a repeat with the same key and request returns the first response; reusing the key with a different request answers `409 idempotency_key_reused`.
+	IdempotencyKey IdempotencyKeyRequired `json:"Idempotency-Key"`
 
 	// FiscalbaseEmissionPoint The emission point (`GET /v1/ec/emission-points`) the documents this call issues are numbered at, when their body names no `establishment` or `emission_point`. One the business lacks in the call's environment is `422 emission_point_not_found`. It beats the key's default emission point.
 	FiscalbaseEmissionPoint *FiscalbaseEmissionPoint `json:"Fiscalbase-Emission-Point,omitempty"`
@@ -31106,8 +30978,8 @@ type EcPreviewCreditNoteParams struct {
 
 // EcResubmitCreditNoteParams defines parameters for EcResubmitCreditNote.
 type EcResubmitCreditNoteParams struct {
-	// IdempotencyKey Required. Without it a retry could number another document or reach the SRI again. A retry with the same key and body answers the first answer instead; the same key with another body is `409 idempotency_key_reused`.
-	IdempotencyKey string `json:"idempotency-key"`
+	// IdempotencyKey Required. Prevents duplicate side effects on retries: a repeat with the same key and request returns the first response; reusing the key with a different request answers `409 idempotency_key_reused`.
+	IdempotencyKey IdempotencyKeyRequired `json:"Idempotency-Key"`
 }
 
 // EcCreateDebitNoteParams defines parameters for EcCreateDebitNote.
@@ -31115,10 +30987,8 @@ type EcCreateDebitNoteParams struct {
 	// PreviewID The `preview_id` of `POST /v1/ec/debit-notes/preview` for this same body: if the body isn't the one previewed, or the preview is from an earlier day, nothing is issued and the answer is `409 preview_mismatch`.
 	PreviewID *string `form:"preview_id,omitempty" json:"preview_id,omitempty"`
 
-	// IdempotencyKey Required. Without it a retry could number another document or reach the SRI again. A retry with the same key and body answers the first answer instead; the same key with another body is `409 idempotency_key_reused`.
-	IdempotencyKey      string               `json:"idempotency-key"`
-	FiscalbaseDraft     *FiscalbaseDraft     `json:"fiscalbase-draft,omitempty"`
-	FiscalbaseCashShift *FiscalbaseCashShift `json:"fiscalbase-cash-shift,omitempty"`
+	// IdempotencyKey Required. Prevents duplicate side effects on retries: a repeat with the same key and request returns the first response; reusing the key with a different request answers `409 idempotency_key_reused`.
+	IdempotencyKey IdempotencyKeyRequired `json:"Idempotency-Key"`
 
 	// FiscalbaseEmissionPoint The emission point (`GET /v1/ec/emission-points`) the documents this call issues are numbered at, when their body names no `establishment` or `emission_point`. One the business lacks in the call's environment is `422 emission_point_not_found`. It beats the key's default emission point.
 	FiscalbaseEmissionPoint *FiscalbaseEmissionPoint `json:"Fiscalbase-Emission-Point,omitempty"`
@@ -31132,8 +31002,8 @@ type EcPreviewDebitNoteParams struct {
 
 // EcResubmitDebitNoteParams defines parameters for EcResubmitDebitNote.
 type EcResubmitDebitNoteParams struct {
-	// IdempotencyKey Required. Without it a retry could number another document or reach the SRI again. A retry with the same key and body answers the first answer instead; the same key with another body is `409 idempotency_key_reused`.
-	IdempotencyKey string `json:"idempotency-key"`
+	// IdempotencyKey Required. Prevents duplicate side effects on retries: a repeat with the same key and request returns the first response; reusing the key with a different request answers `409 idempotency_key_reused`.
+	IdempotencyKey IdempotencyKeyRequired `json:"Idempotency-Key"`
 }
 
 // EcCreateDeliveryNoteParams defines parameters for EcCreateDeliveryNote.
@@ -31141,10 +31011,8 @@ type EcCreateDeliveryNoteParams struct {
 	// PreviewID The `preview_id` of `POST /v1/ec/delivery-notes/preview` for this same body: if the body isn't the one previewed, or the preview is from an earlier day, nothing is issued and the answer is `409 preview_mismatch`.
 	PreviewID *string `form:"preview_id,omitempty" json:"preview_id,omitempty"`
 
-	// IdempotencyKey Required. Without it a retry could number another document or reach the SRI again. A retry with the same key and body answers the first answer instead; the same key with another body is `409 idempotency_key_reused`.
-	IdempotencyKey      string               `json:"idempotency-key"`
-	FiscalbaseDraft     *FiscalbaseDraft     `json:"fiscalbase-draft,omitempty"`
-	FiscalbaseCashShift *FiscalbaseCashShift `json:"fiscalbase-cash-shift,omitempty"`
+	// IdempotencyKey Required. Prevents duplicate side effects on retries: a repeat with the same key and request returns the first response; reusing the key with a different request answers `409 idempotency_key_reused`.
+	IdempotencyKey IdempotencyKeyRequired `json:"Idempotency-Key"`
 
 	// FiscalbaseEmissionPoint The emission point (`GET /v1/ec/emission-points`) the documents this call issues are numbered at, when their body names no `establishment` or `emission_point`. One the business lacks in the call's environment is `422 emission_point_not_found`. It beats the key's default emission point.
 	FiscalbaseEmissionPoint *FiscalbaseEmissionPoint `json:"Fiscalbase-Emission-Point,omitempty"`
@@ -31158,8 +31026,8 @@ type EcPreviewDeliveryNoteParams struct {
 
 // EcResubmitDeliveryNoteParams defines parameters for EcResubmitDeliveryNote.
 type EcResubmitDeliveryNoteParams struct {
-	// IdempotencyKey Required. Without it a retry could number another document or reach the SRI again. A retry with the same key and body answers the first answer instead; the same key with another body is `409 idempotency_key_reused`.
-	IdempotencyKey string `json:"idempotency-key"`
+	// IdempotencyKey Required. Prevents duplicate side effects on retries: a repeat with the same key and request returns the first response; reusing the key with a different request answers `409 idempotency_key_reused`.
+	IdempotencyKey IdempotencyKeyRequired `json:"Idempotency-Key"`
 }
 
 // EcListDocumentsParams defines parameters for EcListDocuments.
@@ -31189,8 +31057,12 @@ type EcListDocumentsParams struct {
 	EmissionPointID []string `form:"emission_point_id,omitempty" json:"emission_point_id,omitempty"`
 
 	// Q Searches words in the number (`001-001-000000123`), the access key, the name of whoever appears on the document (ignoring case and accents) or the start of their identification. Each word must appear somewhere; it combines with the other filters.
-	Q            *string             `form:"q,omitempty" json:"q,omitempty"`
+	Q *string `form:"q,omitempty" json:"q,omitempty"`
+
+	// IssueDateGte Only documents issued on or after this day (YYYY-MM-DD).
 	IssueDateGte *openapi_types.Date `form:"issue_date[gte],omitempty" json:"issue_date[gte],omitempty"`
+
+	// IssueDateLte Only documents issued on or before this day (YYYY-MM-DD).
 	IssueDateLte *openapi_types.Date `form:"issue_date[lte],omitempty" json:"issue_date[lte],omitempty"`
 
 	// Receivable Only invoices whose `receivable` is in this state: `open` (still owed) or `collected`.
@@ -31201,10 +31073,18 @@ type EcListDocumentsParams struct {
 
 	// NextDueDateLte Only invoices still owed whose next due date is this day or earlier.
 	NextDueDateLte *openapi_types.Date `form:"next_due_date[lte],omitempty" json:"next_due_date[lte],omitempty"`
-	CreatedAtGte   *time.Time          `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
-	CreatedAtLte   *time.Time          `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
-	UpdatedAtGte   *time.Time          `form:"updated_at[gte],omitempty" json:"updated_at[gte],omitempty"`
-	UpdatedAtLte   *time.Time          `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
+
+	// CreatedAtGte Only what was created at or after this moment, ISO 8601 with its offset.
+	CreatedAtGte *CreatedAtGte `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
+
+	// CreatedAtLte Only what was created at or before this moment, ISO 8601 with its offset.
+	CreatedAtLte *CreatedAtLte `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
+
+	// UpdatedAtGte Only what last changed at or after this moment, ISO 8601 with its offset: poll with the time of your last read to get what changed since.
+	UpdatedAtGte *time.Time `form:"updated_at[gte],omitempty" json:"updated_at[gte],omitempty"`
+
+	// UpdatedAtLte Only what last changed at or before this moment, ISO 8601 with its offset.
+	UpdatedAtLte *UpdatedAtLte `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
 
 	// Include `total_count` adds where the page sits among the documents the filters select: `total_count` and `offset`. Leave it out when you only page.
 	Include *EcListDocumentsParamsInclude `form:"include,omitempty" json:"include,omitempty"`
@@ -31237,7 +31117,7 @@ type EcListDocumentsParamsType string
 // EcAnnulDocumentParams defines parameters for EcAnnulDocument.
 type EcAnnulDocumentParams struct {
 	// IdempotencyKey Send the same key to retry safely: a repeat of the same request answers what the first answered, without doing it again. Keys are scoped to the business the call acts for and its environment; the same key with another request is `409 idempotency_key_reused`.
-	IdempotencyKey *string `json:"idempotency-key,omitempty"`
+	IdempotencyKey *IdempotencyKeyOptional `json:"Idempotency-Key,omitempty"`
 }
 
 // EcListAppliedWithholdingsParams defines parameters for EcListAppliedWithholdings.
@@ -31249,22 +31129,22 @@ type EcListAppliedWithholdingsParams struct {
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 
 	// CreatedAtGte Only what was created at or after this moment, ISO 8601 with its offset.
-	CreatedAtGte *time.Time `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
+	CreatedAtGte *CreatedAtGte `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
 
 	// CreatedAtLte Only what was created at or before this moment, ISO 8601 with its offset.
-	CreatedAtLte *time.Time `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
+	CreatedAtLte *CreatedAtLte `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
 
 	// UpdatedAtGte Only what last changed at or after this moment, ISO 8601 with its offset: poll with the time of your last read to get what changed since.
 	UpdatedAtGte *time.Time `form:"updated_at[gte],omitempty" json:"updated_at[gte],omitempty"`
 
 	// UpdatedAtLte Only what last changed at or before this moment, ISO 8601 with its offset.
-	UpdatedAtLte *time.Time `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
+	UpdatedAtLte *UpdatedAtLte `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
 }
 
 // EcApplyWithholdingParams defines parameters for EcApplyWithholding.
 type EcApplyWithholdingParams struct {
 	// IdempotencyKey Send the same key to retry safely: a repeat of the same request answers what the first answered, without doing it again. Keys are scoped to the business the call acts for and its environment; the same key with another request is `409 idempotency_key_reused`.
-	IdempotencyKey *string `json:"idempotency-key,omitempty"`
+	IdempotencyKey *IdempotencyKeyOptional `json:"Idempotency-Key,omitempty"`
 }
 
 // EcListDocumentCollectionsParams defines parameters for EcListDocumentCollections.
@@ -31276,46 +31156,46 @@ type EcListDocumentCollectionsParams struct {
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 
 	// CreatedAtGte Only what was created at or after this moment, ISO 8601 with its offset.
-	CreatedAtGte *time.Time `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
+	CreatedAtGte *CreatedAtGte `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
 
 	// CreatedAtLte Only what was created at or before this moment, ISO 8601 with its offset.
-	CreatedAtLte *time.Time `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
+	CreatedAtLte *CreatedAtLte `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
 
 	// UpdatedAtGte Only what last changed at or after this moment, ISO 8601 with its offset: poll with the time of your last read to get what changed since.
 	UpdatedAtGte *time.Time `form:"updated_at[gte],omitempty" json:"updated_at[gte],omitempty"`
 
 	// UpdatedAtLte Only what last changed at or before this moment, ISO 8601 with its offset.
-	UpdatedAtLte *time.Time `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
+	UpdatedAtLte *UpdatedAtLte `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
 }
 
 // EcRecordCollectionParams defines parameters for EcRecordCollection.
 type EcRecordCollectionParams struct {
-	// IdempotencyKey Required. Without it a retry could record the money twice. A retry with the same key and body answers the first answer instead; the same key with another body is `409 idempotency_key_reused`.
-	IdempotencyKey string `json:"idempotency-key"`
+	// IdempotencyKey Required. Prevents duplicate side effects on retries: a repeat with the same key and request returns the first response; reusing the key with a different request answers `409 idempotency_key_reused`.
+	IdempotencyKey IdempotencyKeyRequired `json:"Idempotency-Key"`
 }
 
 // EcVoidCollectionParams defines parameters for EcVoidCollection.
 type EcVoidCollectionParams struct {
 	// IdempotencyKey Send the same key to retry safely: a repeat of the same request answers what the first answered, without doing it again. Keys are scoped to the business the call acts for and its environment; the same key with another request is `409 idempotency_key_reused`.
-	IdempotencyKey *string `json:"idempotency-key,omitempty"`
+	IdempotencyKey *IdempotencyKeyOptional `json:"Idempotency-Key,omitempty"`
 }
 
 // EcEmailDocumentParams defines parameters for EcEmailDocument.
 type EcEmailDocumentParams struct {
 	// IdempotencyKey Send the same key to retry safely: a repeat of the same request answers what the first answered, without doing it again. Keys are scoped to the business the call acts for and its environment; the same key with another request is `409 idempotency_key_reused`.
-	IdempotencyKey *string `json:"idempotency-key,omitempty"`
+	IdempotencyKey *IdempotencyKeyOptional `json:"Idempotency-Key,omitempty"`
 }
 
 // EcRefreshDocumentStatusParams defines parameters for EcRefreshDocumentStatus.
 type EcRefreshDocumentStatusParams struct {
 	// IdempotencyKey Send the same key to retry safely: a repeat of the same request answers what the first answered, without doing it again. Keys are scoped to the business the call acts for and its environment; the same key with another request is `409 idempotency_key_reused`.
-	IdempotencyKey *string `json:"idempotency-key,omitempty"`
+	IdempotencyKey *IdempotencyKeyOptional `json:"Idempotency-Key,omitempty"`
 }
 
 // EcRenumberDocumentParams defines parameters for EcRenumberDocument.
 type EcRenumberDocumentParams struct {
-	// IdempotencyKey Required. Without it a retry could number another document or reach the SRI again. A retry with the same key and body answers the first answer instead; the same key with another body is `409 idempotency_key_reused`.
-	IdempotencyKey string `json:"idempotency-key"`
+	// IdempotencyKey Required. Prevents duplicate side effects on retries: a repeat with the same key and request returns the first response; reusing the key with a different request answers `409 idempotency_key_reused`.
+	IdempotencyKey IdempotencyKeyRequired `json:"Idempotency-Key"`
 }
 
 // EcPrintDocumentTicketParams defines parameters for EcPrintDocumentTicket.
@@ -31354,16 +31234,16 @@ type EcListDocumentTimelineParams struct {
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 
 	// CreatedAtGte Only what was created at or after this moment, ISO 8601 with its offset.
-	CreatedAtGte *time.Time `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
+	CreatedAtGte *CreatedAtGte `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
 
 	// CreatedAtLte Only what was created at or before this moment, ISO 8601 with its offset.
-	CreatedAtLte *time.Time `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
+	CreatedAtLte *CreatedAtLte `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
 
 	// UpdatedAtGte Only what last changed at or after this moment, ISO 8601 with its offset: poll with the time of your last read to get what changed since.
 	UpdatedAtGte *time.Time `form:"updated_at[gte],omitempty" json:"updated_at[gte],omitempty"`
 
 	// UpdatedAtLte Only what last changed at or before this moment, ISO 8601 with its offset.
-	UpdatedAtLte *time.Time `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
+	UpdatedAtLte *UpdatedAtLte `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
 }
 
 // EcListDraftsParams defines parameters for EcListDrafts.
@@ -31372,20 +31252,22 @@ type EcListDraftsParams struct {
 	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
 
 	// Cursor The `next_cursor` or `prev_cursor` of a previous response. Without a cursor, the first page.
-	Cursor *string                  `form:"cursor,omitempty" json:"cursor,omitempty"`
-	Type   []EcListDraftsParamsType `form:"type,omitempty" json:"type,omitempty"`
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Type Only drafts of this document type; repeat for several (`type=invoice&type=credit_note`).
+	Type []EcListDraftsParamsType `form:"type,omitempty" json:"type,omitempty"`
 
 	// CreatedAtGte Only what was created at or after this moment, ISO 8601 with its offset.
-	CreatedAtGte *time.Time `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
+	CreatedAtGte *CreatedAtGte `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
 
 	// CreatedAtLte Only what was created at or before this moment, ISO 8601 with its offset.
-	CreatedAtLte *time.Time `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
+	CreatedAtLte *CreatedAtLte `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
 
 	// UpdatedAtGte Only what last changed at or after this moment, ISO 8601 with its offset: poll with the time of your last read to get what changed since.
 	UpdatedAtGte *time.Time `form:"updated_at[gte],omitempty" json:"updated_at[gte],omitempty"`
 
 	// UpdatedAtLte Only what last changed at or before this moment, ISO 8601 with its offset.
-	UpdatedAtLte *time.Time `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
+	UpdatedAtLte *UpdatedAtLte `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
 }
 
 // EcListDraftsParamsType defines parameters for EcListDrafts.
@@ -31394,7 +31276,7 @@ type EcListDraftsParamsType string
 // EcCreateDraftParams defines parameters for EcCreateDraft.
 type EcCreateDraftParams struct {
 	// IdempotencyKey Send the same key to retry safely: a repeat of the same request answers what the first answered, without doing it again. Keys are scoped to the business the call acts for and its environment; the same key with another request is `409 idempotency_key_reused`.
-	IdempotencyKey *string `json:"idempotency-key,omitempty"`
+	IdempotencyKey *IdempotencyKeyOptional `json:"Idempotency-Key,omitempty"`
 }
 
 // EcDeleteDraftParams defines parameters for EcDeleteDraft.
@@ -31408,9 +31290,8 @@ type EcIssueDraftParams struct {
 	// PreviewID The `preview_id` of `POST /v1/ec/{resource}/preview` for the draft's document: if it isn't the document previewed, or the preview is from an earlier day, nothing is issued and the answer is `409 preview_mismatch`.
 	PreviewID *string `form:"preview_id,omitempty" json:"preview_id,omitempty"`
 
-	// IdempotencyKey Required. Without it a retry could number another document or reach the SRI again. A retry with the same key and body answers the first answer instead; the same key with another body is `409 idempotency_key_reused`.
-	IdempotencyKey      string               `json:"idempotency-key"`
-	FiscalbaseCashShift *FiscalbaseCashShift `json:"fiscalbase-cash-shift,omitempty"`
+	// IdempotencyKey Required. Prevents duplicate side effects on retries: a repeat with the same key and request returns the first response; reusing the key with a different request answers `409 idempotency_key_reused`.
+	IdempotencyKey IdempotencyKeyRequired `json:"Idempotency-Key"`
 
 	// FiscalbaseEmissionPoint The emission point (`GET /v1/ec/emission-points`) the documents this call issues are numbered at, when their body names no `establishment` or `emission_point`. One the business lacks in the call's environment is `422 emission_point_not_found`. It beats the key's default emission point.
 	FiscalbaseEmissionPoint *FiscalbaseEmissionPoint `json:"Fiscalbase-Emission-Point,omitempty"`
@@ -31425,16 +31306,16 @@ type EcListEmissionPointsParams struct {
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 
 	// CreatedAtGte Only what was created at or after this moment, ISO 8601 with its offset.
-	CreatedAtGte *time.Time `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
+	CreatedAtGte *CreatedAtGte `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
 
 	// CreatedAtLte Only what was created at or before this moment, ISO 8601 with its offset.
-	CreatedAtLte *time.Time `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
+	CreatedAtLte *CreatedAtLte `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
 
 	// UpdatedAtGte Only what last changed at or after this moment, ISO 8601 with its offset: poll with the time of your last read to get what changed since.
 	UpdatedAtGte *time.Time `form:"updated_at[gte],omitempty" json:"updated_at[gte],omitempty"`
 
 	// UpdatedAtLte Only what last changed at or before this moment, ISO 8601 with its offset.
-	UpdatedAtLte *time.Time `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
+	UpdatedAtLte *UpdatedAtLte `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
 
 	// EstablishmentID Only this establishment's.
 	EstablishmentID *string `form:"establishment_id,omitempty" json:"establishment_id,omitempty"`
@@ -31455,16 +31336,16 @@ type EcListEstablishmentsParams struct {
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 
 	// CreatedAtGte Only what was created at or after this moment, ISO 8601 with its offset.
-	CreatedAtGte *time.Time `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
+	CreatedAtGte *CreatedAtGte `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
 
 	// CreatedAtLte Only what was created at or before this moment, ISO 8601 with its offset.
-	CreatedAtLte *time.Time `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
+	CreatedAtLte *CreatedAtLte `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
 
 	// UpdatedAtGte Only what last changed at or after this moment, ISO 8601 with its offset: poll with the time of your last read to get what changed since.
 	UpdatedAtGte *time.Time `form:"updated_at[gte],omitempty" json:"updated_at[gte],omitempty"`
 
 	// UpdatedAtLte Only what last changed at or before this moment, ISO 8601 with its offset.
-	UpdatedAtLte *time.Time `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
+	UpdatedAtLte *UpdatedAtLte `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
 
 	// Code Only the establishment with these three digits, as the SRI numbers it.
 	Code *string `form:"code,omitempty" json:"code,omitempty"`
@@ -31476,20 +31357,22 @@ type EcListImportsParams struct {
 	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
 
 	// Cursor The `next_cursor` or `prev_cursor` of a previous response. Without a cursor, the first page.
-	Cursor *string                    `form:"cursor,omitempty" json:"cursor,omitempty"`
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Status Only imports in this status.
 	Status *EcListImportsParamsStatus `form:"status,omitempty" json:"status,omitempty"`
 
 	// CreatedAtGte Only what was created at or after this moment, ISO 8601 with its offset.
-	CreatedAtGte *time.Time `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
+	CreatedAtGte *CreatedAtGte `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
 
 	// CreatedAtLte Only what was created at or before this moment, ISO 8601 with its offset.
-	CreatedAtLte *time.Time `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
+	CreatedAtLte *CreatedAtLte `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
 
 	// UpdatedAtGte Only what last changed at or after this moment, ISO 8601 with its offset: poll with the time of your last read to get what changed since.
 	UpdatedAtGte *time.Time `form:"updated_at[gte],omitempty" json:"updated_at[gte],omitempty"`
 
 	// UpdatedAtLte Only what last changed at or before this moment, ISO 8601 with its offset.
-	UpdatedAtLte *time.Time `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
+	UpdatedAtLte *UpdatedAtLte `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
 }
 
 // EcListImportsParamsStatus defines parameters for EcListImports.
@@ -31498,13 +31381,13 @@ type EcListImportsParamsStatus string
 // EcCreateImportParams defines parameters for EcCreateImport.
 type EcCreateImportParams struct {
 	// IdempotencyKey Send the same key to retry safely: a repeat of the same request answers what the first answered, without doing it again. Keys are scoped to the business the call acts for and its environment; the same key with another request is `409 idempotency_key_reused`.
-	IdempotencyKey *string `json:"idempotency-key,omitempty"`
+	IdempotencyKey *IdempotencyKeyOptional `json:"Idempotency-Key,omitempty"`
 }
 
 // EcCancelImportParams defines parameters for EcCancelImport.
 type EcCancelImportParams struct {
 	// IdempotencyKey Send the same key to retry safely: a repeat of the same request answers what the first answered, without doing it again. Keys are scoped to the business the call acts for and its environment; the same key with another request is `409 idempotency_key_reused`.
-	IdempotencyKey *string `json:"idempotency-key,omitempty"`
+	IdempotencyKey *IdempotencyKeyOptional `json:"Idempotency-Key,omitempty"`
 }
 
 // EcListImportItemsParams defines parameters for EcListImportItems.
@@ -31513,21 +31396,25 @@ type EcListImportItemsParams struct {
 	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
 
 	// Cursor The `next_cursor` or `prev_cursor` of a previous response. Without a cursor, the first page.
-	Cursor *string                        `form:"cursor,omitempty" json:"cursor,omitempty"`
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Result Only items with this processing result.
 	Result *EcListImportItemsParamsResult `form:"result,omitempty" json:"result,omitempty"`
-	Code   *EcListImportItemsParamsCode   `form:"code,omitempty" json:"code,omitempty"`
+
+	// Code Only items with this stable reason code.
+	Code *EcListImportItemsParamsCode `form:"code,omitempty" json:"code,omitempty"`
 
 	// CreatedAtGte Only what was created at or after this moment, ISO 8601 with its offset.
-	CreatedAtGte *time.Time `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
+	CreatedAtGte *CreatedAtGte `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
 
 	// CreatedAtLte Only what was created at or before this moment, ISO 8601 with its offset.
-	CreatedAtLte *time.Time `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
+	CreatedAtLte *CreatedAtLte `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
 
 	// UpdatedAtGte Only what last changed at or after this moment, ISO 8601 with its offset: poll with the time of your last read to get what changed since.
 	UpdatedAtGte *time.Time `form:"updated_at[gte],omitempty" json:"updated_at[gte],omitempty"`
 
 	// UpdatedAtLte Only what last changed at or before this moment, ISO 8601 with its offset.
-	UpdatedAtLte *time.Time `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
+	UpdatedAtLte *UpdatedAtLte `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
 }
 
 // EcListImportItemsParamsResult defines parameters for EcListImportItems.
@@ -31541,10 +31428,8 @@ type EcCreateInvoiceParams struct {
 	// PreviewID The `preview_id` of `POST /v1/ec/invoices/preview` for this same body: if the body isn't the one previewed, or the preview is from an earlier day, nothing is issued and the answer is `409 preview_mismatch`.
 	PreviewID *string `form:"preview_id,omitempty" json:"preview_id,omitempty"`
 
-	// IdempotencyKey Required. Without it a retry could number another document or reach the SRI again. A retry with the same key and body answers the first answer instead; the same key with another body is `409 idempotency_key_reused`.
-	IdempotencyKey      string               `json:"idempotency-key"`
-	FiscalbaseDraft     *FiscalbaseDraft     `json:"fiscalbase-draft,omitempty"`
-	FiscalbaseCashShift *FiscalbaseCashShift `json:"fiscalbase-cash-shift,omitempty"`
+	// IdempotencyKey Required. Prevents duplicate side effects on retries: a repeat with the same key and request returns the first response; reusing the key with a different request answers `409 idempotency_key_reused`.
+	IdempotencyKey IdempotencyKeyRequired `json:"Idempotency-Key"`
 
 	// FiscalbaseEmissionPoint The emission point (`GET /v1/ec/emission-points`) the documents this call issues are numbered at, when their body names no `establishment` or `emission_point`. One the business lacks in the call's environment is `422 emission_point_not_found`. It beats the key's default emission point.
 	FiscalbaseEmissionPoint *FiscalbaseEmissionPoint `json:"Fiscalbase-Emission-Point,omitempty"`
@@ -31558,35 +31443,8 @@ type EcPreviewInvoiceParams struct {
 
 // EcResubmitInvoiceParams defines parameters for EcResubmitInvoice.
 type EcResubmitInvoiceParams struct {
-	// IdempotencyKey Required. Without it a retry could number another document or reach the SRI again. A retry with the same key and body answers the first answer instead; the same key with another body is `409 idempotency_key_reused`.
-	IdempotencyKey string `json:"idempotency-key"`
-}
-
-// EcListProductCategoriesParams defines parameters for EcListProductCategories.
-type EcListProductCategoriesParams struct {
-	// Limit How many per page, from 1 to 100.
-	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
-
-	// Cursor The `next_cursor` or `prev_cursor` of a previous response. Without a cursor, the first page.
-	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
-
-	// CreatedAtGte Only what was created at or after this moment, ISO 8601 with its offset.
-	CreatedAtGte *time.Time `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
-
-	// CreatedAtLte Only what was created at or before this moment, ISO 8601 with its offset.
-	CreatedAtLte *time.Time `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
-
-	// UpdatedAtGte Only what last changed at or after this moment, ISO 8601 with its offset: poll with the time of your last read to get what changed since.
-	UpdatedAtGte *time.Time `form:"updated_at[gte],omitempty" json:"updated_at[gte],omitempty"`
-
-	// UpdatedAtLte Only what last changed at or before this moment, ISO 8601 with its offset.
-	UpdatedAtLte *time.Time `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
-}
-
-// EcCreateProductCategoryParams defines parameters for EcCreateProductCategory.
-type EcCreateProductCategoryParams struct {
-	// IdempotencyKey Send the same key to retry safely: a repeat of the same request answers what the first answered, without doing it again. Keys are scoped to the business the call acts for and its environment; the same key with another request is `409 idempotency_key_reused`.
-	IdempotencyKey *string `json:"idempotency-key,omitempty"`
+	// IdempotencyKey Required. Prevents duplicate side effects on retries: a repeat with the same key and request returns the first response; reusing the key with a different request answers `409 idempotency_key_reused`.
+	IdempotencyKey IdempotencyKeyRequired `json:"Idempotency-Key"`
 }
 
 // EcListProductsParams defines parameters for EcListProducts.
@@ -31600,39 +31458,30 @@ type EcListProductsParams struct {
 	// Q Words of the description (ignoring case and accents), or the start of a barcode. Every word must match.
 	Q *string `form:"q,omitempty" json:"q,omitempty"`
 
-	// CategoryID Only the products of this category.
-	CategoryID *string `form:"category_id,omitempty" json:"category_id,omitempty"`
-
 	// Barcode Only the product for sale that carries exactly this barcode: the answer to a scan, one product or none.
 	Barcode *string `form:"barcode,omitempty" json:"barcode,omitempty"`
 
 	// Favorite `true`: only the favourites. `false`: only those that aren't.
 	Favorite *EcListProductsParamsFavorite `form:"favorite,omitempty" json:"favorite,omitempty"`
 
-	// Fallback On an empty first page of favorites, include the first page with the same filters except favorite as fallback.
-	Fallback *EcListProductsParamsFallback `form:"fallback,omitempty" json:"fallback,omitempty"`
-
 	// Archived `true`: only the archived products. Without it, or `false`, only those for sale.
 	Archived *EcListProductsParamsArchived `form:"archived,omitempty" json:"archived,omitempty"`
 
 	// CreatedAtGte Only what was created at or after this moment, ISO 8601 with its offset.
-	CreatedAtGte *time.Time `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
+	CreatedAtGte *CreatedAtGte `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
 
 	// CreatedAtLte Only what was created at or before this moment, ISO 8601 with its offset.
-	CreatedAtLte *time.Time `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
+	CreatedAtLte *CreatedAtLte `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
 
 	// UpdatedAtGte Only what last changed at or after this moment, ISO 8601 with its offset: poll with the time of your last read to get what changed since.
 	UpdatedAtGte *time.Time `form:"updated_at[gte],omitempty" json:"updated_at[gte],omitempty"`
 
 	// UpdatedAtLte Only what last changed at or before this moment, ISO 8601 with its offset.
-	UpdatedAtLte *time.Time `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
+	UpdatedAtLte *UpdatedAtLte `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
 }
 
 // EcListProductsParamsFavorite defines parameters for EcListProducts.
 type EcListProductsParamsFavorite string
-
-// EcListProductsParamsFallback defines parameters for EcListProducts.
-type EcListProductsParamsFallback string
 
 // EcListProductsParamsArchived defines parameters for EcListProducts.
 type EcListProductsParamsArchived string
@@ -31640,7 +31489,7 @@ type EcListProductsParamsArchived string
 // EcCreateProductParams defines parameters for EcCreateProduct.
 type EcCreateProductParams struct {
 	// IdempotencyKey Send the same key to retry safely: a repeat of the same request answers what the first answered, without doing it again. Keys are scoped to the business the call acts for and its environment; the same key with another request is `409 idempotency_key_reused`.
-	IdempotencyKey *string `json:"idempotency-key,omitempty"`
+	IdempotencyKey *IdempotencyKeyOptional `json:"Idempotency-Key,omitempty"`
 }
 
 // EcCreatePurchaseSettlementParams defines parameters for EcCreatePurchaseSettlement.
@@ -31648,10 +31497,8 @@ type EcCreatePurchaseSettlementParams struct {
 	// PreviewID The `preview_id` of `POST /v1/ec/purchase-settlements/preview` for this same body: if the body isn't the one previewed, or the preview is from an earlier day, nothing is issued and the answer is `409 preview_mismatch`.
 	PreviewID *string `form:"preview_id,omitempty" json:"preview_id,omitempty"`
 
-	// IdempotencyKey Required. Without it a retry could number another document or reach the SRI again. A retry with the same key and body answers the first answer instead; the same key with another body is `409 idempotency_key_reused`.
-	IdempotencyKey      string               `json:"idempotency-key"`
-	FiscalbaseDraft     *FiscalbaseDraft     `json:"fiscalbase-draft,omitempty"`
-	FiscalbaseCashShift *FiscalbaseCashShift `json:"fiscalbase-cash-shift,omitempty"`
+	// IdempotencyKey Required. Prevents duplicate side effects on retries: a repeat with the same key and request returns the first response; reusing the key with a different request answers `409 idempotency_key_reused`.
+	IdempotencyKey IdempotencyKeyRequired `json:"Idempotency-Key"`
 
 	// FiscalbaseEmissionPoint The emission point (`GET /v1/ec/emission-points`) the documents this call issues are numbered at, when their body names no `establishment` or `emission_point`. One the business lacks in the call's environment is `422 emission_point_not_found`. It beats the key's default emission point.
 	FiscalbaseEmissionPoint *FiscalbaseEmissionPoint `json:"Fiscalbase-Emission-Point,omitempty"`
@@ -31665,17 +31512,9 @@ type EcPreviewPurchaseSettlementParams struct {
 
 // EcResubmitPurchaseSettlementParams defines parameters for EcResubmitPurchaseSettlement.
 type EcResubmitPurchaseSettlementParams struct {
-	// IdempotencyKey Required. Without it a retry could number another document or reach the SRI again. A retry with the same key and body answers the first answer instead; the same key with another body is `409 idempotency_key_reused`.
-	IdempotencyKey string `json:"idempotency-key"`
+	// IdempotencyKey Required. Prevents duplicate side effects on retries: a repeat with the same key and request returns the first response; reusing the key with a different request answers `409 idempotency_key_reused`.
+	IdempotencyKey IdempotencyKeyRequired `json:"Idempotency-Key"`
 }
-
-// EcSetSettlementTaxSupportJSONBody defines body for EcSetSettlementTaxSupport for application/json ContentType.
-type EcSetSettlementTaxSupportJSONBody struct {
-	TaxSupport nullable.Nullable[EcSetSettlementTaxSupportJSONBodyTaxSupport] `json:"tax_support"`
-}
-
-// EcSetSettlementTaxSupportJSONBodyTaxSupport defines model for EcSetSettlementTaxSupportJSONBody.TaxSupport.
-type EcSetSettlementTaxSupportJSONBodyTaxSupport string
 
 // EcListQuotesParams defines parameters for EcListQuotes.
 type EcListQuotesParams struct {
@@ -31686,16 +31525,16 @@ type EcListQuotesParams struct {
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 
 	// CreatedAtGte Only what was created at or after this moment, ISO 8601 with its offset.
-	CreatedAtGte *time.Time `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
+	CreatedAtGte *CreatedAtGte `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
 
 	// CreatedAtLte Only what was created at or before this moment, ISO 8601 with its offset.
-	CreatedAtLte *time.Time `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
+	CreatedAtLte *CreatedAtLte `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
 
 	// UpdatedAtGte Only what last changed at or after this moment, ISO 8601 with its offset: poll with the time of your last read to get what changed since.
 	UpdatedAtGte *time.Time `form:"updated_at[gte],omitempty" json:"updated_at[gte],omitempty"`
 
 	// UpdatedAtLte Only what last changed at or before this moment, ISO 8601 with its offset.
-	UpdatedAtLte *time.Time `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
+	UpdatedAtLte *UpdatedAtLte `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
 
 	// Status Only in these statuses, as `status` reports them today; repeat it for several (`status=sent&status=accepted`).
 	Status []EcListQuotesParamsStatus `form:"status,omitempty" json:"status,omitempty"`
@@ -31716,35 +31555,28 @@ type EcListQuotesParamsStatus string
 // EcCreateQuoteParams defines parameters for EcCreateQuote.
 type EcCreateQuoteParams struct {
 	// IdempotencyKey Send the same key to retry safely: a repeat of the same request answers what the first answered, without doing it again. Keys are scoped to the business the call acts for and its environment; the same key with another request is `409 idempotency_key_reused`.
-	IdempotencyKey *string `json:"idempotency-key,omitempty"`
+	IdempotencyKey *IdempotencyKeyOptional `json:"Idempotency-Key,omitempty"`
 }
 
 // EcAcceptQuoteParams defines parameters for EcAcceptQuote.
 type EcAcceptQuoteParams struct {
 	// IdempotencyKey Send the same key to retry safely: a repeat of the same request answers what the first answered, without doing it again. Keys are scoped to the business the call acts for and its environment; the same key with another request is `409 idempotency_key_reused`.
-	IdempotencyKey *string `json:"idempotency-key,omitempty"`
+	IdempotencyKey *IdempotencyKeyOptional `json:"Idempotency-Key,omitempty"`
 }
 
 // EcConvertQuoteParams defines parameters for EcConvertQuote.
 type EcConvertQuoteParams struct {
-	// IdempotencyKey Required. Without it a retry could number another document or reach the SRI again. A retry with the same key and body answers the first answer instead; the same key with another body is `409 idempotency_key_reused`.
-	IdempotencyKey      string               `json:"idempotency-key"`
-	FiscalbaseCashShift *FiscalbaseCashShift `json:"fiscalbase-cash-shift,omitempty"`
+	// IdempotencyKey Required. Prevents duplicate side effects on retries: a repeat with the same key and request returns the first response; reusing the key with a different request answers `409 idempotency_key_reused`.
+	IdempotencyKey IdempotencyKeyRequired `json:"Idempotency-Key"`
 
 	// FiscalbaseEmissionPoint The emission point (`GET /v1/ec/emission-points`) the documents this call issues are numbered at, when their body names no `establishment` or `emission_point`. One the business lacks in the call's environment is `422 emission_point_not_found`. It beats the key's default emission point.
 	FiscalbaseEmissionPoint *FiscalbaseEmissionPoint `json:"Fiscalbase-Emission-Point,omitempty"`
 }
 
-// EcDuplicateQuoteParams defines parameters for EcDuplicateQuote.
-type EcDuplicateQuoteParams struct {
-	// IdempotencyKey Send the same key to retry safely: a repeat of the same request answers what the first answered, without doing it again. Keys are scoped to the business the call acts for and its environment; the same key with another request is `409 idempotency_key_reused`.
-	IdempotencyKey *string `json:"idempotency-key,omitempty"`
-}
-
 // EcSendQuoteParams defines parameters for EcSendQuote.
 type EcSendQuoteParams struct {
 	// IdempotencyKey Send the same key to retry safely: a repeat of the same request answers what the first answered, without doing it again. Keys are scoped to the business the call acts for and its environment; the same key with another request is `409 idempotency_key_reused`.
-	IdempotencyKey *string `json:"idempotency-key,omitempty"`
+	IdempotencyKey *IdempotencyKeyOptional `json:"Idempotency-Key,omitempty"`
 }
 
 // EcListReceivedDocumentsParams defines parameters for EcListReceivedDocuments.
@@ -31765,9 +31597,13 @@ type EcListReceivedDocumentsParams struct {
 	IssueDateGte *openapi_types.Date `form:"issue_date[gte],omitempty" json:"issue_date[gte],omitempty"`
 
 	// IssueDateLte Only what was issued on or before this day.
-	IssueDateLte *openapi_types.Date                         `form:"issue_date[lte],omitempty" json:"issue_date[lte],omitempty"`
+	IssueDateLte *openapi_types.Date `form:"issue_date[lte],omitempty" json:"issue_date[lte],omitempty"`
+
+	// Verification Only documents with this verification level (`sri`, `listed`, `signature` or `unconfirmed`); repeat for several.
 	Verification []EcListReceivedDocumentsParamsVerification `form:"verification,omitempty" json:"verification,omitempty"`
-	XMLStatus    []EcListReceivedDocumentsParamsXMLStatus    `form:"xml_status,omitempty" json:"xml_status,omitempty"`
+
+	// XMLStatus Only documents with this XML availability status (`available`, `pending`, `missing` or `out_of_window`); repeat for several.
+	XMLStatus []EcListReceivedDocumentsParamsXMLStatus `form:"xml_status,omitempty" json:"xml_status,omitempty"`
 
 	// NeedsReview `true`: only what waits for a person (no XML yet, or `unconfirmed`); `false`: only what doesn't.
 	NeedsReview *EcListReceivedDocumentsParamsNeedsReview `form:"needs_review,omitempty" json:"needs_review,omitempty"`
@@ -31782,13 +31618,13 @@ type EcListReceivedDocumentsParams struct {
 	UpdatedAtGte *time.Time `form:"updated_at[gte],omitempty" json:"updated_at[gte],omitempty"`
 
 	// CreatedAtGte Only what was created at or after this moment, ISO 8601 with its offset.
-	CreatedAtGte *time.Time `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
+	CreatedAtGte *CreatedAtGte `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
 
 	// CreatedAtLte Only what was created at or before this moment, ISO 8601 with its offset.
-	CreatedAtLte *time.Time `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
+	CreatedAtLte *CreatedAtLte `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
 
 	// UpdatedAtLte Only what last changed at or before this moment, ISO 8601 with its offset.
-	UpdatedAtLte *time.Time `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
+	UpdatedAtLte *UpdatedAtLte `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
 }
 
 // EcListReceivedDocumentsParamsType defines parameters for EcListReceivedDocuments.
@@ -31809,9 +31645,13 @@ type EcListSeriesParams struct {
 	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
 
 	// Cursor The `next_cursor` or `prev_cursor` of a previous response. Without a cursor, the first page.
-	Cursor   *string                     `form:"cursor,omitempty" json:"cursor,omitempty"`
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// IssuedBy Filter by who issues on the series (`fiscalbase` or `external`).
 	IssuedBy *EcListSeriesParamsIssuedBy `form:"issued_by,omitempty" json:"issued_by,omitempty"`
-	Type     *EcListSeriesParamsType     `form:"type,omitempty" json:"type,omitempty"`
+
+	// Type Only series for this document type.
+	Type *EcListSeriesParamsType `form:"type,omitempty" json:"type,omitempty"`
 
 	// EstablishmentID Only the series of this establishment's emission points.
 	EstablishmentID *string `form:"establishment_id,omitempty" json:"establishment_id,omitempty"`
@@ -31823,16 +31663,16 @@ type EcListSeriesParams struct {
 	HasGaps *EcListSeriesParamsHasGaps `form:"has_gaps,omitempty" json:"has_gaps,omitempty"`
 
 	// CreatedAtGte Only what was created at or after this moment, ISO 8601 with its offset.
-	CreatedAtGte *time.Time `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
+	CreatedAtGte *CreatedAtGte `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
 
 	// CreatedAtLte Only what was created at or before this moment, ISO 8601 with its offset.
-	CreatedAtLte *time.Time `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
+	CreatedAtLte *CreatedAtLte `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
 
 	// UpdatedAtGte Only what last changed at or after this moment, ISO 8601 with its offset: poll with the time of your last read to get what changed since.
 	UpdatedAtGte *time.Time `form:"updated_at[gte],omitempty" json:"updated_at[gte],omitempty"`
 
 	// UpdatedAtLte Only what last changed at or before this moment, ISO 8601 with its offset.
-	UpdatedAtLte *time.Time `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
+	UpdatedAtLte *UpdatedAtLte `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
 }
 
 // EcListSeriesParamsIssuedBy defines parameters for EcListSeries.
@@ -31847,7 +31687,7 @@ type EcListSeriesParamsHasGaps string
 // EcCreateSeriesParams defines parameters for EcCreateSeries.
 type EcCreateSeriesParams struct {
 	// IdempotencyKey Send the same key to retry safely: a repeat of the same request answers what the first answered, without doing it again. Keys are scoped to the business the call acts for and its environment; the same key with another request is `409 idempotency_key_reused`.
-	IdempotencyKey *string `json:"idempotency-key,omitempty"`
+	IdempotencyKey *IdempotencyKeyOptional `json:"Idempotency-Key,omitempty"`
 }
 
 // EcUpdateSeriesJSONBody defines body for EcUpdateSeries for application/json ContentType.
@@ -31865,16 +31705,16 @@ type EcListSeriesGapsParams struct {
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 
 	// CreatedAtGte Only what was created at or after this moment, ISO 8601 with its offset.
-	CreatedAtGte *time.Time `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
+	CreatedAtGte *CreatedAtGte `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
 
 	// CreatedAtLte Only what was created at or before this moment, ISO 8601 with its offset.
-	CreatedAtLte *time.Time `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
+	CreatedAtLte *CreatedAtLte `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
 
 	// UpdatedAtGte Only what last changed at or after this moment, ISO 8601 with its offset: poll with the time of your last read to get what changed since.
 	UpdatedAtGte *time.Time `form:"updated_at[gte],omitempty" json:"updated_at[gte],omitempty"`
 
 	// UpdatedAtLte Only what last changed at or before this moment, ISO 8601 with its offset.
-	UpdatedAtLte *time.Time `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
+	UpdatedAtLte *UpdatedAtLte `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
 }
 
 // EcListSRISyncRunsParams defines parameters for EcListSRISyncRuns.
@@ -31886,34 +31726,34 @@ type EcListSRISyncRunsParams struct {
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 
 	// CreatedAtGte Only what was created at or after this moment, ISO 8601 with its offset.
-	CreatedAtGte *time.Time `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
+	CreatedAtGte *CreatedAtGte `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
 
 	// CreatedAtLte Only what was created at or before this moment, ISO 8601 with its offset.
-	CreatedAtLte *time.Time `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
+	CreatedAtLte *CreatedAtLte `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
 
 	// UpdatedAtGte Only what last changed at or after this moment, ISO 8601 with its offset: poll with the time of your last read to get what changed since.
 	UpdatedAtGte *time.Time `form:"updated_at[gte],omitempty" json:"updated_at[gte],omitempty"`
 
 	// UpdatedAtLte Only what last changed at or before this moment, ISO 8601 with its offset.
-	UpdatedAtLte *time.Time `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
+	UpdatedAtLte *UpdatedAtLte `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
 }
 
 // EcCreateSRISyncParams defines parameters for EcCreateSRISync.
 type EcCreateSRISyncParams struct {
 	// IdempotencyKey Send the same key to retry safely: a repeat of the same request answers what the first answered, without doing it again. Keys are scoped to the business the call acts for and its environment; the same key with another request is `409 idempotency_key_reused`.
-	IdempotencyKey *string `json:"idempotency-key,omitempty"`
+	IdempotencyKey *IdempotencyKeyOptional `json:"Idempotency-Key,omitempty"`
 }
 
 // EcCreateStockAdjustmentParams defines parameters for EcCreateStockAdjustment.
 type EcCreateStockAdjustmentParams struct {
-	// IdempotencyKey Required. Without it a retry could move the stock again. A retry with the same key and body answers the first answer instead; the same key with another body is `409 idempotency_key_reused`.
-	IdempotencyKey string `json:"idempotency-key"`
+	// IdempotencyKey Required. Prevents duplicate side effects on retries: a repeat with the same key and request returns the first response; reusing the key with a different request answers `409 idempotency_key_reused`.
+	IdempotencyKey IdempotencyKeyRequired `json:"Idempotency-Key"`
 }
 
 // EcCreateStockCountParams defines parameters for EcCreateStockCount.
 type EcCreateStockCountParams struct {
-	// IdempotencyKey Required. Without it a retry could move the stock again. A retry with the same key and body answers the first answer instead; the same key with another body is `409 idempotency_key_reused`.
-	IdempotencyKey string `json:"idempotency-key"`
+	// IdempotencyKey Required. Prevents duplicate side effects on retries: a repeat with the same key and request returns the first response; reusing the key with a different request answers `409 idempotency_key_reused`.
+	IdempotencyKey IdempotencyKeyRequired `json:"Idempotency-Key"`
 }
 
 // EcListStockLevelsParams defines parameters for EcListStockLevels.
@@ -31925,17 +31765,19 @@ type EcListStockLevelsParams struct {
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 
 	// CreatedAtGte Only what was created at or after this moment, ISO 8601 with its offset.
-	CreatedAtGte *time.Time `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
+	CreatedAtGte *CreatedAtGte `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
 
 	// CreatedAtLte Only what was created at or before this moment, ISO 8601 with its offset.
-	CreatedAtLte *time.Time `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
+	CreatedAtLte *CreatedAtLte `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
 
 	// UpdatedAtGte Only what last changed at or after this moment, ISO 8601 with its offset: poll with the time of your last read to get what changed since.
 	UpdatedAtGte *time.Time `form:"updated_at[gte],omitempty" json:"updated_at[gte],omitempty"`
 
 	// UpdatedAtLte Only what last changed at or before this moment, ISO 8601 with its offset.
-	UpdatedAtLte *time.Time `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
-	ProductID    *ProductID `form:"product_id,omitempty" json:"product_id,omitempty"`
+	UpdatedAtLte *UpdatedAtLte `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
+
+	// ProductID Only stock levels for this product UUID.
+	ProductID *string `form:"product_id,omitempty" json:"product_id,omitempty"`
 
 	// EstablishmentID The establishment (`GET /v1/ec/establishments`).
 	EstablishmentID *string `form:"establishment_id,omitempty" json:"establishment_id,omitempty"`
@@ -31950,21 +31792,25 @@ type EcListStockMovementsParams struct {
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 
 	// CreatedAtGte Only what was created at or after this moment, ISO 8601 with its offset.
-	CreatedAtGte *time.Time `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
+	CreatedAtGte *CreatedAtGte `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
 
 	// CreatedAtLte Only what was created at or before this moment, ISO 8601 with its offset.
-	CreatedAtLte *time.Time `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
+	CreatedAtLte *CreatedAtLte `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
 
 	// UpdatedAtGte Only what last changed at or after this moment, ISO 8601 with its offset: poll with the time of your last read to get what changed since.
 	UpdatedAtGte *time.Time `form:"updated_at[gte],omitempty" json:"updated_at[gte],omitempty"`
 
 	// UpdatedAtLte Only what last changed at or before this moment, ISO 8601 with its offset.
-	UpdatedAtLte *time.Time `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
-	ProductID    *ProductID `form:"product_id,omitempty" json:"product_id,omitempty"`
+	UpdatedAtLte *UpdatedAtLte `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
+
+	// ProductID Only movements for this product UUID (its kardex).
+	ProductID *string `form:"product_id,omitempty" json:"product_id,omitempty"`
 
 	// EstablishmentID The establishment (`GET /v1/ec/establishments`).
-	EstablishmentID *string                         `form:"establishment_id,omitempty" json:"establishment_id,omitempty"`
-	Kind            *EcListStockMovementsParamsKind `form:"kind,omitempty" json:"kind,omitempty"`
+	EstablishmentID *string `form:"establishment_id,omitempty" json:"establishment_id,omitempty"`
+
+	// Kind Only movements of this kind.
+	Kind *EcListStockMovementsParamsKind `form:"kind,omitempty" json:"kind,omitempty"`
 
 	// SourceID Only what one document or adjustment moved.
 	SourceID *string `form:"source_id,omitempty" json:"source_id,omitempty"`
@@ -31978,10 +31824,8 @@ type EcCreateWithholdingParams struct {
 	// PreviewID The `preview_id` of `POST /v1/ec/withholdings/preview` for this same body: if the body isn't the one previewed, or the preview is from an earlier day, nothing is issued and the answer is `409 preview_mismatch`.
 	PreviewID *string `form:"preview_id,omitempty" json:"preview_id,omitempty"`
 
-	// IdempotencyKey Required. Without it a retry could number another document or reach the SRI again. A retry with the same key and body answers the first answer instead; the same key with another body is `409 idempotency_key_reused`.
-	IdempotencyKey      string               `json:"idempotency-key"`
-	FiscalbaseDraft     *FiscalbaseDraft     `json:"fiscalbase-draft,omitempty"`
-	FiscalbaseCashShift *FiscalbaseCashShift `json:"fiscalbase-cash-shift,omitempty"`
+	// IdempotencyKey Required. Prevents duplicate side effects on retries: a repeat with the same key and request returns the first response; reusing the key with a different request answers `409 idempotency_key_reused`.
+	IdempotencyKey IdempotencyKeyRequired `json:"Idempotency-Key"`
 
 	// FiscalbaseEmissionPoint The emission point (`GET /v1/ec/emission-points`) the documents this call issues are numbered at, when their body names no `establishment` or `emission_point`. One the business lacks in the call's environment is `422 emission_point_not_found`. It beats the key's default emission point.
 	FiscalbaseEmissionPoint *FiscalbaseEmissionPoint `json:"Fiscalbase-Emission-Point,omitempty"`
@@ -31995,8 +31839,8 @@ type EcPreviewWithholdingParams struct {
 
 // EcResubmitWithholdingParams defines parameters for EcResubmitWithholding.
 type EcResubmitWithholdingParams struct {
-	// IdempotencyKey Required. Without it a retry could number another document or reach the SRI again. A retry with the same key and body answers the first answer instead; the same key with another body is `409 idempotency_key_reused`.
-	IdempotencyKey string `json:"idempotency-key"`
+	// IdempotencyKey Required. Prevents duplicate side effects on retries: a repeat with the same key and request returns the first response; reusing the key with a different request answers `409 idempotency_key_reused`.
+	IdempotencyKey IdempotencyKeyRequired `json:"Idempotency-Key"`
 }
 
 // StreamEventsParams defines parameters for StreamEvents.
@@ -32008,7 +31852,7 @@ type StreamEventsParams struct {
 	Types *string `form:"types,omitempty" json:"types,omitempty"`
 
 	// LastEventID The `id` of the last event received: the stream starts after it. It wins over `cursor`.
-	LastEventID *string `json:"last-event-id,omitempty"`
+	LastEventID *string `json:"Last-Event-ID,omitempty"`
 }
 
 // ListWebhookEndpointsParams defines parameters for ListWebhookEndpoints.
@@ -32020,22 +31864,22 @@ type ListWebhookEndpointsParams struct {
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 
 	// CreatedAtGte Only what was created at or after this moment, ISO 8601 with its offset.
-	CreatedAtGte *time.Time `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
+	CreatedAtGte *CreatedAtGte `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
 
 	// CreatedAtLte Only what was created at or before this moment, ISO 8601 with its offset.
-	CreatedAtLte *time.Time `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
+	CreatedAtLte *CreatedAtLte `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
 
 	// UpdatedAtGte Only what last changed at or after this moment, ISO 8601 with its offset: poll with the time of your last read to get what changed since.
 	UpdatedAtGte *time.Time `form:"updated_at[gte],omitempty" json:"updated_at[gte],omitempty"`
 
 	// UpdatedAtLte Only what last changed at or before this moment, ISO 8601 with its offset.
-	UpdatedAtLte *time.Time `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
+	UpdatedAtLte *UpdatedAtLte `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
 }
 
 // CreateWebhookEndpointParams defines parameters for CreateWebhookEndpoint.
 type CreateWebhookEndpointParams struct {
 	// IdempotencyKey Send the same key to retry safely: a repeat of the same request answers what the first answered, without doing it again. Keys are scoped to the business the call acts for and its environment; the same key with another request is `409 idempotency_key_reused`.
-	IdempotencyKey *string `json:"idempotency-key,omitempty"`
+	IdempotencyKey *IdempotencyKeyOptional `json:"Idempotency-Key,omitempty"`
 }
 
 // ListWebhookDeliveriesParams defines parameters for ListWebhookDeliveries.
@@ -32047,17 +31891,19 @@ type ListWebhookDeliveriesParams struct {
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 
 	// CreatedAtGte Only what was created at or after this moment, ISO 8601 with its offset.
-	CreatedAtGte *time.Time `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
+	CreatedAtGte *CreatedAtGte `form:"created_at[gte],omitempty" json:"created_at[gte],omitempty"`
 
 	// CreatedAtLte Only what was created at or before this moment, ISO 8601 with its offset.
-	CreatedAtLte *time.Time `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
+	CreatedAtLte *CreatedAtLte `form:"created_at[lte],omitempty" json:"created_at[lte],omitempty"`
 
 	// UpdatedAtGte Only what last changed at or after this moment, ISO 8601 with its offset: poll with the time of your last read to get what changed since.
 	UpdatedAtGte *time.Time `form:"updated_at[gte],omitempty" json:"updated_at[gte],omitempty"`
 
 	// UpdatedAtLte Only what last changed at or before this moment, ISO 8601 with its offset.
-	UpdatedAtLte *time.Time                         `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
-	Status       *ListWebhookDeliveriesParamsStatus `form:"status,omitempty" json:"status,omitempty"`
+	UpdatedAtLte *UpdatedAtLte `form:"updated_at[lte],omitempty" json:"updated_at[lte],omitempty"`
+
+	// Status Only deliveries in this delivery status.
+	Status *ListWebhookDeliveriesParamsStatus `form:"status,omitempty" json:"status,omitempty"`
 
 	// Type Only those of this event type, one of `invoice.authorized`, `invoice.returned`, `invoice.not_authorized`, `invoice.annulled`, `credit_note.authorized`, `credit_note.returned`, `credit_note.not_authorized`, `credit_note.annulled`, `debit_note.authorized`, `debit_note.returned`, `debit_note.not_authorized`, `debit_note.annulled`, `withholding.authorized`, `withholding.returned`, `withholding.not_authorized`, `withholding.annulled`, `delivery_note.authorized`, `delivery_note.returned`, `delivery_note.not_authorized`, `delivery_note.annulled`, `purchase_settlement.authorized`, `purchase_settlement.returned`, `purchase_settlement.not_authorized`, `purchase_settlement.annulled`, `import.completed`, `import.failed`, `received_document.created`, `received_document.updated`, `sri_sync.completed`, `sri_sync.failed`, `sri_sync.needs_verification`, `series.created`, `series.gap_detected`, `series.duplicate_detected`, `series.collision_detected`, `series.gap_settled`, `series.updated`, `stock_level.fell_low`, `stock_level.ran_out`, `business.issuing_changed`, `contact.email_bounced`, `collection.recorded`, `collection.voided`, `invoice.withholding_applied`, `invoice.withholding_removed`, `invoice.collected`, `invoice.fell_overdue`, `quote.created`, `quote.updated`, `quote.sent`, `quote.accepted`, `quote.expired`, `quote.converted`, `quote.deleted`: an unknown one is `422 webhook_event_unknown`, as on the endpoint itself.
 	Type *string `form:"type,omitempty" json:"type,omitempty"`
@@ -32072,19 +31918,19 @@ type ListWebhookDeliveriesParamsStatus string
 // ResendWebhookDeliveryParams defines parameters for ResendWebhookDelivery.
 type ResendWebhookDeliveryParams struct {
 	// IdempotencyKey Send the same key to retry safely: a repeat of the same request answers what the first answered, without doing it again. Keys are scoped to the business the call acts for and its environment; the same key with another request is `409 idempotency_key_reused`.
-	IdempotencyKey *string `json:"idempotency-key,omitempty"`
+	IdempotencyKey *IdempotencyKeyOptional `json:"Idempotency-Key,omitempty"`
 }
 
 // ReplayWebhookEndpointParams defines parameters for ReplayWebhookEndpoint.
 type ReplayWebhookEndpointParams struct {
 	// IdempotencyKey Send the same key to retry safely: a repeat of the same request answers what the first answered, without doing it again. Keys are scoped to the business the call acts for and its environment; the same key with another request is `409 idempotency_key_reused`.
-	IdempotencyKey *string `json:"idempotency-key,omitempty"`
+	IdempotencyKey *IdempotencyKeyOptional `json:"Idempotency-Key,omitempty"`
 }
 
 // RotateWebhookSecretParams defines parameters for RotateWebhookSecret.
 type RotateWebhookSecretParams struct {
 	// IdempotencyKey Send the same key to retry safely: a repeat of the same request answers what the first answered, without doing it again. Keys are scoped to the business the call acts for and its environment; the same key with another request is `409 idempotency_key_reused`.
-	IdempotencyKey *string `json:"idempotency-key,omitempty"`
+	IdempotencyKey *IdempotencyKeyOptional `json:"Idempotency-Key,omitempty"`
 }
 
 // BusinessIssuingChangedJSONBody defines body for BusinessIssuingChanged for application/json ContentType.
@@ -33395,9 +33241,6 @@ type WithholdingReturnedJSONBodyReplay bool
 // WithholdingReturnedJSONBodyType defines model for WithholdingReturnedJSONBody.Type.
 type WithholdingReturnedJSONBodyType string
 
-// EcUpdateBusinessJSONRequestBody defines body for EcUpdateBusiness for application/json ContentType.
-type EcUpdateBusinessJSONRequestBody = UpdateBusiness
-
 // EcCreateContactJSONRequestBody defines body for EcCreateContact for application/json ContentType.
 type EcCreateContactJSONRequestBody = CreateContact
 
@@ -33467,12 +33310,6 @@ type EcPreviewInvoiceJSONRequestBody = CreateInvoice
 // EcResubmitInvoiceJSONRequestBody defines body for EcResubmitInvoice for application/json ContentType.
 type EcResubmitInvoiceJSONRequestBody = ResubmitInvoice
 
-// EcCreateProductCategoryJSONRequestBody defines body for EcCreateProductCategory for application/json ContentType.
-type EcCreateProductCategoryJSONRequestBody = CreateProductCategory
-
-// EcUpdateProductCategoryJSONRequestBody defines body for EcUpdateProductCategory for application/json ContentType.
-type EcUpdateProductCategoryJSONRequestBody = UpdateProductCategory
-
 // EcCreateProductJSONRequestBody defines body for EcCreateProduct for application/json ContentType.
 type EcCreateProductJSONRequestBody = CreateProduct
 
@@ -33487,9 +33324,6 @@ type EcPreviewPurchaseSettlementJSONRequestBody = CreatePurchaseSettlement
 
 // EcResubmitPurchaseSettlementJSONRequestBody defines body for EcResubmitPurchaseSettlement for application/json ContentType.
 type EcResubmitPurchaseSettlementJSONRequestBody = ResubmitPurchaseSettlement
-
-// EcSetSettlementTaxSupportJSONRequestBody defines body for EcSetSettlementTaxSupport for application/json ContentType.
-type EcSetSettlementTaxSupportJSONRequestBody EcSetSettlementTaxSupportJSONBody
 
 // EcCreateQuoteJSONRequestBody defines body for EcCreateQuote for application/json ContentType.
 type EcCreateQuoteJSONRequestBody = CreateQuote
@@ -44116,31 +43950,6 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/ec/ats/{period}/file (the `EcDownloadAts` operationId).
 	EcDownloadAts(ctx context.Context, period Period, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// EcGetBusiness Get a business
-	//
-	// The business with its `kind` and its current certificate, if it has one. Its `issuing` says whether it issues in `live` now and, when it doesn't, what it lacks.
-	//
-	// Corresponds with GET /v1/ec/businesses/{id} (the `EcGetBusiness` operationId).
-	EcGetBusiness(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// EcUpdateBusinessWithBody Update a business
-	//
-	// What the business's documents print: its trade name, its head office's address and contact, the address replies go to, the footer and its resolutions. Only the fields you send change. The legal name, the regime and whether it keeps accounting come from the SRI registry and cannot be edited (`422`). Documents already issued keep the data they were signed with.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with PATCH /v1/ec/businesses/{id} (the `EcUpdateBusiness` operationId).
-	EcUpdateBusinessWithBody(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// EcUpdateBusiness Update a business
-	//
-	// What the business's documents print: its trade name, its head office's address and contact, the address replies go to, the footer and its resolutions. Only the fields you send change. The legal name, the regime and whether it keeps accounting come from the SRI registry and cannot be edited (`422`). Documents already issued keep the data they were signed with.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with PATCH /v1/ec/businesses/{id} (the `EcUpdateBusiness` operationId).
-	EcUpdateBusiness(ctx context.Context, id ID, body EcUpdateBusinessJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// EcListCatalogEntries List an SRI table
 	//
 	// The codes of one of the SRI's tables, each with the value the API takes, its SRI code and name, what it means and whether it is in force; the SRI's messages with what causes each and what to do. Search them with `q`, such as `q=efectivo` in `payment_methods` or `q=cerveza` in `ice`. The same for every caller and environment.
@@ -44207,9 +44016,9 @@ type ClientInterface interface {
 
 	// EcCreateCreditNoteWithBody Issue credit note
 	//
-	// A credit note ("nota de crédito") cancels or reduces an authorized invoice: a return, a discount granted afterwards, a corrected price. Name the invoice in `modified_document`: by `document_id` when it was issued in Fiscalbase, and then the `buyer` may be left out and each line given as the invoice line's `code` with the `quantity` credited; or by `number` and `issue_date` for one issued elsewhere, with the `buyer` and the `lines` in full. Say why in `reason`. Its total can't exceed the invoice's `credit_balance`, and an invoice issued to `consumidor_final` takes no credit note.
+	// A credit note ("nota de crédito") cancels or reduces an authorized invoice. Reference it in `modified_document` (`document_id` if issued here, letting you omit `buyer` and send line `code` and `quantity`; otherwise `number`, `issue_date`, `buyer` and full `lines`) and state `reason`. Total cannot exceed `credit_balance`, and `consumidor_final` invoices take no credit note.
 	//
-	// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/credit-notes/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+	// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/credit-notes/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -44218,9 +44027,9 @@ type ClientInterface interface {
 
 	// EcCreateCreditNote Issue credit note
 	//
-	// A credit note ("nota de crédito") cancels or reduces an authorized invoice: a return, a discount granted afterwards, a corrected price. Name the invoice in `modified_document`: by `document_id` when it was issued in Fiscalbase, and then the `buyer` may be left out and each line given as the invoice line's `code` with the `quantity` credited; or by `number` and `issue_date` for one issued elsewhere, with the `buyer` and the `lines` in full. Say why in `reason`. Its total can't exceed the invoice's `credit_balance`, and an invoice issued to `consumidor_final` takes no credit note.
+	// A credit note ("nota de crédito") cancels or reduces an authorized invoice. Reference it in `modified_document` (`document_id` if issued here, letting you omit `buyer` and send line `code` and `quantity`; otherwise `number`, `issue_date`, `buyer` and full `lines`) and state `reason`. Total cannot exceed `credit_balance`, and `consumidor_final` invoices take no credit note.
 	//
-	// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/credit-notes/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+	// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/credit-notes/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -44265,9 +44074,9 @@ type ClientInterface interface {
 
 	// EcCreateDebitNoteWithBody Issue debit note
 	//
-	// A debit note ("nota de débito") adds charges to an authorized invoice, such as late payment interest or expenses. Name the invoice in `modified_document` (by `document_id` when it was issued in Fiscalbase, otherwise by `number` and `issue_date`), and give the `buyer`, the `reasons` (each what is charged, its amount and its taxes) and the `payments`.
+	// A debit note ("nota de débito") adds charges (interest, expenses) to an authorized invoice. Reference it in `modified_document` (`document_id` if issued here, otherwise `number` and `issue_date`), and send `buyer`, `reasons` (each with description, amount and taxes) and `payments`.
 	//
-	// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/debit-notes/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+	// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/debit-notes/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -44276,9 +44085,9 @@ type ClientInterface interface {
 
 	// EcCreateDebitNote Issue debit note
 	//
-	// A debit note ("nota de débito") adds charges to an authorized invoice, such as late payment interest or expenses. Name the invoice in `modified_document` (by `document_id` when it was issued in Fiscalbase, otherwise by `number` and `issue_date`), and give the `buyer`, the `reasons` (each what is charged, its amount and its taxes) and the `payments`.
+	// A debit note ("nota de débito") adds charges (interest, expenses) to an authorized invoice. Reference it in `modified_document` (`document_id` if issued here, otherwise `number` and `issue_date`), and send `buyer`, `reasons` (each with description, amount and taxes) and `payments`.
 	//
-	// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/debit-notes/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+	// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/debit-notes/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -44323,9 +44132,9 @@ type ClientInterface interface {
 
 	// EcCreateDeliveryNoteWithBody Issue delivery note
 	//
-	// A delivery note ("guía de remisión") supports moving goods: it has no amounts. Give where the goods leave from (`origin_address`), the `carrier` and its vehicle `plate`, when the transport starts and ends (`transport_start` not before today), and the `recipients`, each with its address, why the goods move (`reason`), its `items` and, for a sale, the invoice behind it in `support_document`.
+	// A delivery note ("guía de remisión") supports moving goods and carries no amounts. Send `origin_address`, `carrier`, vehicle `plate`, transport dates (`transport_start` not before today) and `recipients`, each with address, `reason`, `items` and (for sales) the underlying invoice in `support_document`.
 	//
-	// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/delivery-notes/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+	// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/delivery-notes/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -44334,9 +44143,9 @@ type ClientInterface interface {
 
 	// EcCreateDeliveryNote Issue delivery note
 	//
-	// A delivery note ("guía de remisión") supports moving goods: it has no amounts. Give where the goods leave from (`origin_address`), the `carrier` and its vehicle `plate`, when the transport starts and ends (`transport_start` not before today), and the `recipients`, each with its address, why the goods move (`reason`), its `items` and, for a sale, the invoice behind it in `support_document`.
+	// A delivery note ("guía de remisión") supports moving goods and carries no amounts. Send `origin_address`, `carrier`, vehicle `plate`, transport dates (`transport_start` not before today) and `recipients`, each with address, `reason`, `items` and (for sales) the underlying invoice in `support_document`.
 	//
-	// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/delivery-notes/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+	// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/delivery-notes/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -44527,7 +44336,7 @@ type ClientInterface interface {
 
 	// EcPrintDocumentTicket Print a document as a shop receipt
 	//
-	// The document as a shop's receipt, for a thermal printer: everything the PDF prints, with its labels and in its order, laid out for a roll of the `width` and `columns` asked. Each line's price is before IVA, the access key prints as the digits of its number of authorization, and there is no barcode. It answers as soon as the document is numbered, without waiting for the SRI, and the SRI's time then prints once it has authorized it. A document the SRI returned or did not authorize is `409 document_not_authorized`. Two things the tax law sets are kept: a purchase settlement prints two copies, for the supplier to sign, and a Sandbox document says it has no tax validity while a live one does not. `text` is the receipt a console shows, `escpos` the bytes a thermal printer takes (code page 850, one cut per copy), and `pdf` the roll itself, for a browser's print dialog.
+	// Thermal shop receipt for the document, laid out for the requested `width` and `columns` with pre-IVA line prices, the access key as authorization number and no barcode. Available as soon as the document is numbered; SRI authorization time appears once authorized (`409 document_not_authorized` if returned or not authorized). Purchase settlements print two copies; Sandbox receipts state they have no tax validity. Formats: `text` (plain receipt), `escpos` (CP850 thermal printer bytes with cut) and `pdf` (printable roll).
 	//
 	// Corresponds with GET /v1/ec/documents/{id}/ticket (the `EcPrintDocumentTicket` operationId).
 	EcPrintDocumentTicket(ctx context.Context, id ID, params *EcPrintDocumentTicketParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -44647,7 +44456,7 @@ type ClientInterface interface {
 
 	// EcCreateImportWithBody Import documents
 	//
-	// Upload your key's business's authorized documents as `multipart/form-data`, or as JSON with each file in base64 for a client that can't send a form: XML, ZIP or the SRI's key listings, issued and received alike. What the business issued (its history from a previous system) becomes its documents, its numbering moving past them; what another RUC issued to it goes to its received documents (`received`), in `live`, checked against the issuer's signature and the SRI, or in `sandbox`, where any well-formed XML addressed to the business is kept unchecked, as `unconfirmed` and with no tax validity. They are stored and queued: it answers `201` with the import in `queued`. Retrieve it or wait for the `import.completed` event. The same files while their import is still running return that import with `200`, and a repeated `Idempotency-Key` answers the first response again.
+	// Uploads authorized documents as `multipart/form-data` or base64 JSON: XML, ZIP or SRI key listings, issued and received together. Documents issued by your business become imported history and advance numbering; those issued to it become received documents (verified against signature and SRI in `live`; kept `unconfirmed` in `sandbox`). Answers `201` with status `queued`; poll or wait for `import.completed`. Uploading the same files while running returns `200` with the active import; reusing `Idempotency-Key` replays the first response.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -44656,7 +44465,7 @@ type ClientInterface interface {
 
 	// EcCreateImport Import documents
 	//
-	// Upload your key's business's authorized documents as `multipart/form-data`, or as JSON with each file in base64 for a client that can't send a form: XML, ZIP or the SRI's key listings, issued and received alike. What the business issued (its history from a previous system) becomes its documents, its numbering moving past them; what another RUC issued to it goes to its received documents (`received`), in `live`, checked against the issuer's signature and the SRI, or in `sandbox`, where any well-formed XML addressed to the business is kept unchecked, as `unconfirmed` and with no tax validity. They are stored and queued: it answers `201` with the import in `queued`. Retrieve it or wait for the `import.completed` event. The same files while their import is still running return that import with `200`, and a repeated `Idempotency-Key` answers the first response again.
+	// Uploads authorized documents as `multipart/form-data` or base64 JSON: XML, ZIP or SRI key listings, issued and received together. Documents issued by your business become imported history and advance numbering; those issued to it become received documents (verified against signature and SRI in `live`; kept `unconfirmed` in `sandbox`). Answers `201` with status `queued`; poll or wait for `import.completed`. Uploading the same files while running returns `200` with the active import; reusing `Idempotency-Key` replays the first response.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -44686,9 +44495,9 @@ type ClientInterface interface {
 
 	// EcCreateInvoiceWithBody Issue invoice
 	//
-	// An invoice ("factura") records a sale. Its body needs the `buyer` (identified by `ruc`, `cedula`, `pasaporte` or `exterior`, or `consumidor_final` for a sale of at most USD 50), the `lines`, each with its taxes (one `iva`, and an `ice` or `irbpnr` where they apply), and the `payments`, which add up to the total (a single payment may leave out its amount). Fiscalbase computes every total from the lines. Look up codes with `GET /v1/ec/catalogs/{table}` (`payment_methods`, `iva_rates`, `ice`). To cancel or reduce an invoice later, issue a credit note; to add charges, a debit note.
+	// An invoice ("factura") records a sale. Send `buyer` (`ruc`, `cedula`, `pasaporte`, `exterior`, or `consumidor_final` up to USD 50), `lines` (each with one `iva`, plus `ice` or `irbpnr` when applicable) and `payments` matching the total (a single payment may omit `amount`). Fiscalbase computes totals. Look up codes at `GET /v1/ec/catalogs/{table}`. Adjust later with credit or debit notes.
 	//
-	// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/invoices/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+	// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/invoices/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -44697,9 +44506,9 @@ type ClientInterface interface {
 
 	// EcCreateInvoice Issue invoice
 	//
-	// An invoice ("factura") records a sale. Its body needs the `buyer` (identified by `ruc`, `cedula`, `pasaporte` or `exterior`, or `consumidor_final` for a sale of at most USD 50), the `lines`, each with its taxes (one `iva`, and an `ice` or `irbpnr` where they apply), and the `payments`, which add up to the total (a single payment may leave out its amount). Fiscalbase computes every total from the lines. Look up codes with `GET /v1/ec/catalogs/{table}` (`payment_methods`, `iva_rates`, `ice`). To cancel or reduce an invoice later, issue a credit note; to add charges, a debit note.
+	// An invoice ("factura") records a sale. Send `buyer` (`ruc`, `cedula`, `pasaporte`, `exterior`, or `consumidor_final` up to USD 50), `lines` (each with one `iva`, plus `ice` or `irbpnr` when applicable) and `payments` matching the total (a single payment may omit `amount`). Fiscalbase computes totals. Look up codes at `GET /v1/ec/catalogs/{table}`. Adjust later with credit or debit notes.
 	//
-	// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/invoices/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+	// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/invoices/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -44741,70 +44550,6 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/ec/invoices/{id}/resubmit (the `EcResubmitInvoice` operationId).
 	EcResubmitInvoice(ctx context.Context, id ID, params *EcResubmitInvoiceParams, body EcResubmitInvoiceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// EcGetInvoiceReturnable What can still be returned of an invoice
-	//
-	// Each line the invoice sold and how much of it the credit notes already took, from the invoice and the credit notes that stand against it: what a return screen steps through. A credit note that returns more of a line than is left is refused (`credited_quantity_exceeds_left`). A credit note line is a return of an invoice line when it has the same `code` (or, without one, the same description) at the same unit price. Only an authorized invoice can be credited.
-	//
-	// Corresponds with GET /v1/ec/invoices/{id}/returnable (the `EcGetInvoiceReturnable` operationId).
-	EcGetInvoiceReturnable(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// EcListProductCategories List the product categories
-	//
-	// How your key's business groups what it sells in its environment, newest first. Sort by `position` to show them in the order the business chose.
-	//
-	// Corresponds with GET /v1/ec/product-categories (the `EcListProductCategories` operationId).
-	EcListProductCategories(ctx context.Context, params *EcListProductCategoriesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// EcCreateProductCategoryWithBody Add a product category
-	//
-	// Adds a category to group the catalog's products under: a name, unique in your business, and its place among the others.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /v1/ec/product-categories (the `EcCreateProductCategory` operationId).
-	EcCreateProductCategoryWithBody(ctx context.Context, params *EcCreateProductCategoryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// EcCreateProductCategory Add a product category
-	//
-	// Adds a category to group the catalog's products under: a name, unique in your business, and its place among the others.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /v1/ec/product-categories (the `EcCreateProductCategory` operationId).
-	EcCreateProductCategory(ctx context.Context, params *EcCreateProductCategoryParams, body EcCreateProductCategoryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// EcDeleteProductCategory Delete a product category
-	//
-	// Deletes a category no product names, archived ones included: move them to another category or clear their `category_id` first.
-	//
-	// Corresponds with DELETE /v1/ec/product-categories/{id} (the `EcDeleteProductCategory` operationId).
-	EcDeleteProductCategory(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// EcGetProductCategory Retrieve a product category
-	//
-	// One category of the catalog by its id.
-	//
-	// Corresponds with GET /v1/ec/product-categories/{id} (the `EcGetProductCategory` operationId).
-	EcGetProductCategory(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// EcUpdateProductCategoryWithBody Change a product category
-	//
-	// Changes a category's name or its place among the others: only what you send.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with PATCH /v1/ec/product-categories/{id} (the `EcUpdateProductCategory` operationId).
-	EcUpdateProductCategoryWithBody(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// EcUpdateProductCategory Change a product category
-	//
-	// Changes a category's name or its place among the others: only what you send.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with PATCH /v1/ec/product-categories/{id} (the `EcUpdateProductCategory` operationId).
-	EcUpdateProductCategory(ctx context.Context, id ID, body EcUpdateProductCategoryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcListProducts List the products
 	//
@@ -44858,9 +44603,9 @@ type ClientInterface interface {
 
 	// EcCreatePurchaseSettlementWithBody Issue purchase settlement
 	//
-	// A purchase settlement ("liquidación de compra") is issued by the buyer when the seller can't invoice, such as a person without a RUC. Give the `supplier`, the `lines` (IVA is the only tax it takes) and the `payments`. Renta and IVA withheld from such a purchase go on a withholding receipt.
+	// A purchase settlement ("liquidación de compra") is issued by the buyer when a seller cannot invoice, such as a person without a RUC. Send `supplier`, `lines` (IVA only) and `payments`. Record renta and IVA withholdings on a separate withholding receipt.
 	//
-	// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/purchase-settlements/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+	// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/purchase-settlements/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -44869,9 +44614,9 @@ type ClientInterface interface {
 
 	// EcCreatePurchaseSettlement Issue purchase settlement
 	//
-	// A purchase settlement ("liquidación de compra") is issued by the buyer when the seller can't invoice, such as a person without a RUC. Give the `supplier`, the `lines` (IVA is the only tax it takes) and the `payments`. Renta and IVA withheld from such a purchase go on a withholding receipt.
+	// A purchase settlement ("liquidación de compra") is issued by the buyer when a seller cannot invoice, such as a person without a RUC. Send `supplier`, `lines` (IVA only) and `payments`. Record renta and IVA withholdings on a separate withholding receipt.
 	//
-	// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/purchase-settlements/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+	// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/purchase-settlements/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -44913,24 +44658,6 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/ec/purchase-settlements/{id}/resubmit (the `EcResubmitPurchaseSettlement` operationId).
 	EcResubmitPurchaseSettlement(ctx context.Context, id ID, params *EcResubmitPurchaseSettlementParams, body EcResubmitPurchaseSettlementJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// EcSetSettlementTaxSupportWithBody Set a purchase settlement's tax support
-	//
-	// Classify an authorized purchase settlement for the ATS. Send null to use the associated withholding's tax support when available.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with PUT /v1/ec/purchase-settlements/{id}/tax-support (the `EcSetSettlementTaxSupport` operationId).
-	EcSetSettlementTaxSupportWithBody(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// EcSetSettlementTaxSupport Set a purchase settlement's tax support
-	//
-	// Classify an authorized purchase settlement for the ATS. Send null to use the associated withholding's tax support when available.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with PUT /v1/ec/purchase-settlements/{id}/tax-support (the `EcSetSettlementTaxSupport` operationId).
-	EcSetSettlementTaxSupport(ctx context.Context, id ID, body EcSetSettlementTaxSupportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcListQuotes List the quotes
 	//
@@ -45014,13 +44741,6 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/ec/quotes/{id}/convert (the `EcConvertQuote` operationId).
 	EcConvertQuote(ctx context.Context, id ID, params *EcConvertQuoteParams, body EcConvertQuoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// EcDuplicateQuote Duplicate a quote
-	//
-	// A new `draft` with the same document and `metadata`, numbered next, dated today and valid as many days as the original was. Tells `quote.created`.
-	//
-	// Corresponds with POST /v1/ec/quotes/{id}/duplicate (the `EcDuplicateQuote` operationId).
-	EcDuplicateQuote(ctx context.Context, id ID, params *EcDuplicateQuoteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// EcDownloadQuotePDF Download a quote's PDF
 	//
 	// Its current version on A4, in the PDF's layout, marked as a quote without tax validity: no access key, authorization or barcode.
@@ -45078,6 +44798,13 @@ type ClientInterface interface {
 	// Corresponds with PATCH /v1/ec/received-documents/{id} (the `EcUpdateReceivedDocument` operationId).
 	EcUpdateReceivedDocument(ctx context.Context, id ID, body EcUpdateReceivedDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// EcDownloadReceivedDocumentPDF Download a received document's RIDE PDF
+	//
+	// The A4 RIDE PDF rendered on demand from the stored SRI XML and cached in storage. `409` when its XML never arrived; `503` when the renderer is unavailable.
+	//
+	// Corresponds with GET /v1/ec/received-documents/{id}/pdf (the `EcDownloadReceivedDocumentPDF` operationId).
+	EcDownloadReceivedDocumentPDF(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// EcDownloadReceivedDocumentXML Download a received document's XML
 	//
 	// The SRI `autorizacion` with the signed document inside, as stored. `409` when its XML never arrived (listed only by a report, or out of the SRI's window).
@@ -45094,7 +44821,7 @@ type ClientInterface interface {
 
 	// EcCreateSeriesWithBody Open a series
 	//
-	// Opens a Fiscalbase series in your key's environment. Outside `sandbox`, the establishment must be listed as open for the RUC in the SRI registry; its address comes from there. At a live business a key or an agent opens a series only at an emission point the business already has (`GET /v1/ec/emission-points`): a new emission point is a person's to open, in the console (`422 emission_point_not_open` at `emission_point`). One already there is `409 series_exists`, with its `series_id`. An emission point another system used in the last 24 months is `409 series_used_elsewhere`, with `suggested_establishment` and `suggested_emission_point`, and the other system's `series_id` when its series of the type is there: a person takes that one over in the console, in Sucursales y cajas. Send an `Idempotency-Key` to retry safely. At a live business, a series turned on at an establishment where it issues nowhere yet counts toward its plan's establishments: past them it is `402 plan_limit` (`establishment_limit_reached`, with `limit` and the `plan` that allows more); establishments it already issues at are never refused.
+	// Opens a Fiscalbase series in your key's environment. Outside `sandbox`, the establishment must be open in the SRI registry. On a live business, API keys can only open series at existing emission points (`GET /v1/ec/emission-points`; `422 emission_point_not_open` otherwise). Returns `409 series_exists` (with `series_id`) if already open, or `409 series_used_elsewhere` (with suggested point) if another system used it in the last 24 months. New live establishments count toward plan limits (`402 establishment_limit_reached`); SRI outages return `503 registry_unavailable`. Send `Idempotency-Key` to retry safely.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -45103,7 +44830,7 @@ type ClientInterface interface {
 
 	// EcCreateSeries Open a series
 	//
-	// Opens a Fiscalbase series in your key's environment. Outside `sandbox`, the establishment must be listed as open for the RUC in the SRI registry; its address comes from there. At a live business a key or an agent opens a series only at an emission point the business already has (`GET /v1/ec/emission-points`): a new emission point is a person's to open, in the console (`422 emission_point_not_open` at `emission_point`). One already there is `409 series_exists`, with its `series_id`. An emission point another system used in the last 24 months is `409 series_used_elsewhere`, with `suggested_establishment` and `suggested_emission_point`, and the other system's `series_id` when its series of the type is there: a person takes that one over in the console, in Sucursales y cajas. Send an `Idempotency-Key` to retry safely. At a live business, a series turned on at an establishment where it issues nowhere yet counts toward its plan's establishments: past them it is `402 plan_limit` (`establishment_limit_reached`, with `limit` and the `plan` that allows more); establishments it already issues at are never refused.
+	// Opens a Fiscalbase series in your key's environment. Outside `sandbox`, the establishment must be open in the SRI registry. On a live business, API keys can only open series at existing emission points (`GET /v1/ec/emission-points`; `422 emission_point_not_open` otherwise). Returns `409 series_exists` (with `series_id`) if already open, or `409 series_used_elsewhere` (with suggested point) if another system used it in the last 24 months. New live establishments count toward plan limits (`402 establishment_limit_reached`); SRI outages return `503 registry_unavailable`. Send `Idempotency-Key` to retry safely.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -45119,7 +44846,7 @@ type ClientInterface interface {
 
 	// EcUpdateSeriesWithBody Activate, deactivate or advance a series
 	//
-	// Changes a Fiscalbase series: `active` turns it on or off, and `next_number` moves its numbering forward, like the initial sequence number of the SRI's Facturador, to continue after the last number another system used (`422` at `next_number` if the series already handed it out). Send either or both. Documents already numbered keep their number. Only a Fiscalbase series (`409 series_not_fiscalbase` for another system's). Turning one on outside `sandbox` checks that the SRI still lists its establishment as open. At a live business, a series turned on at an establishment where it issues nowhere yet counts toward its plan's establishments: past them it is `402 plan_limit` (`establishment_limit_reached`, with `limit` and the `plan` that allows more); establishments it already issues at are never refused. `series.updated` says what changed.
+	// Updates a Fiscalbase series (`409 series_not_fiscalbase` for other systems'): toggle `active`, advance `next_number` forward (`422 next_number_taken` if already issued), or both. Already-numbered documents keep their numbers. Activating outside `sandbox` verifies the establishment is open in the SRI registry (`503 registry_unavailable` on outage). On live businesses, activating at a new establishment counts toward plan limits (`402 establishment_limit_reached`). Emits `series.updated` with changed fields.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -45128,7 +44855,7 @@ type ClientInterface interface {
 
 	// EcUpdateSeries Activate, deactivate or advance a series
 	//
-	// Changes a Fiscalbase series: `active` turns it on or off, and `next_number` moves its numbering forward, like the initial sequence number of the SRI's Facturador, to continue after the last number another system used (`422` at `next_number` if the series already handed it out). Send either or both. Documents already numbered keep their number. Only a Fiscalbase series (`409 series_not_fiscalbase` for another system's). Turning one on outside `sandbox` checks that the SRI still lists its establishment as open. At a live business, a series turned on at an establishment where it issues nowhere yet counts toward its plan's establishments: past them it is `402 plan_limit` (`establishment_limit_reached`, with `limit` and the `plan` that allows more); establishments it already issues at are never refused. `series.updated` says what changed.
+	// Updates a Fiscalbase series (`409 series_not_fiscalbase` for other systems'): toggle `active`, advance `next_number` forward (`422 next_number_taken` if already issued), or both. Already-numbered documents keep their numbers. Activating outside `sandbox` verifies the establishment is open in the SRI registry (`503 registry_unavailable` on outage). On live businesses, activating at a new establishment counts toward plan limits (`402 establishment_limit_reached`). Emits `series.updated` with changed fields.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -45141,38 +44868,6 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /v1/ec/series/{id}/gaps (the `EcListSeriesGaps` operationId).
 	EcListSeriesGaps(ctx context.Context, id ID, params *EcListSeriesGapsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// EcListSRISyncRuns List SRI received-document sync runs
-	//
-	// Lists automatic and manual SRI received-document sync runs for the business, newest first.
-	//
-	// Corresponds with GET /v1/ec/sri-sync (the `EcListSRISyncRuns` operationId).
-	EcListSRISyncRuns(ctx context.Context, params *EcListSRISyncRunsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// EcCreateSRISyncWithBody Trigger an automatic SRI received-documents sync
-	//
-	// Queues a received-documents sync (automatic catch-up up to 31 days, or an explicit historical backfill up to 4 years walked month by month, ending yesterday) for a connected live business on Pro or higher. Returns an existing in-flight run when one is already queued or running.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /v1/ec/sri-sync (the `EcCreateSRISync` operationId).
-	EcCreateSRISyncWithBody(ctx context.Context, params *EcCreateSRISyncParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// EcCreateSRISync Trigger an automatic SRI received-documents sync
-	//
-	// Queues a received-documents sync (automatic catch-up up to 31 days, or an explicit historical backfill up to 4 years walked month by month, ending yesterday) for a connected live business on Pro or higher. Returns an existing in-flight run when one is already queued or running.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /v1/ec/sri-sync (the `EcCreateSRISync` operationId).
-	EcCreateSRISync(ctx context.Context, params *EcCreateSRISyncParams, body EcCreateSRISyncJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// EcGetSRISyncRun Get one SRI sync run
-	//
-	// Returns the current status, date window and document counts of one SRI received-documents sync run.
-	//
-	// Corresponds with GET /v1/ec/sri-sync/{id} (the `EcGetSRISyncRun` operationId).
-	EcGetSRISyncRun(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcGetSRIInvoice Read an invoice from the SRI
 	//
@@ -45187,6 +44882,38 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /v1/ec/sri/status (the `EcGetSRIStatus` operationId).
 	EcGetSRIStatus(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcListSRISyncRuns List SRI received-document sync runs
+	//
+	// Lists automatic and manual SRI received-document sync runs for the business, newest first.
+	//
+	// Corresponds with GET /v1/ec/sri/sync-runs (the `EcListSRISyncRuns` operationId).
+	EcListSRISyncRuns(ctx context.Context, params *EcListSRISyncRunsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcCreateSRISyncWithBody Trigger an automatic SRI received-documents sync
+	//
+	// Queues a received-documents sync (automatic catch-up up to 31 days, or an explicit historical backfill up to 4 years walked month by month, ending yesterday) for a connected live business on Pro or higher. Returns an existing in-flight run when one is already queued or running.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/ec/sri/sync-runs (the `EcCreateSRISync` operationId).
+	EcCreateSRISyncWithBody(ctx context.Context, params *EcCreateSRISyncParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcCreateSRISync Trigger an automatic SRI received-documents sync
+	//
+	// Queues a received-documents sync (automatic catch-up up to 31 days, or an explicit historical backfill up to 4 years walked month by month, ending yesterday) for a connected live business on Pro or higher. Returns an existing in-flight run when one is already queued or running.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/ec/sri/sync-runs (the `EcCreateSRISync` operationId).
+	EcCreateSRISync(ctx context.Context, params *EcCreateSRISyncParams, body EcCreateSRISyncJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcGetSRISyncRun Get one SRI sync run
+	//
+	// Returns the current status, date window and document counts of one SRI received-documents sync run.
+	//
+	// Corresponds with GET /v1/ec/sri/sync-runs/{id} (the `EcGetSRISyncRun` operationId).
+	EcGetSRISyncRun(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcCreateStockAdjustmentWithBody Adjust the stock
 	//
@@ -45283,9 +45010,9 @@ type ClientInterface interface {
 
 	// EcCreateWithholdingWithBody Issue withholding
 	//
-	// A withholding receipt ("comprobante de retención") records what you, as the buyer, withhold of renta, IVA or ISD from a supplier's documents. Give the `supplier` and, in `support_documents`, each document withheld from (usually the supplier's invoice: its number, date, access key, `tax_support`, subtotal, total, taxes and payments) with its `withholdings`. `POST /v1/ec/withholding-suggestions` builds that entry from the invoice's access key, with the renta code and IVA percent that apply; `GET /v1/ec/catalogs/renta_withholdings`, `iva_withholdings` and `tax_support` explain the codes.
+	// A withholding receipt ("comprobante de retención") records renta, IVA or ISD withheld from supplier documents. Send `supplier` and `support_documents` (number, date, access key, `tax_support`, amounts, taxes, payments and `withholdings`). Optional `fiscal_period` (`YYYY-MM`) defaults to the support documents' issue month. `POST /v1/ec/withholding-suggestions` builds entries from an access key; `GET /v1/ec/catalogs/{table}` lists codes.
 	//
-	// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/withholdings/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+	// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/withholdings/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -45294,9 +45021,9 @@ type ClientInterface interface {
 
 	// EcCreateWithholding Issue withholding
 	//
-	// A withholding receipt ("comprobante de retención") records what you, as the buyer, withhold of renta, IVA or ISD from a supplier's documents. Give the `supplier` and, in `support_documents`, each document withheld from (usually the supplier's invoice: its number, date, access key, `tax_support`, subtotal, total, taxes and payments) with its `withholdings`. `POST /v1/ec/withholding-suggestions` builds that entry from the invoice's access key, with the renta code and IVA percent that apply; `GET /v1/ec/catalogs/renta_withholdings`, `iva_withholdings` and `tax_support` explain the codes.
+	// A withholding receipt ("comprobante de retención") records renta, IVA or ISD withheld from supplier documents. Send `supplier` and `support_documents` (number, date, access key, `tax_support`, amounts, taxes, payments and `withholdings`). Optional `fiscal_period` (`YYYY-MM`) defaults to the support documents' issue month. `POST /v1/ec/withholding-suggestions` builds entries from an access key; `GET /v1/ec/catalogs/{table}` lists codes.
 	//
-	// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/withholdings/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+	// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/withholdings/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -45341,16 +45068,16 @@ type ClientInterface interface {
 
 	// StreamEvents Stream events
 	//
-	// Your key's business's events in its environment, as [server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html), from the moment it opens: the same events, in the same envelope, as the webhooks POST, except that the agent a person connected hears only the events whose `data` the person reads through that resource's own `GET`, with their role and their establishments (`id`, `type`, `api_version`, `timestamp`, `data`, the resource as its `GET` answers it; every type and its `data` is in the document's `webhooks`). Each event is one message whose `data` is that JSON and whose `id` is the event's; they come in the order they were stored. A `read_only` key opens it too.
+	// Streams your business's events as [Server-Sent Events](https://html.spec.whatwg.org/multipage/server-sent-events.html) in the same JSON envelope as webhooks (`id`, `type`, `api_version`, `timestamp`, `data`). Available to `read_only` keys too.
 	//
-	// Resume with `Last-Event-ID`, which an `EventSource` sends by itself when it reconnects, or with `cursor`: the events after that one are sent first, from those kept (90 days), then the new ones. A stream opened without either starts after the business's newest event, whose `id` it sends first with no message, so a client that hears nothing still resumes from there. A comment line every 18 seconds keeps it open; after about 90 seconds it ends, with `retry: 1000`, and the client opens it again from its last event. A key holds at most 5 open at once: one more is `429 event_streams_exhausted` with `Retry-After`.
+	// Resume with `Last-Event-ID` or `cursor` to replay events kept for 90 days before live delivery; without either, it starts after the newest event and sends its `id` first. Heartbeats arrive every 18 seconds; streams close after about 90 seconds with `retry: 1000` for automatic reconnect. Maximum 5 open streams per key (`429 event_streams_exhausted`).
 	//
 	// Corresponds with GET /v1/events (the `StreamEvents` operationId).
 	StreamEvents(ctx context.Context, params *StreamEventsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetEvent Retrieve an event
 	//
-	// One event of your key's business in its environment, in the envelope its webhook delivery and the stream carried: for a receiver that lost a delivery, or wants to check one it got against what was sent. The agent a person connected reads only an event whose `data` the person reads through that resource's own `GET`; any other is `404 event_not_found`. Events are kept 90 days.
+	// One event of your key's business in its environment, with the envelope fields its webhook delivery and the stream carried plus `object: "event"`: for a receiver that lost a delivery, or wants to check one it got against what was sent. The agent a person connected reads only an event whose `data` the person reads through that resource's own `GET`; any other is `404 event_not_found`. Events are kept 90 days.
 	//
 	// Corresponds with GET /v1/events/{id} (the `GetEvent` operationId).
 	GetEvent(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -45449,7 +45176,7 @@ type ClientInterface interface {
 
 	// ReplayWebhookEndpointWithBody Replay events to an endpoint
 	//
-	// Delivers again what the endpoint's business and environment told since `since`, of the types `types` names (every type the endpoint hears without it), each delivery's payload saying `replay: true`. Received documents come first, every one issued since that day however long ago, as `received_document.created` with the id derived from its access key; then every other event recorded since that day, in the order it happened, under its own id. Events are kept 90 days, so nothing older than that is replayed but received documents. A receiver that deduplicates by `webhook-id` sees an event delivered live and again as one. It runs in the background, one per endpoint at a time; the endpoint's `replay` shows its progress. Answers `202` with the replay.
+	// Replays events from `since` onward for the requested `types` (or all subscribed types), marking each payload `replay: true`. Received documents issued since `since` replay first as `received_document.created` (any age); other events follow in order from the 90-day retention window with their original `webhook-id` for deduplication. Runs asynchronously, one replay per endpoint at a time (`409 replay_running`); check progress on the endpoint's `replay` field. Answers `202`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -45458,7 +45185,7 @@ type ClientInterface interface {
 
 	// ReplayWebhookEndpoint Replay events to an endpoint
 	//
-	// Delivers again what the endpoint's business and environment told since `since`, of the types `types` names (every type the endpoint hears without it), each delivery's payload saying `replay: true`. Received documents come first, every one issued since that day however long ago, as `received_document.created` with the id derived from its access key; then every other event recorded since that day, in the order it happened, under its own id. Events are kept 90 days, so nothing older than that is replayed but received documents. A receiver that deduplicates by `webhook-id` sees an event delivered live and again as one. It runs in the background, one per endpoint at a time; the endpoint's `replay` shows its progress. Answers `202` with the replay.
+	// Replays events from `since` onward for the requested `types` (or all subscribed types), marking each payload `replay: true`. Received documents issued since `since` replay first as `received_document.created` (any age); other events follow in order from the 90-day retention window with their original `webhook-id` for deduplication. Runs asynchronously, one replay per endpoint at a time (`409 replay_running`); check progress on the endpoint's `replay` field. Answers `202`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -45508,61 +45235,6 @@ func (c *Client) EcGetAts(ctx context.Context, period Period, reqEditors ...Requ
 // Corresponds with GET /v1/ec/ats/{period}/file (the `EcDownloadAts` operationId).
 func (c *Client) EcDownloadAts(ctx context.Context, period Period, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcDownloadAtsRequest(c.Server, period)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// EcGetBusiness Get a business
-//
-// The business with its `kind` and its current certificate, if it has one. Its `issuing` says whether it issues in `live` now and, when it doesn't, what it lacks.
-//
-// Corresponds with GET /v1/ec/businesses/{id} (the `EcGetBusiness` operationId).
-func (c *Client) EcGetBusiness(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewEcGetBusinessRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// EcUpdateBusinessWithBody Update a business
-//
-// What the business's documents print: its trade name, its head office's address and contact, the address replies go to, the footer and its resolutions. Only the fields you send change. The legal name, the regime and whether it keeps accounting come from the SRI registry and cannot be edited (`422`). Documents already issued keep the data they were signed with.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PATCH /v1/ec/businesses/{id} (the `EcUpdateBusiness` operationId).
-func (c *Client) EcUpdateBusinessWithBody(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewEcUpdateBusinessRequestWithBody(c.Server, id, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// EcUpdateBusiness Update a business
-//
-// What the business's documents print: its trade name, its head office's address and contact, the address replies go to, the footer and its resolutions. Only the fields you send change. The legal name, the regime and whether it keeps accounting come from the SRI registry and cannot be edited (`422`). Documents already issued keep the data they were signed with.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PATCH /v1/ec/businesses/{id} (the `EcUpdateBusiness` operationId).
-func (c *Client) EcUpdateBusiness(ctx context.Context, id ID, body EcUpdateBusinessJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewEcUpdateBusinessRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
 	}
@@ -45719,9 +45391,9 @@ func (c *Client) EcUpdateContact(ctx context.Context, id ID, body EcUpdateContac
 
 // EcCreateCreditNoteWithBody Issue credit note
 //
-// A credit note ("nota de crédito") cancels or reduces an authorized invoice: a return, a discount granted afterwards, a corrected price. Name the invoice in `modified_document`: by `document_id` when it was issued in Fiscalbase, and then the `buyer` may be left out and each line given as the invoice line's `code` with the `quantity` credited; or by `number` and `issue_date` for one issued elsewhere, with the `buyer` and the `lines` in full. Say why in `reason`. Its total can't exceed the invoice's `credit_balance`, and an invoice issued to `consumidor_final` takes no credit note.
+// A credit note ("nota de crédito") cancels or reduces an authorized invoice. Reference it in `modified_document` (`document_id` if issued here, letting you omit `buyer` and send line `code` and `quantity`; otherwise `number`, `issue_date`, `buyer` and full `lines`) and state `reason`. Total cannot exceed `credit_balance`, and `consumidor_final` invoices take no credit note.
 //
-// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/credit-notes/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/credit-notes/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -45740,9 +45412,9 @@ func (c *Client) EcCreateCreditNoteWithBody(ctx context.Context, params *EcCreat
 
 // EcCreateCreditNote Issue credit note
 //
-// A credit note ("nota de crédito") cancels or reduces an authorized invoice: a return, a discount granted afterwards, a corrected price. Name the invoice in `modified_document`: by `document_id` when it was issued in Fiscalbase, and then the `buyer` may be left out and each line given as the invoice line's `code` with the `quantity` credited; or by `number` and `issue_date` for one issued elsewhere, with the `buyer` and the `lines` in full. Say why in `reason`. Its total can't exceed the invoice's `credit_balance`, and an invoice issued to `consumidor_final` takes no credit note.
+// A credit note ("nota de crédito") cancels or reduces an authorized invoice. Reference it in `modified_document` (`document_id` if issued here, letting you omit `buyer` and send line `code` and `quantity`; otherwise `number`, `issue_date`, `buyer` and full `lines`) and state `reason`. Total cannot exceed `credit_balance`, and `consumidor_final` invoices take no credit note.
 //
-// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/credit-notes/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/credit-notes/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -45837,9 +45509,9 @@ func (c *Client) EcResubmitCreditNote(ctx context.Context, id ID, params *EcResu
 
 // EcCreateDebitNoteWithBody Issue debit note
 //
-// A debit note ("nota de débito") adds charges to an authorized invoice, such as late payment interest or expenses. Name the invoice in `modified_document` (by `document_id` when it was issued in Fiscalbase, otherwise by `number` and `issue_date`), and give the `buyer`, the `reasons` (each what is charged, its amount and its taxes) and the `payments`.
+// A debit note ("nota de débito") adds charges (interest, expenses) to an authorized invoice. Reference it in `modified_document` (`document_id` if issued here, otherwise `number` and `issue_date`), and send `buyer`, `reasons` (each with description, amount and taxes) and `payments`.
 //
-// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/debit-notes/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/debit-notes/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -45858,9 +45530,9 @@ func (c *Client) EcCreateDebitNoteWithBody(ctx context.Context, params *EcCreate
 
 // EcCreateDebitNote Issue debit note
 //
-// A debit note ("nota de débito") adds charges to an authorized invoice, such as late payment interest or expenses. Name the invoice in `modified_document` (by `document_id` when it was issued in Fiscalbase, otherwise by `number` and `issue_date`), and give the `buyer`, the `reasons` (each what is charged, its amount and its taxes) and the `payments`.
+// A debit note ("nota de débito") adds charges (interest, expenses) to an authorized invoice. Reference it in `modified_document` (`document_id` if issued here, otherwise `number` and `issue_date`), and send `buyer`, `reasons` (each with description, amount and taxes) and `payments`.
 //
-// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/debit-notes/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/debit-notes/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -45955,9 +45627,9 @@ func (c *Client) EcResubmitDebitNote(ctx context.Context, id ID, params *EcResub
 
 // EcCreateDeliveryNoteWithBody Issue delivery note
 //
-// A delivery note ("guía de remisión") supports moving goods: it has no amounts. Give where the goods leave from (`origin_address`), the `carrier` and its vehicle `plate`, when the transport starts and ends (`transport_start` not before today), and the `recipients`, each with its address, why the goods move (`reason`), its `items` and, for a sale, the invoice behind it in `support_document`.
+// A delivery note ("guía de remisión") supports moving goods and carries no amounts. Send `origin_address`, `carrier`, vehicle `plate`, transport dates (`transport_start` not before today) and `recipients`, each with address, `reason`, `items` and (for sales) the underlying invoice in `support_document`.
 //
-// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/delivery-notes/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/delivery-notes/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -45976,9 +45648,9 @@ func (c *Client) EcCreateDeliveryNoteWithBody(ctx context.Context, params *EcCre
 
 // EcCreateDeliveryNote Issue delivery note
 //
-// A delivery note ("guía de remisión") supports moving goods: it has no amounts. Give where the goods leave from (`origin_address`), the `carrier` and its vehicle `plate`, when the transport starts and ends (`transport_start` not before today), and the `recipients`, each with its address, why the goods move (`reason`), its `items` and, for a sale, the invoice behind it in `support_document`.
+// A delivery note ("guía de remisión") supports moving goods and carries no amounts. Send `origin_address`, `carrier`, vehicle `plate`, transport dates (`transport_start` not before today) and `recipients`, each with address, `reason`, `items` and (for sales) the underlying invoice in `support_document`.
 //
-// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/delivery-notes/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/delivery-notes/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -46399,7 +46071,7 @@ func (c *Client) EcRenumberDocument(ctx context.Context, id ID, params *EcRenumb
 
 // EcPrintDocumentTicket Print a document as a shop receipt
 //
-// The document as a shop's receipt, for a thermal printer: everything the PDF prints, with its labels and in its order, laid out for a roll of the `width` and `columns` asked. Each line's price is before IVA, the access key prints as the digits of its number of authorization, and there is no barcode. It answers as soon as the document is numbered, without waiting for the SRI, and the SRI's time then prints once it has authorized it. A document the SRI returned or did not authorize is `409 document_not_authorized`. Two things the tax law sets are kept: a purchase settlement prints two copies, for the supplier to sign, and a Sandbox document says it has no tax validity while a live one does not. `text` is the receipt a console shows, `escpos` the bytes a thermal printer takes (code page 850, one cut per copy), and `pdf` the roll itself, for a browser's print dialog.
+// Thermal shop receipt for the document, laid out for the requested `width` and `columns` with pre-IVA line prices, the access key as authorization number and no barcode. Available as soon as the document is numbered; SRI authorization time appears once authorized (`409 document_not_authorized` if returned or not authorized). Purchase settlements print two copies; Sandbox receipts state they have no tax validity. Formats: `text` (plain receipt), `escpos` (CP850 thermal printer bytes with cut) and `pdf` (printable roll).
 //
 // Corresponds with GET /v1/ec/documents/{id}/ticket (the `EcPrintDocumentTicket` operationId).
 func (c *Client) EcPrintDocumentTicket(ctx context.Context, id ID, params *EcPrintDocumentTicketParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -46679,7 +46351,7 @@ func (c *Client) EcListImports(ctx context.Context, params *EcListImportsParams,
 
 // EcCreateImportWithBody Import documents
 //
-// Upload your key's business's authorized documents as `multipart/form-data`, or as JSON with each file in base64 for a client that can't send a form: XML, ZIP or the SRI's key listings, issued and received alike. What the business issued (its history from a previous system) becomes its documents, its numbering moving past them; what another RUC issued to it goes to its received documents (`received`), in `live`, checked against the issuer's signature and the SRI, or in `sandbox`, where any well-formed XML addressed to the business is kept unchecked, as `unconfirmed` and with no tax validity. They are stored and queued: it answers `201` with the import in `queued`. Retrieve it or wait for the `import.completed` event. The same files while their import is still running return that import with `200`, and a repeated `Idempotency-Key` answers the first response again.
+// Uploads authorized documents as `multipart/form-data` or base64 JSON: XML, ZIP or SRI key listings, issued and received together. Documents issued by your business become imported history and advance numbering; those issued to it become received documents (verified against signature and SRI in `live`; kept `unconfirmed` in `sandbox`). Answers `201` with status `queued`; poll or wait for `import.completed`. Uploading the same files while running returns `200` with the active import; reusing `Idempotency-Key` replays the first response.
 //
 // Takes any type of body and a specified content type.
 //
@@ -46698,7 +46370,7 @@ func (c *Client) EcCreateImportWithBody(ctx context.Context, params *EcCreateImp
 
 // EcCreateImport Import documents
 //
-// Upload your key's business's authorized documents as `multipart/form-data`, or as JSON with each file in base64 for a client that can't send a form: XML, ZIP or the SRI's key listings, issued and received alike. What the business issued (its history from a previous system) becomes its documents, its numbering moving past them; what another RUC issued to it goes to its received documents (`received`), in `live`, checked against the issuer's signature and the SRI, or in `sandbox`, where any well-formed XML addressed to the business is kept unchecked, as `unconfirmed` and with no tax validity. They are stored and queued: it answers `201` with the import in `queued`. Retrieve it or wait for the `import.completed` event. The same files while their import is still running return that import with `200`, and a repeated `Idempotency-Key` answers the first response again.
+// Uploads authorized documents as `multipart/form-data` or base64 JSON: XML, ZIP or SRI key listings, issued and received together. Documents issued by your business become imported history and advance numbering; those issued to it become received documents (verified against signature and SRI in `live`; kept `unconfirmed` in `sandbox`). Answers `201` with status `queued`; poll or wait for `import.completed`. Uploading the same files while running returns `200` with the active import; reusing `Idempotency-Key` replays the first response.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -46768,9 +46440,9 @@ func (c *Client) EcListImportItems(ctx context.Context, id ID, params *EcListImp
 
 // EcCreateInvoiceWithBody Issue invoice
 //
-// An invoice ("factura") records a sale. Its body needs the `buyer` (identified by `ruc`, `cedula`, `pasaporte` or `exterior`, or `consumidor_final` for a sale of at most USD 50), the `lines`, each with its taxes (one `iva`, and an `ice` or `irbpnr` where they apply), and the `payments`, which add up to the total (a single payment may leave out its amount). Fiscalbase computes every total from the lines. Look up codes with `GET /v1/ec/catalogs/{table}` (`payment_methods`, `iva_rates`, `ice`). To cancel or reduce an invoice later, issue a credit note; to add charges, a debit note.
+// An invoice ("factura") records a sale. Send `buyer` (`ruc`, `cedula`, `pasaporte`, `exterior`, or `consumidor_final` up to USD 50), `lines` (each with one `iva`, plus `ice` or `irbpnr` when applicable) and `payments` matching the total (a single payment may omit `amount`). Fiscalbase computes totals. Look up codes at `GET /v1/ec/catalogs/{table}`. Adjust later with credit or debit notes.
 //
-// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/invoices/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/invoices/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -46789,9 +46461,9 @@ func (c *Client) EcCreateInvoiceWithBody(ctx context.Context, params *EcCreateIn
 
 // EcCreateInvoice Issue invoice
 //
-// An invoice ("factura") records a sale. Its body needs the `buyer` (identified by `ruc`, `cedula`, `pasaporte` or `exterior`, or `consumidor_final` for a sale of at most USD 50), the `lines`, each with its taxes (one `iva`, and an `ice` or `irbpnr` where they apply), and the `payments`, which add up to the total (a single payment may leave out its amount). Fiscalbase computes every total from the lines. Look up codes with `GET /v1/ec/catalogs/{table}` (`payment_methods`, `iva_rates`, `ice`). To cancel or reduce an invoice later, issue a credit note; to add charges, a debit note.
+// An invoice ("factura") records a sale. Send `buyer` (`ruc`, `cedula`, `pasaporte`, `exterior`, or `consumidor_final` up to USD 50), `lines` (each with one `iva`, plus `ice` or `irbpnr` when applicable) and `payments` matching the total (a single payment may omit `amount`). Fiscalbase computes totals. Look up codes at `GET /v1/ec/catalogs/{table}`. Adjust later with credit or debit notes.
 //
-// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/invoices/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/invoices/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -46874,150 +46546,6 @@ func (c *Client) EcResubmitInvoiceWithBody(ctx context.Context, id ID, params *E
 // Corresponds with POST /v1/ec/invoices/{id}/resubmit (the `EcResubmitInvoice` operationId).
 func (c *Client) EcResubmitInvoice(ctx context.Context, id ID, params *EcResubmitInvoiceParams, body EcResubmitInvoiceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcResubmitInvoiceRequest(c.Server, id, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// EcGetInvoiceReturnable What can still be returned of an invoice
-//
-// Each line the invoice sold and how much of it the credit notes already took, from the invoice and the credit notes that stand against it: what a return screen steps through. A credit note that returns more of a line than is left is refused (`credited_quantity_exceeds_left`). A credit note line is a return of an invoice line when it has the same `code` (or, without one, the same description) at the same unit price. Only an authorized invoice can be credited.
-//
-// Corresponds with GET /v1/ec/invoices/{id}/returnable (the `EcGetInvoiceReturnable` operationId).
-func (c *Client) EcGetInvoiceReturnable(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewEcGetInvoiceReturnableRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// EcListProductCategories List the product categories
-//
-// How your key's business groups what it sells in its environment, newest first. Sort by `position` to show them in the order the business chose.
-//
-// Corresponds with GET /v1/ec/product-categories (the `EcListProductCategories` operationId).
-func (c *Client) EcListProductCategories(ctx context.Context, params *EcListProductCategoriesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewEcListProductCategoriesRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// EcCreateProductCategoryWithBody Add a product category
-//
-// Adds a category to group the catalog's products under: a name, unique in your business, and its place among the others.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/ec/product-categories (the `EcCreateProductCategory` operationId).
-func (c *Client) EcCreateProductCategoryWithBody(ctx context.Context, params *EcCreateProductCategoryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewEcCreateProductCategoryRequestWithBody(c.Server, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// EcCreateProductCategory Add a product category
-//
-// Adds a category to group the catalog's products under: a name, unique in your business, and its place among the others.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/ec/product-categories (the `EcCreateProductCategory` operationId).
-func (c *Client) EcCreateProductCategory(ctx context.Context, params *EcCreateProductCategoryParams, body EcCreateProductCategoryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewEcCreateProductCategoryRequest(c.Server, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// EcDeleteProductCategory Delete a product category
-//
-// Deletes a category no product names, archived ones included: move them to another category or clear their `category_id` first.
-//
-// Corresponds with DELETE /v1/ec/product-categories/{id} (the `EcDeleteProductCategory` operationId).
-func (c *Client) EcDeleteProductCategory(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewEcDeleteProductCategoryRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// EcGetProductCategory Retrieve a product category
-//
-// One category of the catalog by its id.
-//
-// Corresponds with GET /v1/ec/product-categories/{id} (the `EcGetProductCategory` operationId).
-func (c *Client) EcGetProductCategory(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewEcGetProductCategoryRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// EcUpdateProductCategoryWithBody Change a product category
-//
-// Changes a category's name or its place among the others: only what you send.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PATCH /v1/ec/product-categories/{id} (the `EcUpdateProductCategory` operationId).
-func (c *Client) EcUpdateProductCategoryWithBody(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewEcUpdateProductCategoryRequestWithBody(c.Server, id, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// EcUpdateProductCategory Change a product category
-//
-// Changes a category's name or its place among the others: only what you send.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PATCH /v1/ec/product-categories/{id} (the `EcUpdateProductCategory` operationId).
-func (c *Client) EcUpdateProductCategory(ctx context.Context, id ID, body EcUpdateProductCategoryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewEcUpdateProductCategoryRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
 	}
@@ -47140,9 +46668,9 @@ func (c *Client) EcUpdateProduct(ctx context.Context, id ID, body EcUpdateProduc
 
 // EcCreatePurchaseSettlementWithBody Issue purchase settlement
 //
-// A purchase settlement ("liquidación de compra") is issued by the buyer when the seller can't invoice, such as a person without a RUC. Give the `supplier`, the `lines` (IVA is the only tax it takes) and the `payments`. Renta and IVA withheld from such a purchase go on a withholding receipt.
+// A purchase settlement ("liquidación de compra") is issued by the buyer when a seller cannot invoice, such as a person without a RUC. Send `supplier`, `lines` (IVA only) and `payments`. Record renta and IVA withholdings on a separate withholding receipt.
 //
-// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/purchase-settlements/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/purchase-settlements/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -47161,9 +46689,9 @@ func (c *Client) EcCreatePurchaseSettlementWithBody(ctx context.Context, params 
 
 // EcCreatePurchaseSettlement Issue purchase settlement
 //
-// A purchase settlement ("liquidación de compra") is issued by the buyer when the seller can't invoice, such as a person without a RUC. Give the `supplier`, the `lines` (IVA is the only tax it takes) and the `payments`. Renta and IVA withheld from such a purchase go on a withholding receipt.
+// A purchase settlement ("liquidación de compra") is issued by the buyer when a seller cannot invoice, such as a person without a RUC. Send `supplier`, `lines` (IVA only) and `payments`. Record renta and IVA withholdings on a separate withholding receipt.
 //
-// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/purchase-settlements/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/purchase-settlements/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -47246,44 +46774,6 @@ func (c *Client) EcResubmitPurchaseSettlementWithBody(ctx context.Context, id ID
 // Corresponds with POST /v1/ec/purchase-settlements/{id}/resubmit (the `EcResubmitPurchaseSettlement` operationId).
 func (c *Client) EcResubmitPurchaseSettlement(ctx context.Context, id ID, params *EcResubmitPurchaseSettlementParams, body EcResubmitPurchaseSettlementJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcResubmitPurchaseSettlementRequest(c.Server, id, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// EcSetSettlementTaxSupportWithBody Set a purchase settlement's tax support
-//
-// Classify an authorized purchase settlement for the ATS. Send null to use the associated withholding's tax support when available.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PUT /v1/ec/purchase-settlements/{id}/tax-support (the `EcSetSettlementTaxSupport` operationId).
-func (c *Client) EcSetSettlementTaxSupportWithBody(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewEcSetSettlementTaxSupportRequestWithBody(c.Server, id, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// EcSetSettlementTaxSupport Set a purchase settlement's tax support
-//
-// Classify an authorized purchase settlement for the ATS. Send null to use the associated withholding's tax support when available.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PUT /v1/ec/purchase-settlements/{id}/tax-support (the `EcSetSettlementTaxSupport` operationId).
-func (c *Client) EcSetSettlementTaxSupport(ctx context.Context, id ID, body EcSetSettlementTaxSupportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewEcSetSettlementTaxSupportRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
 	}
@@ -47476,23 +46966,6 @@ func (c *Client) EcConvertQuote(ctx context.Context, id ID, params *EcConvertQuo
 	return c.Client.Do(req)
 }
 
-// EcDuplicateQuote Duplicate a quote
-//
-// A new `draft` with the same document and `metadata`, numbered next, dated today and valid as many days as the original was. Tells `quote.created`.
-//
-// Corresponds with POST /v1/ec/quotes/{id}/duplicate (the `EcDuplicateQuote` operationId).
-func (c *Client) EcDuplicateQuote(ctx context.Context, id ID, params *EcDuplicateQuoteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewEcDuplicateQuoteRequest(c.Server, id, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // EcDownloadQuotePDF Download a quote's PDF
 //
 // Its current version on A4, in the PDF's layout, marked as a quote without tax validity: no access key, authorization or barcode.
@@ -47620,6 +47093,23 @@ func (c *Client) EcUpdateReceivedDocument(ctx context.Context, id ID, body EcUpd
 	return c.Client.Do(req)
 }
 
+// EcDownloadReceivedDocumentPDF Download a received document's RIDE PDF
+//
+// The A4 RIDE PDF rendered on demand from the stored SRI XML and cached in storage. `409` when its XML never arrived; `503` when the renderer is unavailable.
+//
+// Corresponds with GET /v1/ec/received-documents/{id}/pdf (the `EcDownloadReceivedDocumentPDF` operationId).
+func (c *Client) EcDownloadReceivedDocumentPDF(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcDownloadReceivedDocumentPDFRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // EcDownloadReceivedDocumentXML Download a received document's XML
 //
 // The SRI `autorizacion` with the signed document inside, as stored. `409` when its XML never arrived (listed only by a report, or out of the SRI's window).
@@ -47656,7 +47146,7 @@ func (c *Client) EcListSeries(ctx context.Context, params *EcListSeriesParams, r
 
 // EcCreateSeriesWithBody Open a series
 //
-// Opens a Fiscalbase series in your key's environment. Outside `sandbox`, the establishment must be listed as open for the RUC in the SRI registry; its address comes from there. At a live business a key or an agent opens a series only at an emission point the business already has (`GET /v1/ec/emission-points`): a new emission point is a person's to open, in the console (`422 emission_point_not_open` at `emission_point`). One already there is `409 series_exists`, with its `series_id`. An emission point another system used in the last 24 months is `409 series_used_elsewhere`, with `suggested_establishment` and `suggested_emission_point`, and the other system's `series_id` when its series of the type is there: a person takes that one over in the console, in Sucursales y cajas. Send an `Idempotency-Key` to retry safely. At a live business, a series turned on at an establishment where it issues nowhere yet counts toward its plan's establishments: past them it is `402 plan_limit` (`establishment_limit_reached`, with `limit` and the `plan` that allows more); establishments it already issues at are never refused.
+// Opens a Fiscalbase series in your key's environment. Outside `sandbox`, the establishment must be open in the SRI registry. On a live business, API keys can only open series at existing emission points (`GET /v1/ec/emission-points`; `422 emission_point_not_open` otherwise). Returns `409 series_exists` (with `series_id`) if already open, or `409 series_used_elsewhere` (with suggested point) if another system used it in the last 24 months. New live establishments count toward plan limits (`402 establishment_limit_reached`); SRI outages return `503 registry_unavailable`. Send `Idempotency-Key` to retry safely.
 //
 // Takes any type of body and a specified content type.
 //
@@ -47675,7 +47165,7 @@ func (c *Client) EcCreateSeriesWithBody(ctx context.Context, params *EcCreateSer
 
 // EcCreateSeries Open a series
 //
-// Opens a Fiscalbase series in your key's environment. Outside `sandbox`, the establishment must be listed as open for the RUC in the SRI registry; its address comes from there. At a live business a key or an agent opens a series only at an emission point the business already has (`GET /v1/ec/emission-points`): a new emission point is a person's to open, in the console (`422 emission_point_not_open` at `emission_point`). One already there is `409 series_exists`, with its `series_id`. An emission point another system used in the last 24 months is `409 series_used_elsewhere`, with `suggested_establishment` and `suggested_emission_point`, and the other system's `series_id` when its series of the type is there: a person takes that one over in the console, in Sucursales y cajas. Send an `Idempotency-Key` to retry safely. At a live business, a series turned on at an establishment where it issues nowhere yet counts toward its plan's establishments: past them it is `402 plan_limit` (`establishment_limit_reached`, with `limit` and the `plan` that allows more); establishments it already issues at are never refused.
+// Opens a Fiscalbase series in your key's environment. Outside `sandbox`, the establishment must be open in the SRI registry. On a live business, API keys can only open series at existing emission points (`GET /v1/ec/emission-points`; `422 emission_point_not_open` otherwise). Returns `409 series_exists` (with `series_id`) if already open, or `409 series_used_elsewhere` (with suggested point) if another system used it in the last 24 months. New live establishments count toward plan limits (`402 establishment_limit_reached`); SRI outages return `503 registry_unavailable`. Send `Idempotency-Key` to retry safely.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -47711,7 +47201,7 @@ func (c *Client) EcGetSeries(ctx context.Context, id ID, reqEditors ...RequestEd
 
 // EcUpdateSeriesWithBody Activate, deactivate or advance a series
 //
-// Changes a Fiscalbase series: `active` turns it on or off, and `next_number` moves its numbering forward, like the initial sequence number of the SRI's Facturador, to continue after the last number another system used (`422` at `next_number` if the series already handed it out). Send either or both. Documents already numbered keep their number. Only a Fiscalbase series (`409 series_not_fiscalbase` for another system's). Turning one on outside `sandbox` checks that the SRI still lists its establishment as open. At a live business, a series turned on at an establishment where it issues nowhere yet counts toward its plan's establishments: past them it is `402 plan_limit` (`establishment_limit_reached`, with `limit` and the `plan` that allows more); establishments it already issues at are never refused. `series.updated` says what changed.
+// Updates a Fiscalbase series (`409 series_not_fiscalbase` for other systems'): toggle `active`, advance `next_number` forward (`422 next_number_taken` if already issued), or both. Already-numbered documents keep their numbers. Activating outside `sandbox` verifies the establishment is open in the SRI registry (`503 registry_unavailable` on outage). On live businesses, activating at a new establishment counts toward plan limits (`402 establishment_limit_reached`). Emits `series.updated` with changed fields.
 //
 // Takes any type of body and a specified content type.
 //
@@ -47730,7 +47220,7 @@ func (c *Client) EcUpdateSeriesWithBody(ctx context.Context, id ID, contentType 
 
 // EcUpdateSeries Activate, deactivate or advance a series
 //
-// Changes a Fiscalbase series: `active` turns it on or off, and `next_number` moves its numbering forward, like the initial sequence number of the SRI's Facturador, to continue after the last number another system used (`422` at `next_number` if the series already handed it out). Send either or both. Documents already numbered keep their number. Only a Fiscalbase series (`409 series_not_fiscalbase` for another system's). Turning one on outside `sandbox` checks that the SRI still lists its establishment as open. At a live business, a series turned on at an establishment where it issues nowhere yet counts toward its plan's establishments: past them it is `402 plan_limit` (`establishment_limit_reached`, with `limit` and the `plan` that allows more); establishments it already issues at are never refused. `series.updated` says what changed.
+// Updates a Fiscalbase series (`409 series_not_fiscalbase` for other systems'): toggle `active`, advance `next_number` forward (`422 next_number_taken` if already issued), or both. Already-numbered documents keep their numbers. Activating outside `sandbox` verifies the establishment is open in the SRI registry (`503 registry_unavailable` on outage). On live businesses, activating at a new establishment counts toward plan limits (`402 establishment_limit_reached`). Emits `series.updated` with changed fields.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -47754,78 +47244,6 @@ func (c *Client) EcUpdateSeries(ctx context.Context, id ID, body EcUpdateSeriesJ
 // Corresponds with GET /v1/ec/series/{id}/gaps (the `EcListSeriesGaps` operationId).
 func (c *Client) EcListSeriesGaps(ctx context.Context, id ID, params *EcListSeriesGapsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcListSeriesGapsRequest(c.Server, id, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// EcListSRISyncRuns List SRI received-document sync runs
-//
-// Lists automatic and manual SRI received-document sync runs for the business, newest first.
-//
-// Corresponds with GET /v1/ec/sri-sync (the `EcListSRISyncRuns` operationId).
-func (c *Client) EcListSRISyncRuns(ctx context.Context, params *EcListSRISyncRunsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewEcListSRISyncRunsRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// EcCreateSRISyncWithBody Trigger an automatic SRI received-documents sync
-//
-// Queues a received-documents sync (automatic catch-up up to 31 days, or an explicit historical backfill up to 4 years walked month by month, ending yesterday) for a connected live business on Pro or higher. Returns an existing in-flight run when one is already queued or running.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/ec/sri-sync (the `EcCreateSRISync` operationId).
-func (c *Client) EcCreateSRISyncWithBody(ctx context.Context, params *EcCreateSRISyncParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewEcCreateSRISyncRequestWithBody(c.Server, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// EcCreateSRISync Trigger an automatic SRI received-documents sync
-//
-// Queues a received-documents sync (automatic catch-up up to 31 days, or an explicit historical backfill up to 4 years walked month by month, ending yesterday) for a connected live business on Pro or higher. Returns an existing in-flight run when one is already queued or running.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/ec/sri-sync (the `EcCreateSRISync` operationId).
-func (c *Client) EcCreateSRISync(ctx context.Context, params *EcCreateSRISyncParams, body EcCreateSRISyncJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewEcCreateSRISyncRequest(c.Server, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// EcGetSRISyncRun Get one SRI sync run
-//
-// Returns the current status, date window and document counts of one SRI received-documents sync run.
-//
-// Corresponds with GET /v1/ec/sri-sync/{id} (the `EcGetSRISyncRun` operationId).
-func (c *Client) EcGetSRISyncRun(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewEcGetSRISyncRunRequest(c.Server, id)
 	if err != nil {
 		return nil, err
 	}
@@ -47860,6 +47278,78 @@ func (c *Client) EcGetSRIInvoice(ctx context.Context, accessKey string, reqEdito
 // Corresponds with GET /v1/ec/sri/status (the `EcGetSRIStatus` operationId).
 func (c *Client) EcGetSRIStatus(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcGetSRIStatusRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcListSRISyncRuns List SRI received-document sync runs
+//
+// Lists automatic and manual SRI received-document sync runs for the business, newest first.
+//
+// Corresponds with GET /v1/ec/sri/sync-runs (the `EcListSRISyncRuns` operationId).
+func (c *Client) EcListSRISyncRuns(ctx context.Context, params *EcListSRISyncRunsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcListSRISyncRunsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcCreateSRISyncWithBody Trigger an automatic SRI received-documents sync
+//
+// Queues a received-documents sync (automatic catch-up up to 31 days, or an explicit historical backfill up to 4 years walked month by month, ending yesterday) for a connected live business on Pro or higher. Returns an existing in-flight run when one is already queued or running.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/ec/sri/sync-runs (the `EcCreateSRISync` operationId).
+func (c *Client) EcCreateSRISyncWithBody(ctx context.Context, params *EcCreateSRISyncParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcCreateSRISyncRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcCreateSRISync Trigger an automatic SRI received-documents sync
+//
+// Queues a received-documents sync (automatic catch-up up to 31 days, or an explicit historical backfill up to 4 years walked month by month, ending yesterday) for a connected live business on Pro or higher. Returns an existing in-flight run when one is already queued or running.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/ec/sri/sync-runs (the `EcCreateSRISync` operationId).
+func (c *Client) EcCreateSRISync(ctx context.Context, params *EcCreateSRISyncParams, body EcCreateSRISyncJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcCreateSRISyncRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcGetSRISyncRun Get one SRI sync run
+//
+// Returns the current status, date window and document counts of one SRI received-documents sync run.
+//
+// Corresponds with GET /v1/ec/sri/sync-runs/{id} (the `EcGetSRISyncRun` operationId).
+func (c *Client) EcGetSRISyncRun(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcGetSRISyncRunRequest(c.Server, id)
 	if err != nil {
 		return nil, err
 	}
@@ -48075,9 +47565,9 @@ func (c *Client) EcSuggestWithholdings(ctx context.Context, body EcSuggestWithho
 
 // EcCreateWithholdingWithBody Issue withholding
 //
-// A withholding receipt ("comprobante de retención") records what you, as the buyer, withhold of renta, IVA or ISD from a supplier's documents. Give the `supplier` and, in `support_documents`, each document withheld from (usually the supplier's invoice: its number, date, access key, `tax_support`, subtotal, total, taxes and payments) with its `withholdings`. `POST /v1/ec/withholding-suggestions` builds that entry from the invoice's access key, with the renta code and IVA percent that apply; `GET /v1/ec/catalogs/renta_withholdings`, `iva_withholdings` and `tax_support` explain the codes.
+// A withholding receipt ("comprobante de retención") records renta, IVA or ISD withheld from supplier documents. Send `supplier` and `support_documents` (number, date, access key, `tax_support`, amounts, taxes, payments and `withholdings`). Optional `fiscal_period` (`YYYY-MM`) defaults to the support documents' issue month. `POST /v1/ec/withholding-suggestions` builds entries from an access key; `GET /v1/ec/catalogs/{table}` lists codes.
 //
-// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/withholdings/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/withholdings/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -48096,9 +47586,9 @@ func (c *Client) EcCreateWithholdingWithBody(ctx context.Context, params *EcCrea
 
 // EcCreateWithholding Issue withholding
 //
-// A withholding receipt ("comprobante de retención") records what you, as the buyer, withhold of renta, IVA or ISD from a supplier's documents. Give the `supplier` and, in `support_documents`, each document withheld from (usually the supplier's invoice: its number, date, access key, `tax_support`, subtotal, total, taxes and payments) with its `withholdings`. `POST /v1/ec/withholding-suggestions` builds that entry from the invoice's access key, with the renta code and IVA percent that apply; `GET /v1/ec/catalogs/renta_withholdings`, `iva_withholdings` and `tax_support` explain the codes.
+// A withholding receipt ("comprobante de retención") records renta, IVA or ISD withheld from supplier documents. Send `supplier` and `support_documents` (number, date, access key, `tax_support`, amounts, taxes, payments and `withholdings`). Optional `fiscal_period` (`YYYY-MM`) defaults to the support documents' issue month. `POST /v1/ec/withholding-suggestions` builds entries from an access key; `GET /v1/ec/catalogs/{table}` lists codes.
 //
-// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/withholdings/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/withholdings/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -48193,9 +47683,9 @@ func (c *Client) EcResubmitWithholding(ctx context.Context, id ID, params *EcRes
 
 // StreamEvents Stream events
 //
-// Your key's business's events in its environment, as [server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html), from the moment it opens: the same events, in the same envelope, as the webhooks POST, except that the agent a person connected hears only the events whose `data` the person reads through that resource's own `GET`, with their role and their establishments (`id`, `type`, `api_version`, `timestamp`, `data`, the resource as its `GET` answers it; every type and its `data` is in the document's `webhooks`). Each event is one message whose `data` is that JSON and whose `id` is the event's; they come in the order they were stored. A `read_only` key opens it too.
+// Streams your business's events as [Server-Sent Events](https://html.spec.whatwg.org/multipage/server-sent-events.html) in the same JSON envelope as webhooks (`id`, `type`, `api_version`, `timestamp`, `data`). Available to `read_only` keys too.
 //
-// Resume with `Last-Event-ID`, which an `EventSource` sends by itself when it reconnects, or with `cursor`: the events after that one are sent first, from those kept (90 days), then the new ones. A stream opened without either starts after the business's newest event, whose `id` it sends first with no message, so a client that hears nothing still resumes from there. A comment line every 18 seconds keeps it open; after about 90 seconds it ends, with `retry: 1000`, and the client opens it again from its last event. A key holds at most 5 open at once: one more is `429 event_streams_exhausted` with `Retry-After`.
+// Resume with `Last-Event-ID` or `cursor` to replay events kept for 90 days before live delivery; without either, it starts after the newest event and sends its `id` first. Heartbeats arrive every 18 seconds; streams close after about 90 seconds with `retry: 1000` for automatic reconnect. Maximum 5 open streams per key (`429 event_streams_exhausted`).
 //
 // Corresponds with GET /v1/events (the `StreamEvents` operationId).
 func (c *Client) StreamEvents(ctx context.Context, params *StreamEventsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48212,7 +47702,7 @@ func (c *Client) StreamEvents(ctx context.Context, params *StreamEventsParams, r
 
 // GetEvent Retrieve an event
 //
-// One event of your key's business in its environment, in the envelope its webhook delivery and the stream carried: for a receiver that lost a delivery, or wants to check one it got against what was sent. The agent a person connected reads only an event whose `data` the person reads through that resource's own `GET`; any other is `404 event_not_found`. Events are kept 90 days.
+// One event of your key's business in its environment, with the envelope fields its webhook delivery and the stream carried plus `object: "event"`: for a receiver that lost a delivery, or wants to check one it got against what was sent. The agent a person connected reads only an event whose `data` the person reads through that resource's own `GET`; any other is `404 event_not_found`. Events are kept 90 days.
 //
 // Corresponds with GET /v1/events/{id} (the `GetEvent` operationId).
 func (c *Client) GetEvent(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -48441,7 +47931,7 @@ func (c *Client) ResendWebhookDelivery(ctx context.Context, id ID, deliveryID De
 
 // ReplayWebhookEndpointWithBody Replay events to an endpoint
 //
-// Delivers again what the endpoint's business and environment told since `since`, of the types `types` names (every type the endpoint hears without it), each delivery's payload saying `replay: true`. Received documents come first, every one issued since that day however long ago, as `received_document.created` with the id derived from its access key; then every other event recorded since that day, in the order it happened, under its own id. Events are kept 90 days, so nothing older than that is replayed but received documents. A receiver that deduplicates by `webhook-id` sees an event delivered live and again as one. It runs in the background, one per endpoint at a time; the endpoint's `replay` shows its progress. Answers `202` with the replay.
+// Replays events from `since` onward for the requested `types` (or all subscribed types), marking each payload `replay: true`. Received documents issued since `since` replay first as `received_document.created` (any age); other events follow in order from the 90-day retention window with their original `webhook-id` for deduplication. Runs asynchronously, one replay per endpoint at a time (`409 replay_running`); check progress on the endpoint's `replay` field. Answers `202`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -48460,7 +47950,7 @@ func (c *Client) ReplayWebhookEndpointWithBody(ctx context.Context, id ID, param
 
 // ReplayWebhookEndpoint Replay events to an endpoint
 //
-// Delivers again what the endpoint's business and environment told since `since`, of the types `types` names (every type the endpoint hears without it), each delivery's payload saying `replay: true`. Received documents come first, every one issued since that day however long ago, as `received_document.created` with the id derived from its access key; then every other event recorded since that day, in the order it happened, under its own id. Events are kept 90 days, so nothing older than that is replayed but received documents. A receiver that deduplicates by `webhook-id` sees an event delivered live and again as one. It runs in the background, one per endpoint at a time; the endpoint's `replay` shows its progress. Answers `202` with the replay.
+// Replays events from `since` onward for the requested `types` (or all subscribed types), marking each payload `replay: true`. Received documents issued since `since` replay first as `received_document.created` (any age); other events follow in order from the 90-day retention window with their original `webhook-id` for deduplication. Runs asynchronously, one replay per endpoint at a time (`409 replay_running`); check progress on the endpoint's `replay` field. Answers `202`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -48579,87 +48069,6 @@ func NewEcDownloadAtsRequest(server string, period Period) (*http.Request, error
 	if err != nil {
 		return nil, err
 	}
-
-	return req, nil
-}
-
-// NewEcGetBusinessRequest constructs an http.Request for the EcGetBusiness method
-func NewEcGetBusinessRequest(server string, id ID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/v1/ec/businesses/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewEcUpdateBusinessRequest calls the generic EcUpdateBusiness builder with application/json body
-func NewEcUpdateBusinessRequest(server string, id ID, body EcUpdateBusinessJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewEcUpdateBusinessRequestWithBody(server, id, "application/json", bodyReader)
-}
-
-// NewEcUpdateBusinessRequestWithBody constructs an http.Request for the EcUpdateBusiness method, with any body, and a specified content type
-func NewEcUpdateBusinessRequestWithBody(server string, id ID, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/v1/ec/businesses/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -49103,12 +48512,12 @@ func NewEcCreateContactRequestWithBody(server string, params *EcCreateContactPar
 		if params.IdempotencyKey != nil {
 			var headerParam0 string
 
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("idempotency-key", headerParam0)
+			req.Header.Set("Idempotency-Key", headerParam0)
 		}
 
 	}
@@ -49265,44 +48674,22 @@ func NewEcCreateCreditNoteRequestWithBody(server string, params *EcCreateCreditN
 
 		var headerParam0 string
 
-		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 		if err != nil {
 			return nil, err
 		}
 
-		req.Header.Set("idempotency-key", headerParam0)
-
-		if params.FiscalbaseDraft != nil {
-			var headerParam1 string
-
-			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "fiscalbase-draft", *params.FiscalbaseDraft, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("fiscalbase-draft", headerParam1)
-		}
-
-		if params.FiscalbaseCashShift != nil {
-			var headerParam2 string
-
-			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "fiscalbase-cash-shift", *params.FiscalbaseCashShift, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("fiscalbase-cash-shift", headerParam2)
-		}
+		req.Header.Set("Idempotency-Key", headerParam0)
 
 		if params.FiscalbaseEmissionPoint != nil {
-			var headerParam3 string
+			var headerParam1 string
 
-			headerParam3, err = runtime.StyleParamWithOptions("simple", false, "Fiscalbase-Emission-Point", *params.FiscalbaseEmissionPoint, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Fiscalbase-Emission-Point", *params.FiscalbaseEmissionPoint, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("Fiscalbase-Emission-Point", headerParam3)
+			req.Header.Set("Fiscalbase-Emission-Point", headerParam1)
 		}
 
 	}
@@ -49413,12 +48800,12 @@ func NewEcResubmitCreditNoteRequestWithBody(server string, id ID, params *EcResu
 
 		var headerParam0 string
 
-		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 		if err != nil {
 			return nil, err
 		}
 
-		req.Header.Set("idempotency-key", headerParam0)
+		req.Header.Set("Idempotency-Key", headerParam0)
 
 	}
 
@@ -49493,44 +48880,22 @@ func NewEcCreateDebitNoteRequestWithBody(server string, params *EcCreateDebitNot
 
 		var headerParam0 string
 
-		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 		if err != nil {
 			return nil, err
 		}
 
-		req.Header.Set("idempotency-key", headerParam0)
-
-		if params.FiscalbaseDraft != nil {
-			var headerParam1 string
-
-			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "fiscalbase-draft", *params.FiscalbaseDraft, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("fiscalbase-draft", headerParam1)
-		}
-
-		if params.FiscalbaseCashShift != nil {
-			var headerParam2 string
-
-			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "fiscalbase-cash-shift", *params.FiscalbaseCashShift, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("fiscalbase-cash-shift", headerParam2)
-		}
+		req.Header.Set("Idempotency-Key", headerParam0)
 
 		if params.FiscalbaseEmissionPoint != nil {
-			var headerParam3 string
+			var headerParam1 string
 
-			headerParam3, err = runtime.StyleParamWithOptions("simple", false, "Fiscalbase-Emission-Point", *params.FiscalbaseEmissionPoint, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Fiscalbase-Emission-Point", *params.FiscalbaseEmissionPoint, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("Fiscalbase-Emission-Point", headerParam3)
+			req.Header.Set("Fiscalbase-Emission-Point", headerParam1)
 		}
 
 	}
@@ -49641,12 +49006,12 @@ func NewEcResubmitDebitNoteRequestWithBody(server string, id ID, params *EcResub
 
 		var headerParam0 string
 
-		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 		if err != nil {
 			return nil, err
 		}
 
-		req.Header.Set("idempotency-key", headerParam0)
+		req.Header.Set("Idempotency-Key", headerParam0)
 
 	}
 
@@ -49721,44 +49086,22 @@ func NewEcCreateDeliveryNoteRequestWithBody(server string, params *EcCreateDeliv
 
 		var headerParam0 string
 
-		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 		if err != nil {
 			return nil, err
 		}
 
-		req.Header.Set("idempotency-key", headerParam0)
-
-		if params.FiscalbaseDraft != nil {
-			var headerParam1 string
-
-			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "fiscalbase-draft", *params.FiscalbaseDraft, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("fiscalbase-draft", headerParam1)
-		}
-
-		if params.FiscalbaseCashShift != nil {
-			var headerParam2 string
-
-			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "fiscalbase-cash-shift", *params.FiscalbaseCashShift, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("fiscalbase-cash-shift", headerParam2)
-		}
+		req.Header.Set("Idempotency-Key", headerParam0)
 
 		if params.FiscalbaseEmissionPoint != nil {
-			var headerParam3 string
+			var headerParam1 string
 
-			headerParam3, err = runtime.StyleParamWithOptions("simple", false, "Fiscalbase-Emission-Point", *params.FiscalbaseEmissionPoint, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Fiscalbase-Emission-Point", *params.FiscalbaseEmissionPoint, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("Fiscalbase-Emission-Point", headerParam3)
+			req.Header.Set("Fiscalbase-Emission-Point", headerParam1)
 		}
 
 	}
@@ -49869,12 +49212,12 @@ func NewEcResubmitDeliveryNoteRequestWithBody(server string, id ID, params *EcRe
 
 		var headerParam0 string
 
-		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 		if err != nil {
 			return nil, err
 		}
 
-		req.Header.Set("idempotency-key", headerParam0)
+		req.Header.Set("Idempotency-Key", headerParam0)
 
 	}
 
@@ -50258,12 +49601,12 @@ func NewEcAnnulDocumentRequestWithBody(server string, id ID, params *EcAnnulDocu
 		if params.IdempotencyKey != nil {
 			var headerParam0 string
 
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("idempotency-key", headerParam0)
+			req.Header.Set("Idempotency-Key", headerParam0)
 		}
 
 	}
@@ -50441,12 +49784,12 @@ func NewEcApplyWithholdingRequestWithBody(server string, id ID, params *EcApplyW
 		if params.IdempotencyKey != nil {
 			var headerParam0 string
 
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("idempotency-key", headerParam0)
+			req.Header.Set("Idempotency-Key", headerParam0)
 		}
 
 	}
@@ -50664,12 +50007,12 @@ func NewEcRecordCollectionRequestWithBody(server string, id ID, params *EcRecord
 
 		var headerParam0 string
 
-		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 		if err != nil {
 			return nil, err
 		}
 
-		req.Header.Set("idempotency-key", headerParam0)
+		req.Header.Set("Idempotency-Key", headerParam0)
 
 	}
 
@@ -50732,12 +50075,12 @@ func NewEcVoidCollectionRequestWithBody(server string, id ID, collectionID strin
 		if params.IdempotencyKey != nil {
 			var headerParam0 string
 
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("idempotency-key", headerParam0)
+			req.Header.Set("Idempotency-Key", headerParam0)
 		}
 
 	}
@@ -50794,12 +50137,12 @@ func NewEcEmailDocumentRequestWithBody(server string, id ID, params *EcEmailDocu
 		if params.IdempotencyKey != nil {
 			var headerParam0 string
 
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("idempotency-key", headerParam0)
+			req.Header.Set("Idempotency-Key", headerParam0)
 		}
 
 	}
@@ -50877,12 +50220,12 @@ func NewEcRefreshDocumentStatusRequest(server string, id ID, params *EcRefreshDo
 		if params.IdempotencyKey != nil {
 			var headerParam0 string
 
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("idempotency-key", headerParam0)
+			req.Header.Set("Idempotency-Key", headerParam0)
 		}
 
 	}
@@ -50925,12 +50268,12 @@ func NewEcRenumberDocumentRequest(server string, id ID, params *EcRenumberDocume
 
 		var headerParam0 string
 
-		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 		if err != nil {
 			return nil, err
 		}
 
-		req.Header.Set("idempotency-key", headerParam0)
+		req.Header.Set("Idempotency-Key", headerParam0)
 
 	}
 
@@ -51369,12 +50712,12 @@ func NewEcCreateDraftRequestWithBody(server string, params *EcCreateDraftParams,
 		if params.IdempotencyKey != nil {
 			var headerParam0 string
 
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("idempotency-key", headerParam0)
+			req.Header.Set("Idempotency-Key", headerParam0)
 		}
 
 	}
@@ -51586,33 +50929,22 @@ func NewEcIssueDraftRequest(server string, id ID, params *EcIssueDraftParams) (*
 
 		var headerParam0 string
 
-		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 		if err != nil {
 			return nil, err
 		}
 
-		req.Header.Set("idempotency-key", headerParam0)
-
-		if params.FiscalbaseCashShift != nil {
-			var headerParam1 string
-
-			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "fiscalbase-cash-shift", *params.FiscalbaseCashShift, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("fiscalbase-cash-shift", headerParam1)
-		}
+		req.Header.Set("Idempotency-Key", headerParam0)
 
 		if params.FiscalbaseEmissionPoint != nil {
-			var headerParam2 string
+			var headerParam1 string
 
-			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "Fiscalbase-Emission-Point", *params.FiscalbaseEmissionPoint, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Fiscalbase-Emission-Point", *params.FiscalbaseEmissionPoint, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("Fiscalbase-Emission-Point", headerParam2)
+			req.Header.Set("Fiscalbase-Emission-Point", headerParam1)
 		}
 
 	}
@@ -52120,12 +51452,12 @@ func NewEcCreateImportRequestWithBody(server string, params *EcCreateImportParam
 		if params.IdempotencyKey != nil {
 			var headerParam0 string
 
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("idempotency-key", headerParam0)
+			req.Header.Set("Idempotency-Key", headerParam0)
 		}
 
 	}
@@ -52203,12 +51535,12 @@ func NewEcCancelImportRequest(server string, id ID, params *EcCancelImportParams
 		if params.IdempotencyKey != nil {
 			var headerParam0 string
 
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("idempotency-key", headerParam0)
+			req.Header.Set("Idempotency-Key", headerParam0)
 		}
 
 	}
@@ -52429,44 +51761,22 @@ func NewEcCreateInvoiceRequestWithBody(server string, params *EcCreateInvoicePar
 
 		var headerParam0 string
 
-		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 		if err != nil {
 			return nil, err
 		}
 
-		req.Header.Set("idempotency-key", headerParam0)
-
-		if params.FiscalbaseDraft != nil {
-			var headerParam1 string
-
-			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "fiscalbase-draft", *params.FiscalbaseDraft, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("fiscalbase-draft", headerParam1)
-		}
-
-		if params.FiscalbaseCashShift != nil {
-			var headerParam2 string
-
-			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "fiscalbase-cash-shift", *params.FiscalbaseCashShift, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("fiscalbase-cash-shift", headerParam2)
-		}
+		req.Header.Set("Idempotency-Key", headerParam0)
 
 		if params.FiscalbaseEmissionPoint != nil {
-			var headerParam3 string
+			var headerParam1 string
 
-			headerParam3, err = runtime.StyleParamWithOptions("simple", false, "Fiscalbase-Emission-Point", *params.FiscalbaseEmissionPoint, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Fiscalbase-Emission-Point", *params.FiscalbaseEmissionPoint, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("Fiscalbase-Emission-Point", headerParam3)
+			req.Header.Set("Fiscalbase-Emission-Point", headerParam1)
 		}
 
 	}
@@ -52577,332 +51887,14 @@ func NewEcResubmitInvoiceRequestWithBody(server string, id ID, params *EcResubmi
 
 		var headerParam0 string
 
-		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 		if err != nil {
 			return nil, err
 		}
 
-		req.Header.Set("idempotency-key", headerParam0)
+		req.Header.Set("Idempotency-Key", headerParam0)
 
 	}
-
-	return req, nil
-}
-
-// NewEcGetInvoiceReturnableRequest constructs an http.Request for the EcGetInvoiceReturnable method
-func NewEcGetInvoiceReturnableRequest(server string, id ID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/v1/ec/invoices/" + pathParam0 + "/returnable"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewEcListProductCategoriesRequest constructs an http.Request for the EcListProductCategories method
-func NewEcListProductCategoriesRequest(server string, params *EcListProductCategoriesParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/v1/ec/product-categories"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Limit != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Cursor != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.CreatedAtGte != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_at[gte]", *params.CreatedAtGte, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.CreatedAtLte != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_at[lte]", *params.CreatedAtLte, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.UpdatedAtGte != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "updated_at[gte]", *params.UpdatedAtGte, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.UpdatedAtLte != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "updated_at[lte]", *params.UpdatedAtLte, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewEcCreateProductCategoryRequest calls the generic EcCreateProductCategory builder with application/json body
-func NewEcCreateProductCategoryRequest(server string, params *EcCreateProductCategoryParams, body EcCreateProductCategoryJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewEcCreateProductCategoryRequestWithBody(server, params, "application/json", bodyReader)
-}
-
-// NewEcCreateProductCategoryRequestWithBody constructs an http.Request for the EcCreateProductCategory method, with any body, and a specified content type
-func NewEcCreateProductCategoryRequestWithBody(server string, params *EcCreateProductCategoryParams, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/v1/ec/product-categories"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	if params != nil {
-
-		if params.IdempotencyKey != nil {
-			var headerParam0 string
-
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("idempotency-key", headerParam0)
-		}
-
-	}
-
-	return req, nil
-}
-
-// NewEcDeleteProductCategoryRequest constructs an http.Request for the EcDeleteProductCategory method
-func NewEcDeleteProductCategoryRequest(server string, id ID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/v1/ec/product-categories/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewEcGetProductCategoryRequest constructs an http.Request for the EcGetProductCategory method
-func NewEcGetProductCategoryRequest(server string, id ID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/v1/ec/product-categories/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewEcUpdateProductCategoryRequest calls the generic EcUpdateProductCategory builder with application/json body
-func NewEcUpdateProductCategoryRequest(server string, id ID, body EcUpdateProductCategoryJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewEcUpdateProductCategoryRequestWithBody(server, id, "application/json", bodyReader)
-}
-
-// NewEcUpdateProductCategoryRequestWithBody constructs an http.Request for the EcUpdateProductCategory method, with any body, and a specified content type
-func NewEcUpdateProductCategoryRequestWithBody(server string, id ID, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/v1/ec/product-categories/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -52971,18 +51963,6 @@ func NewEcListProductsRequest(server string, params *EcListProductsParams) (*htt
 
 		}
 
-		if params.CategoryID != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "category_id", *params.CategoryID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
 		if params.Barcode != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "barcode", *params.Barcode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -52998,18 +51978,6 @@ func NewEcListProductsRequest(server string, params *EcListProductsParams) (*htt
 		if params.Favorite != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "favorite", *params.Favorite, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Fallback != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "fallback", *params.Fallback, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -53135,12 +52103,12 @@ func NewEcCreateProductRequestWithBody(server string, params *EcCreateProductPar
 		if params.IdempotencyKey != nil {
 			var headerParam0 string
 
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("idempotency-key", headerParam0)
+			req.Header.Set("Idempotency-Key", headerParam0)
 		}
 
 	}
@@ -53297,44 +52265,22 @@ func NewEcCreatePurchaseSettlementRequestWithBody(server string, params *EcCreat
 
 		var headerParam0 string
 
-		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 		if err != nil {
 			return nil, err
 		}
 
-		req.Header.Set("idempotency-key", headerParam0)
-
-		if params.FiscalbaseDraft != nil {
-			var headerParam1 string
-
-			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "fiscalbase-draft", *params.FiscalbaseDraft, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("fiscalbase-draft", headerParam1)
-		}
-
-		if params.FiscalbaseCashShift != nil {
-			var headerParam2 string
-
-			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "fiscalbase-cash-shift", *params.FiscalbaseCashShift, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("fiscalbase-cash-shift", headerParam2)
-		}
+		req.Header.Set("Idempotency-Key", headerParam0)
 
 		if params.FiscalbaseEmissionPoint != nil {
-			var headerParam3 string
+			var headerParam1 string
 
-			headerParam3, err = runtime.StyleParamWithOptions("simple", false, "Fiscalbase-Emission-Point", *params.FiscalbaseEmissionPoint, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Fiscalbase-Emission-Point", *params.FiscalbaseEmissionPoint, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("Fiscalbase-Emission-Point", headerParam3)
+			req.Header.Set("Fiscalbase-Emission-Point", headerParam1)
 		}
 
 	}
@@ -53445,61 +52391,14 @@ func NewEcResubmitPurchaseSettlementRequestWithBody(server string, id ID, params
 
 		var headerParam0 string
 
-		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 		if err != nil {
 			return nil, err
 		}
 
-		req.Header.Set("idempotency-key", headerParam0)
+		req.Header.Set("Idempotency-Key", headerParam0)
 
 	}
-
-	return req, nil
-}
-
-// NewEcSetSettlementTaxSupportRequest calls the generic EcSetSettlementTaxSupport builder with application/json body
-func NewEcSetSettlementTaxSupportRequest(server string, id ID, body EcSetSettlementTaxSupportJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewEcSetSettlementTaxSupportRequestWithBody(server, id, "application/json", bodyReader)
-}
-
-// NewEcSetSettlementTaxSupportRequestWithBody constructs an http.Request for the EcSetSettlementTaxSupport method, with any body, and a specified content type
-func NewEcSetSettlementTaxSupportRequestWithBody(server string, id ID, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/v1/ec/purchase-settlements/" + pathParam0 + "/tax-support"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -53708,12 +52607,12 @@ func NewEcCreateQuoteRequestWithBody(server string, params *EcCreateQuoteParams,
 		if params.IdempotencyKey != nil {
 			var headerParam0 string
 
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("idempotency-key", headerParam0)
+			req.Header.Set("Idempotency-Key", headerParam0)
 		}
 
 	}
@@ -53872,12 +52771,12 @@ func NewEcAcceptQuoteRequest(server string, id ID, params *EcAcceptQuoteParams) 
 		if params.IdempotencyKey != nil {
 			var headerParam0 string
 
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("idempotency-key", headerParam0)
+			req.Header.Set("Idempotency-Key", headerParam0)
 		}
 
 	}
@@ -53933,82 +52832,22 @@ func NewEcConvertQuoteRequestWithBody(server string, id ID, params *EcConvertQuo
 
 		var headerParam0 string
 
-		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 		if err != nil {
 			return nil, err
 		}
 
-		req.Header.Set("idempotency-key", headerParam0)
-
-		if params.FiscalbaseCashShift != nil {
-			var headerParam1 string
-
-			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "fiscalbase-cash-shift", *params.FiscalbaseCashShift, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("fiscalbase-cash-shift", headerParam1)
-		}
+		req.Header.Set("Idempotency-Key", headerParam0)
 
 		if params.FiscalbaseEmissionPoint != nil {
-			var headerParam2 string
+			var headerParam1 string
 
-			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "Fiscalbase-Emission-Point", *params.FiscalbaseEmissionPoint, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Fiscalbase-Emission-Point", *params.FiscalbaseEmissionPoint, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("Fiscalbase-Emission-Point", headerParam2)
-		}
-
-	}
-
-	return req, nil
-}
-
-// NewEcDuplicateQuoteRequest constructs an http.Request for the EcDuplicateQuote method
-func NewEcDuplicateQuoteRequest(server string, id ID, params *EcDuplicateQuoteParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/v1/ec/quotes/" + pathParam0 + "/duplicate"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-
-		if params.IdempotencyKey != nil {
-			var headerParam0 string
-
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("idempotency-key", headerParam0)
+			req.Header.Set("Fiscalbase-Emission-Point", headerParam1)
 		}
 
 	}
@@ -54099,12 +52938,12 @@ func NewEcSendQuoteRequestWithBody(server string, id ID, params *EcSendQuotePara
 		if params.IdempotencyKey != nil {
 			var headerParam0 string
 
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("idempotency-key", headerParam0)
+			req.Header.Set("Idempotency-Key", headerParam0)
 		}
 
 	}
@@ -54415,6 +53254,40 @@ func NewEcUpdateReceivedDocumentRequestWithBody(server string, id ID, contentTyp
 	return req, nil
 }
 
+// NewEcDownloadReceivedDocumentPDFRequest constructs an http.Request for the EcDownloadReceivedDocumentPDF method
+func NewEcDownloadReceivedDocumentPDFRequest(server string, id ID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/ec/received-documents/" + pathParam0 + "/pdf"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewEcDownloadReceivedDocumentXMLRequest constructs an http.Request for the EcDownloadReceivedDocumentXML method
 func NewEcDownloadReceivedDocumentXMLRequest(server string, id ID) (*http.Request, error) {
 	var err error
@@ -54665,12 +53538,12 @@ func NewEcCreateSeriesRequestWithBody(server string, params *EcCreateSeriesParam
 		if params.IdempotencyKey != nil {
 			var headerParam0 string
 
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("idempotency-key", headerParam0)
+			req.Header.Set("Idempotency-Key", headerParam0)
 		}
 
 	}
@@ -54880,6 +53753,67 @@ func NewEcListSeriesGapsRequest(server string, id ID, params *EcListSeriesGapsPa
 	return req, nil
 }
 
+// NewEcGetSRIInvoiceRequest constructs an http.Request for the EcGetSRIInvoice method
+func NewEcGetSRIInvoiceRequest(server string, accessKey string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "access_key", accessKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/ec/sri/invoices/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEcGetSRIStatusRequest constructs an http.Request for the EcGetSRIStatus method
+func NewEcGetSRIStatusRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/ec/sri/status"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewEcListSRISyncRunsRequest constructs an http.Request for the EcListSRISyncRuns method
 func NewEcListSRISyncRunsRequest(server string, params *EcListSRISyncRunsParams) (*http.Request, error) {
 	var err error
@@ -54889,7 +53823,7 @@ func NewEcListSRISyncRunsRequest(server string, params *EcListSRISyncRunsParams)
 		return nil, err
 	}
 
-	operationPath := "/v1/ec/sri-sync"
+	operationPath := "/v1/ec/sri/sync-runs"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -55014,7 +53948,7 @@ func NewEcCreateSRISyncRequestWithBody(server string, params *EcCreateSRISyncPar
 		return nil, err
 	}
 
-	operationPath := "/v1/ec/sri-sync"
+	operationPath := "/v1/ec/sri/sync-runs"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -55036,12 +53970,12 @@ func NewEcCreateSRISyncRequestWithBody(server string, params *EcCreateSRISyncPar
 		if params.IdempotencyKey != nil {
 			var headerParam0 string
 
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("idempotency-key", headerParam0)
+			req.Header.Set("Idempotency-Key", headerParam0)
 		}
 
 	}
@@ -55065,68 +53999,7 @@ func NewEcGetSRISyncRunRequest(server string, id ID) (*http.Request, error) {
 		return nil, err
 	}
 
-	operationPath := "/v1/ec/sri-sync/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewEcGetSRIInvoiceRequest constructs an http.Request for the EcGetSRIInvoice method
-func NewEcGetSRIInvoiceRequest(server string, accessKey string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "access_key", accessKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/v1/ec/sri/invoices/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewEcGetSRIStatusRequest constructs an http.Request for the EcGetSRIStatus method
-func NewEcGetSRIStatusRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/v1/ec/sri/status"
+	operationPath := "/v1/ec/sri/sync-runs/" + pathParam0
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -55185,12 +54058,12 @@ func NewEcCreateStockAdjustmentRequestWithBody(server string, params *EcCreateSt
 
 		var headerParam0 string
 
-		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 		if err != nil {
 			return nil, err
 		}
 
-		req.Header.Set("idempotency-key", headerParam0)
+		req.Header.Set("Idempotency-Key", headerParam0)
 
 	}
 
@@ -55238,12 +54111,12 @@ func NewEcCreateStockCountRequestWithBody(server string, params *EcCreateStockCo
 
 		var headerParam0 string
 
-		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 		if err != nil {
 			return nil, err
 		}
 
-		req.Header.Set("idempotency-key", headerParam0)
+		req.Header.Set("Idempotency-Key", headerParam0)
 
 	}
 
@@ -55746,44 +54619,22 @@ func NewEcCreateWithholdingRequestWithBody(server string, params *EcCreateWithho
 
 		var headerParam0 string
 
-		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 		if err != nil {
 			return nil, err
 		}
 
-		req.Header.Set("idempotency-key", headerParam0)
-
-		if params.FiscalbaseDraft != nil {
-			var headerParam1 string
-
-			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "fiscalbase-draft", *params.FiscalbaseDraft, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("fiscalbase-draft", headerParam1)
-		}
-
-		if params.FiscalbaseCashShift != nil {
-			var headerParam2 string
-
-			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "fiscalbase-cash-shift", *params.FiscalbaseCashShift, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("fiscalbase-cash-shift", headerParam2)
-		}
+		req.Header.Set("Idempotency-Key", headerParam0)
 
 		if params.FiscalbaseEmissionPoint != nil {
-			var headerParam3 string
+			var headerParam1 string
 
-			headerParam3, err = runtime.StyleParamWithOptions("simple", false, "Fiscalbase-Emission-Point", *params.FiscalbaseEmissionPoint, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Fiscalbase-Emission-Point", *params.FiscalbaseEmissionPoint, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("Fiscalbase-Emission-Point", headerParam3)
+			req.Header.Set("Fiscalbase-Emission-Point", headerParam1)
 		}
 
 	}
@@ -55894,12 +54745,12 @@ func NewEcResubmitWithholdingRequestWithBody(server string, id ID, params *EcRes
 
 		var headerParam0 string
 
-		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 		if err != nil {
 			return nil, err
 		}
 
-		req.Header.Set("idempotency-key", headerParam0)
+		req.Header.Set("Idempotency-Key", headerParam0)
 
 	}
 
@@ -55974,12 +54825,12 @@ func NewStreamEventsRequest(server string, params *StreamEventsParams) (*http.Re
 		if params.LastEventID != nil {
 			var headerParam0 string
 
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "last-event-id", *params.LastEventID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Last-Event-ID", *params.LastEventID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("last-event-id", headerParam0)
+			req.Header.Set("Last-Event-ID", headerParam0)
 		}
 
 	}
@@ -56231,12 +55082,12 @@ func NewCreateWebhookEndpointRequestWithBody(server string, params *CreateWebhoo
 		if params.IdempotencyKey != nil {
 			var headerParam0 string
 
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("idempotency-key", headerParam0)
+			req.Header.Set("Idempotency-Key", headerParam0)
 		}
 
 	}
@@ -56600,12 +55451,12 @@ func NewResendWebhookDeliveryRequest(server string, id ID, deliveryID DeliveryID
 		if params.IdempotencyKey != nil {
 			var headerParam0 string
 
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("idempotency-key", headerParam0)
+			req.Header.Set("Idempotency-Key", headerParam0)
 		}
 
 	}
@@ -56662,12 +55513,12 @@ func NewReplayWebhookEndpointRequestWithBody(server string, id ID, params *Repla
 		if params.IdempotencyKey != nil {
 			var headerParam0 string
 
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("idempotency-key", headerParam0)
+			req.Header.Set("Idempotency-Key", headerParam0)
 		}
 
 	}
@@ -56724,12 +55575,12 @@ func NewRotateWebhookSecretRequestWithBody(server string, id ID, params *RotateW
 		if params.IdempotencyKey != nil {
 			var headerParam0 string
 
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "idempotency-key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("idempotency-key", headerParam0)
+			req.Header.Set("Idempotency-Key", headerParam0)
 		}
 
 	}
@@ -56798,33 +55649,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /v1/ec/ats/{period}/file (the `EcDownloadAts` operationId).
 	EcDownloadAtsWithResponse(ctx context.Context, period Period, reqEditors ...RequestEditorFn) (*EcDownloadAtsResponse, error)
-
-	// EcGetBusinessWithResponse Get a business
-	//
-	// The business with its `kind` and its current certificate, if it has one. Its `issuing` says whether it issues in `live` now and, when it doesn't, what it lacks.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /v1/ec/businesses/{id} (the `EcGetBusiness` operationId).
-	EcGetBusinessWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetBusinessResponse, error)
-
-	// EcUpdateBusinessWithBodyWithResponse Update a business
-	//
-	// What the business's documents print: its trade name, its head office's address and contact, the address replies go to, the footer and its resolutions. Only the fields you send change. The legal name, the regime and whether it keeps accounting come from the SRI registry and cannot be edited (`422`). Documents already issued keep the data they were signed with.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PATCH /v1/ec/businesses/{id} (the `EcUpdateBusiness` operationId).
-	EcUpdateBusinessWithBodyWithResponse(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcUpdateBusinessResponse, error)
-
-	// EcUpdateBusinessWithResponse Update a business
-	//
-	// What the business's documents print: its trade name, its head office's address and contact, the address replies go to, the footer and its resolutions. Only the fields you send change. The legal name, the regime and whether it keeps accounting come from the SRI registry and cannot be edited (`422`). Documents already issued keep the data they were signed with.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PATCH /v1/ec/businesses/{id} (the `EcUpdateBusiness` operationId).
-	EcUpdateBusinessWithResponse(ctx context.Context, id ID, body EcUpdateBusinessJSONRequestBody, reqEditors ...RequestEditorFn) (*EcUpdateBusinessResponse, error)
 
 	// EcListCatalogEntriesWithResponse List an SRI table
 	//
@@ -56900,9 +55724,9 @@ type ClientWithResponsesInterface interface {
 
 	// EcCreateCreditNoteWithBodyWithResponse Issue credit note
 	//
-	// A credit note ("nota de crédito") cancels or reduces an authorized invoice: a return, a discount granted afterwards, a corrected price. Name the invoice in `modified_document`: by `document_id` when it was issued in Fiscalbase, and then the `buyer` may be left out and each line given as the invoice line's `code` with the `quantity` credited; or by `number` and `issue_date` for one issued elsewhere, with the `buyer` and the `lines` in full. Say why in `reason`. Its total can't exceed the invoice's `credit_balance`, and an invoice issued to `consumidor_final` takes no credit note.
+	// A credit note ("nota de crédito") cancels or reduces an authorized invoice. Reference it in `modified_document` (`document_id` if issued here, letting you omit `buyer` and send line `code` and `quantity`; otherwise `number`, `issue_date`, `buyer` and full `lines`) and state `reason`. Total cannot exceed `credit_balance`, and `consumidor_final` invoices take no credit note.
 	//
-	// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/credit-notes/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+	// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/credit-notes/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -56911,9 +55735,9 @@ type ClientWithResponsesInterface interface {
 
 	// EcCreateCreditNoteWithResponse Issue credit note
 	//
-	// A credit note ("nota de crédito") cancels or reduces an authorized invoice: a return, a discount granted afterwards, a corrected price. Name the invoice in `modified_document`: by `document_id` when it was issued in Fiscalbase, and then the `buyer` may be left out and each line given as the invoice line's `code` with the `quantity` credited; or by `number` and `issue_date` for one issued elsewhere, with the `buyer` and the `lines` in full. Say why in `reason`. Its total can't exceed the invoice's `credit_balance`, and an invoice issued to `consumidor_final` takes no credit note.
+	// A credit note ("nota de crédito") cancels or reduces an authorized invoice. Reference it in `modified_document` (`document_id` if issued here, letting you omit `buyer` and send line `code` and `quantity`; otherwise `number`, `issue_date`, `buyer` and full `lines`) and state `reason`. Total cannot exceed `credit_balance`, and `consumidor_final` invoices take no credit note.
 	//
-	// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/credit-notes/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+	// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/credit-notes/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -56958,9 +55782,9 @@ type ClientWithResponsesInterface interface {
 
 	// EcCreateDebitNoteWithBodyWithResponse Issue debit note
 	//
-	// A debit note ("nota de débito") adds charges to an authorized invoice, such as late payment interest or expenses. Name the invoice in `modified_document` (by `document_id` when it was issued in Fiscalbase, otherwise by `number` and `issue_date`), and give the `buyer`, the `reasons` (each what is charged, its amount and its taxes) and the `payments`.
+	// A debit note ("nota de débito") adds charges (interest, expenses) to an authorized invoice. Reference it in `modified_document` (`document_id` if issued here, otherwise `number` and `issue_date`), and send `buyer`, `reasons` (each with description, amount and taxes) and `payments`.
 	//
-	// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/debit-notes/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+	// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/debit-notes/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -56969,9 +55793,9 @@ type ClientWithResponsesInterface interface {
 
 	// EcCreateDebitNoteWithResponse Issue debit note
 	//
-	// A debit note ("nota de débito") adds charges to an authorized invoice, such as late payment interest or expenses. Name the invoice in `modified_document` (by `document_id` when it was issued in Fiscalbase, otherwise by `number` and `issue_date`), and give the `buyer`, the `reasons` (each what is charged, its amount and its taxes) and the `payments`.
+	// A debit note ("nota de débito") adds charges (interest, expenses) to an authorized invoice. Reference it in `modified_document` (`document_id` if issued here, otherwise `number` and `issue_date`), and send `buyer`, `reasons` (each with description, amount and taxes) and `payments`.
 	//
-	// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/debit-notes/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+	// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/debit-notes/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -57016,9 +55840,9 @@ type ClientWithResponsesInterface interface {
 
 	// EcCreateDeliveryNoteWithBodyWithResponse Issue delivery note
 	//
-	// A delivery note ("guía de remisión") supports moving goods: it has no amounts. Give where the goods leave from (`origin_address`), the `carrier` and its vehicle `plate`, when the transport starts and ends (`transport_start` not before today), and the `recipients`, each with its address, why the goods move (`reason`), its `items` and, for a sale, the invoice behind it in `support_document`.
+	// A delivery note ("guía de remisión") supports moving goods and carries no amounts. Send `origin_address`, `carrier`, vehicle `plate`, transport dates (`transport_start` not before today) and `recipients`, each with address, `reason`, `items` and (for sales) the underlying invoice in `support_document`.
 	//
-	// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/delivery-notes/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+	// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/delivery-notes/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -57027,9 +55851,9 @@ type ClientWithResponsesInterface interface {
 
 	// EcCreateDeliveryNoteWithResponse Issue delivery note
 	//
-	// A delivery note ("guía de remisión") supports moving goods: it has no amounts. Give where the goods leave from (`origin_address`), the `carrier` and its vehicle `plate`, when the transport starts and ends (`transport_start` not before today), and the `recipients`, each with its address, why the goods move (`reason`), its `items` and, for a sale, the invoice behind it in `support_document`.
+	// A delivery note ("guía de remisión") supports moving goods and carries no amounts. Send `origin_address`, `carrier`, vehicle `plate`, transport dates (`transport_start` not before today) and `recipients`, each with address, `reason`, `items` and (for sales) the underlying invoice in `support_document`.
 	//
-	// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/delivery-notes/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+	// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/delivery-notes/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -57236,7 +56060,7 @@ type ClientWithResponsesInterface interface {
 
 	// EcPrintDocumentTicketWithResponse Print a document as a shop receipt
 	//
-	// The document as a shop's receipt, for a thermal printer: everything the PDF prints, with its labels and in its order, laid out for a roll of the `width` and `columns` asked. Each line's price is before IVA, the access key prints as the digits of its number of authorization, and there is no barcode. It answers as soon as the document is numbered, without waiting for the SRI, and the SRI's time then prints once it has authorized it. A document the SRI returned or did not authorize is `409 document_not_authorized`. Two things the tax law sets are kept: a purchase settlement prints two copies, for the supplier to sign, and a Sandbox document says it has no tax validity while a live one does not. `text` is the receipt a console shows, `escpos` the bytes a thermal printer takes (code page 850, one cut per copy), and `pdf` the roll itself, for a browser's print dialog.
+	// Thermal shop receipt for the document, laid out for the requested `width` and `columns` with pre-IVA line prices, the access key as authorization number and no barcode. Available as soon as the document is numbered; SRI authorization time appears once authorized (`409 document_not_authorized` if returned or not authorized). Purchase settlements print two copies; Sandbox receipts state they have no tax validity. Formats: `text` (plain receipt), `escpos` (CP850 thermal printer bytes with cut) and `pdf` (printable roll).
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -57380,7 +56204,7 @@ type ClientWithResponsesInterface interface {
 
 	// EcCreateImportWithBodyWithResponse Import documents
 	//
-	// Upload your key's business's authorized documents as `multipart/form-data`, or as JSON with each file in base64 for a client that can't send a form: XML, ZIP or the SRI's key listings, issued and received alike. What the business issued (its history from a previous system) becomes its documents, its numbering moving past them; what another RUC issued to it goes to its received documents (`received`), in `live`, checked against the issuer's signature and the SRI, or in `sandbox`, where any well-formed XML addressed to the business is kept unchecked, as `unconfirmed` and with no tax validity. They are stored and queued: it answers `201` with the import in `queued`. Retrieve it or wait for the `import.completed` event. The same files while their import is still running return that import with `200`, and a repeated `Idempotency-Key` answers the first response again.
+	// Uploads authorized documents as `multipart/form-data` or base64 JSON: XML, ZIP or SRI key listings, issued and received together. Documents issued by your business become imported history and advance numbering; those issued to it become received documents (verified against signature and SRI in `live`; kept `unconfirmed` in `sandbox`). Answers `201` with status `queued`; poll or wait for `import.completed`. Uploading the same files while running returns `200` with the active import; reusing `Idempotency-Key` replays the first response.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -57389,7 +56213,7 @@ type ClientWithResponsesInterface interface {
 
 	// EcCreateImportWithResponse Import documents
 	//
-	// Upload your key's business's authorized documents as `multipart/form-data`, or as JSON with each file in base64 for a client that can't send a form: XML, ZIP or the SRI's key listings, issued and received alike. What the business issued (its history from a previous system) becomes its documents, its numbering moving past them; what another RUC issued to it goes to its received documents (`received`), in `live`, checked against the issuer's signature and the SRI, or in `sandbox`, where any well-formed XML addressed to the business is kept unchecked, as `unconfirmed` and with no tax validity. They are stored and queued: it answers `201` with the import in `queued`. Retrieve it or wait for the `import.completed` event. The same files while their import is still running return that import with `200`, and a repeated `Idempotency-Key` answers the first response again.
+	// Uploads authorized documents as `multipart/form-data` or base64 JSON: XML, ZIP or SRI key listings, issued and received together. Documents issued by your business become imported history and advance numbering; those issued to it become received documents (verified against signature and SRI in `live`; kept `unconfirmed` in `sandbox`). Answers `201` with status `queued`; poll or wait for `import.completed`. Uploading the same files while running returns `200` with the active import; reusing `Idempotency-Key` replays the first response.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -57425,9 +56249,9 @@ type ClientWithResponsesInterface interface {
 
 	// EcCreateInvoiceWithBodyWithResponse Issue invoice
 	//
-	// An invoice ("factura") records a sale. Its body needs the `buyer` (identified by `ruc`, `cedula`, `pasaporte` or `exterior`, or `consumidor_final` for a sale of at most USD 50), the `lines`, each with its taxes (one `iva`, and an `ice` or `irbpnr` where they apply), and the `payments`, which add up to the total (a single payment may leave out its amount). Fiscalbase computes every total from the lines. Look up codes with `GET /v1/ec/catalogs/{table}` (`payment_methods`, `iva_rates`, `ice`). To cancel or reduce an invoice later, issue a credit note; to add charges, a debit note.
+	// An invoice ("factura") records a sale. Send `buyer` (`ruc`, `cedula`, `pasaporte`, `exterior`, or `consumidor_final` up to USD 50), `lines` (each with one `iva`, plus `ice` or `irbpnr` when applicable) and `payments` matching the total (a single payment may omit `amount`). Fiscalbase computes totals. Look up codes at `GET /v1/ec/catalogs/{table}`. Adjust later with credit or debit notes.
 	//
-	// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/invoices/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+	// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/invoices/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -57436,9 +56260,9 @@ type ClientWithResponsesInterface interface {
 
 	// EcCreateInvoiceWithResponse Issue invoice
 	//
-	// An invoice ("factura") records a sale. Its body needs the `buyer` (identified by `ruc`, `cedula`, `pasaporte` or `exterior`, or `consumidor_final` for a sale of at most USD 50), the `lines`, each with its taxes (one `iva`, and an `ice` or `irbpnr` where they apply), and the `payments`, which add up to the total (a single payment may leave out its amount). Fiscalbase computes every total from the lines. Look up codes with `GET /v1/ec/catalogs/{table}` (`payment_methods`, `iva_rates`, `ice`). To cancel or reduce an invoice later, issue a credit note; to add charges, a debit note.
+	// An invoice ("factura") records a sale. Send `buyer` (`ruc`, `cedula`, `pasaporte`, `exterior`, or `consumidor_final` up to USD 50), `lines` (each with one `iva`, plus `ice` or `irbpnr` when applicable) and `payments` matching the total (a single payment may omit `amount`). Fiscalbase computes totals. Look up codes at `GET /v1/ec/catalogs/{table}`. Adjust later with credit or debit notes.
 	//
-	// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/invoices/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+	// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/invoices/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -57480,78 +56304,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/ec/invoices/{id}/resubmit (the `EcResubmitInvoice` operationId).
 	EcResubmitInvoiceWithResponse(ctx context.Context, id ID, params *EcResubmitInvoiceParams, body EcResubmitInvoiceJSONRequestBody, reqEditors ...RequestEditorFn) (*EcResubmitInvoiceResponse, error)
-
-	// EcGetInvoiceReturnableWithResponse What can still be returned of an invoice
-	//
-	// Each line the invoice sold and how much of it the credit notes already took, from the invoice and the credit notes that stand against it: what a return screen steps through. A credit note that returns more of a line than is left is refused (`credited_quantity_exceeds_left`). A credit note line is a return of an invoice line when it has the same `code` (or, without one, the same description) at the same unit price. Only an authorized invoice can be credited.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /v1/ec/invoices/{id}/returnable (the `EcGetInvoiceReturnable` operationId).
-	EcGetInvoiceReturnableWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetInvoiceReturnableResponse, error)
-
-	// EcListProductCategoriesWithResponse List the product categories
-	//
-	// How your key's business groups what it sells in its environment, newest first. Sort by `position` to show them in the order the business chose.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /v1/ec/product-categories (the `EcListProductCategories` operationId).
-	EcListProductCategoriesWithResponse(ctx context.Context, params *EcListProductCategoriesParams, reqEditors ...RequestEditorFn) (*EcListProductCategoriesResponse, error)
-
-	// EcCreateProductCategoryWithBodyWithResponse Add a product category
-	//
-	// Adds a category to group the catalog's products under: a name, unique in your business, and its place among the others.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /v1/ec/product-categories (the `EcCreateProductCategory` operationId).
-	EcCreateProductCategoryWithBodyWithResponse(ctx context.Context, params *EcCreateProductCategoryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcCreateProductCategoryResponse, error)
-
-	// EcCreateProductCategoryWithResponse Add a product category
-	//
-	// Adds a category to group the catalog's products under: a name, unique in your business, and its place among the others.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /v1/ec/product-categories (the `EcCreateProductCategory` operationId).
-	EcCreateProductCategoryWithResponse(ctx context.Context, params *EcCreateProductCategoryParams, body EcCreateProductCategoryJSONRequestBody, reqEditors ...RequestEditorFn) (*EcCreateProductCategoryResponse, error)
-
-	// EcDeleteProductCategoryWithResponse Delete a product category
-	//
-	// Deletes a category no product names, archived ones included: move them to another category or clear their `category_id` first.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with DELETE /v1/ec/product-categories/{id} (the `EcDeleteProductCategory` operationId).
-	EcDeleteProductCategoryWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcDeleteProductCategoryResponse, error)
-
-	// EcGetProductCategoryWithResponse Retrieve a product category
-	//
-	// One category of the catalog by its id.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /v1/ec/product-categories/{id} (the `EcGetProductCategory` operationId).
-	EcGetProductCategoryWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetProductCategoryResponse, error)
-
-	// EcUpdateProductCategoryWithBodyWithResponse Change a product category
-	//
-	// Changes a category's name or its place among the others: only what you send.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PATCH /v1/ec/product-categories/{id} (the `EcUpdateProductCategory` operationId).
-	EcUpdateProductCategoryWithBodyWithResponse(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcUpdateProductCategoryResponse, error)
-
-	// EcUpdateProductCategoryWithResponse Change a product category
-	//
-	// Changes a category's name or its place among the others: only what you send.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PATCH /v1/ec/product-categories/{id} (the `EcUpdateProductCategory` operationId).
-	EcUpdateProductCategoryWithResponse(ctx context.Context, id ID, body EcUpdateProductCategoryJSONRequestBody, reqEditors ...RequestEditorFn) (*EcUpdateProductCategoryResponse, error)
 
 	// EcListProductsWithResponse List the products
 	//
@@ -57609,9 +56361,9 @@ type ClientWithResponsesInterface interface {
 
 	// EcCreatePurchaseSettlementWithBodyWithResponse Issue purchase settlement
 	//
-	// A purchase settlement ("liquidación de compra") is issued by the buyer when the seller can't invoice, such as a person without a RUC. Give the `supplier`, the `lines` (IVA is the only tax it takes) and the `payments`. Renta and IVA withheld from such a purchase go on a withholding receipt.
+	// A purchase settlement ("liquidación de compra") is issued by the buyer when a seller cannot invoice, such as a person without a RUC. Send `supplier`, `lines` (IVA only) and `payments`. Record renta and IVA withholdings on a separate withholding receipt.
 	//
-	// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/purchase-settlements/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+	// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/purchase-settlements/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -57620,9 +56372,9 @@ type ClientWithResponsesInterface interface {
 
 	// EcCreatePurchaseSettlementWithResponse Issue purchase settlement
 	//
-	// A purchase settlement ("liquidación de compra") is issued by the buyer when the seller can't invoice, such as a person without a RUC. Give the `supplier`, the `lines` (IVA is the only tax it takes) and the `payments`. Renta and IVA withheld from such a purchase go on a withholding receipt.
+	// A purchase settlement ("liquidación de compra") is issued by the buyer when a seller cannot invoice, such as a person without a RUC. Send `supplier`, `lines` (IVA only) and `payments`. Record renta and IVA withholdings on a separate withholding receipt.
 	//
-	// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/purchase-settlements/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+	// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/purchase-settlements/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -57664,24 +56416,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/ec/purchase-settlements/{id}/resubmit (the `EcResubmitPurchaseSettlement` operationId).
 	EcResubmitPurchaseSettlementWithResponse(ctx context.Context, id ID, params *EcResubmitPurchaseSettlementParams, body EcResubmitPurchaseSettlementJSONRequestBody, reqEditors ...RequestEditorFn) (*EcResubmitPurchaseSettlementResponse, error)
-
-	// EcSetSettlementTaxSupportWithBodyWithResponse Set a purchase settlement's tax support
-	//
-	// Classify an authorized purchase settlement for the ATS. Send null to use the associated withholding's tax support when available.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PUT /v1/ec/purchase-settlements/{id}/tax-support (the `EcSetSettlementTaxSupport` operationId).
-	EcSetSettlementTaxSupportWithBodyWithResponse(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcSetSettlementTaxSupportResponse, error)
-
-	// EcSetSettlementTaxSupportWithResponse Set a purchase settlement's tax support
-	//
-	// Classify an authorized purchase settlement for the ATS. Send null to use the associated withholding's tax support when available.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PUT /v1/ec/purchase-settlements/{id}/tax-support (the `EcSetSettlementTaxSupport` operationId).
-	EcSetSettlementTaxSupportWithResponse(ctx context.Context, id ID, body EcSetSettlementTaxSupportJSONRequestBody, reqEditors ...RequestEditorFn) (*EcSetSettlementTaxSupportResponse, error)
 
 	// EcListQuotesWithResponse List the quotes
 	//
@@ -57773,15 +56507,6 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/ec/quotes/{id}/convert (the `EcConvertQuote` operationId).
 	EcConvertQuoteWithResponse(ctx context.Context, id ID, params *EcConvertQuoteParams, body EcConvertQuoteJSONRequestBody, reqEditors ...RequestEditorFn) (*EcConvertQuoteResponse, error)
 
-	// EcDuplicateQuoteWithResponse Duplicate a quote
-	//
-	// A new `draft` with the same document and `metadata`, numbered next, dated today and valid as many days as the original was. Tells `quote.created`.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /v1/ec/quotes/{id}/duplicate (the `EcDuplicateQuote` operationId).
-	EcDuplicateQuoteWithResponse(ctx context.Context, id ID, params *EcDuplicateQuoteParams, reqEditors ...RequestEditorFn) (*EcDuplicateQuoteResponse, error)
-
 	// EcDownloadQuotePDFWithResponse Download a quote's PDF
 	//
 	// Its current version on A4, in the PDF's layout, marked as a quote without tax validity: no access key, authorization or barcode.
@@ -57845,6 +56570,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PATCH /v1/ec/received-documents/{id} (the `EcUpdateReceivedDocument` operationId).
 	EcUpdateReceivedDocumentWithResponse(ctx context.Context, id ID, body EcUpdateReceivedDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*EcUpdateReceivedDocumentResponse, error)
 
+	// EcDownloadReceivedDocumentPDFWithResponse Download a received document's RIDE PDF
+	//
+	// The A4 RIDE PDF rendered on demand from the stored SRI XML and cached in storage. `409` when its XML never arrived; `503` when the renderer is unavailable.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/ec/received-documents/{id}/pdf (the `EcDownloadReceivedDocumentPDF` operationId).
+	EcDownloadReceivedDocumentPDFWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcDownloadReceivedDocumentPDFResponse, error)
+
 	// EcDownloadReceivedDocumentXMLWithResponse Download a received document's XML
 	//
 	// The SRI `autorizacion` with the signed document inside, as stored. `409` when its XML never arrived (listed only by a report, or out of the SRI's window).
@@ -57865,7 +56599,7 @@ type ClientWithResponsesInterface interface {
 
 	// EcCreateSeriesWithBodyWithResponse Open a series
 	//
-	// Opens a Fiscalbase series in your key's environment. Outside `sandbox`, the establishment must be listed as open for the RUC in the SRI registry; its address comes from there. At a live business a key or an agent opens a series only at an emission point the business already has (`GET /v1/ec/emission-points`): a new emission point is a person's to open, in the console (`422 emission_point_not_open` at `emission_point`). One already there is `409 series_exists`, with its `series_id`. An emission point another system used in the last 24 months is `409 series_used_elsewhere`, with `suggested_establishment` and `suggested_emission_point`, and the other system's `series_id` when its series of the type is there: a person takes that one over in the console, in Sucursales y cajas. Send an `Idempotency-Key` to retry safely. At a live business, a series turned on at an establishment where it issues nowhere yet counts toward its plan's establishments: past them it is `402 plan_limit` (`establishment_limit_reached`, with `limit` and the `plan` that allows more); establishments it already issues at are never refused.
+	// Opens a Fiscalbase series in your key's environment. Outside `sandbox`, the establishment must be open in the SRI registry. On a live business, API keys can only open series at existing emission points (`GET /v1/ec/emission-points`; `422 emission_point_not_open` otherwise). Returns `409 series_exists` (with `series_id`) if already open, or `409 series_used_elsewhere` (with suggested point) if another system used it in the last 24 months. New live establishments count toward plan limits (`402 establishment_limit_reached`); SRI outages return `503 registry_unavailable`. Send `Idempotency-Key` to retry safely.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -57874,7 +56608,7 @@ type ClientWithResponsesInterface interface {
 
 	// EcCreateSeriesWithResponse Open a series
 	//
-	// Opens a Fiscalbase series in your key's environment. Outside `sandbox`, the establishment must be listed as open for the RUC in the SRI registry; its address comes from there. At a live business a key or an agent opens a series only at an emission point the business already has (`GET /v1/ec/emission-points`): a new emission point is a person's to open, in the console (`422 emission_point_not_open` at `emission_point`). One already there is `409 series_exists`, with its `series_id`. An emission point another system used in the last 24 months is `409 series_used_elsewhere`, with `suggested_establishment` and `suggested_emission_point`, and the other system's `series_id` when its series of the type is there: a person takes that one over in the console, in Sucursales y cajas. Send an `Idempotency-Key` to retry safely. At a live business, a series turned on at an establishment where it issues nowhere yet counts toward its plan's establishments: past them it is `402 plan_limit` (`establishment_limit_reached`, with `limit` and the `plan` that allows more); establishments it already issues at are never refused.
+	// Opens a Fiscalbase series in your key's environment. Outside `sandbox`, the establishment must be open in the SRI registry. On a live business, API keys can only open series at existing emission points (`GET /v1/ec/emission-points`; `422 emission_point_not_open` otherwise). Returns `409 series_exists` (with `series_id`) if already open, or `409 series_used_elsewhere` (with suggested point) if another system used it in the last 24 months. New live establishments count toward plan limits (`402 establishment_limit_reached`); SRI outages return `503 registry_unavailable`. Send `Idempotency-Key` to retry safely.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -57892,7 +56626,7 @@ type ClientWithResponsesInterface interface {
 
 	// EcUpdateSeriesWithBodyWithResponse Activate, deactivate or advance a series
 	//
-	// Changes a Fiscalbase series: `active` turns it on or off, and `next_number` moves its numbering forward, like the initial sequence number of the SRI's Facturador, to continue after the last number another system used (`422` at `next_number` if the series already handed it out). Send either or both. Documents already numbered keep their number. Only a Fiscalbase series (`409 series_not_fiscalbase` for another system's). Turning one on outside `sandbox` checks that the SRI still lists its establishment as open. At a live business, a series turned on at an establishment where it issues nowhere yet counts toward its plan's establishments: past them it is `402 plan_limit` (`establishment_limit_reached`, with `limit` and the `plan` that allows more); establishments it already issues at are never refused. `series.updated` says what changed.
+	// Updates a Fiscalbase series (`409 series_not_fiscalbase` for other systems'): toggle `active`, advance `next_number` forward (`422 next_number_taken` if already issued), or both. Already-numbered documents keep their numbers. Activating outside `sandbox` verifies the establishment is open in the SRI registry (`503 registry_unavailable` on outage). On live businesses, activating at a new establishment counts toward plan limits (`402 establishment_limit_reached`). Emits `series.updated` with changed fields.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -57901,7 +56635,7 @@ type ClientWithResponsesInterface interface {
 
 	// EcUpdateSeriesWithResponse Activate, deactivate or advance a series
 	//
-	// Changes a Fiscalbase series: `active` turns it on or off, and `next_number` moves its numbering forward, like the initial sequence number of the SRI's Facturador, to continue after the last number another system used (`422` at `next_number` if the series already handed it out). Send either or both. Documents already numbered keep their number. Only a Fiscalbase series (`409 series_not_fiscalbase` for another system's). Turning one on outside `sandbox` checks that the SRI still lists its establishment as open. At a live business, a series turned on at an establishment where it issues nowhere yet counts toward its plan's establishments: past them it is `402 plan_limit` (`establishment_limit_reached`, with `limit` and the `plan` that allows more); establishments it already issues at are never refused. `series.updated` says what changed.
+	// Updates a Fiscalbase series (`409 series_not_fiscalbase` for other systems'): toggle `active`, advance `next_number` forward (`422 next_number_taken` if already issued), or both. Already-numbered documents keep their numbers. Activating outside `sandbox` verifies the establishment is open in the SRI registry (`503 registry_unavailable` on outage). On live businesses, activating at a new establishment counts toward plan limits (`402 establishment_limit_reached`). Emits `series.updated` with changed fields.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -57916,42 +56650,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /v1/ec/series/{id}/gaps (the `EcListSeriesGaps` operationId).
 	EcListSeriesGapsWithResponse(ctx context.Context, id ID, params *EcListSeriesGapsParams, reqEditors ...RequestEditorFn) (*EcListSeriesGapsResponse, error)
-
-	// EcListSRISyncRunsWithResponse List SRI received-document sync runs
-	//
-	// Lists automatic and manual SRI received-document sync runs for the business, newest first.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /v1/ec/sri-sync (the `EcListSRISyncRuns` operationId).
-	EcListSRISyncRunsWithResponse(ctx context.Context, params *EcListSRISyncRunsParams, reqEditors ...RequestEditorFn) (*EcListSRISyncRunsResponse, error)
-
-	// EcCreateSRISyncWithBodyWithResponse Trigger an automatic SRI received-documents sync
-	//
-	// Queues a received-documents sync (automatic catch-up up to 31 days, or an explicit historical backfill up to 4 years walked month by month, ending yesterday) for a connected live business on Pro or higher. Returns an existing in-flight run when one is already queued or running.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /v1/ec/sri-sync (the `EcCreateSRISync` operationId).
-	EcCreateSRISyncWithBodyWithResponse(ctx context.Context, params *EcCreateSRISyncParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcCreateSRISyncResponse, error)
-
-	// EcCreateSRISyncWithResponse Trigger an automatic SRI received-documents sync
-	//
-	// Queues a received-documents sync (automatic catch-up up to 31 days, or an explicit historical backfill up to 4 years walked month by month, ending yesterday) for a connected live business on Pro or higher. Returns an existing in-flight run when one is already queued or running.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /v1/ec/sri-sync (the `EcCreateSRISync` operationId).
-	EcCreateSRISyncWithResponse(ctx context.Context, params *EcCreateSRISyncParams, body EcCreateSRISyncJSONRequestBody, reqEditors ...RequestEditorFn) (*EcCreateSRISyncResponse, error)
-
-	// EcGetSRISyncRunWithResponse Get one SRI sync run
-	//
-	// Returns the current status, date window and document counts of one SRI received-documents sync run.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /v1/ec/sri-sync/{id} (the `EcGetSRISyncRun` operationId).
-	EcGetSRISyncRunWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetSRISyncRunResponse, error)
 
 	// EcGetSRIInvoiceWithResponse Read an invoice from the SRI
 	//
@@ -57970,6 +56668,42 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /v1/ec/sri/status (the `EcGetSRIStatus` operationId).
 	EcGetSRIStatusWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*EcGetSRIStatusResponse, error)
+
+	// EcListSRISyncRunsWithResponse List SRI received-document sync runs
+	//
+	// Lists automatic and manual SRI received-document sync runs for the business, newest first.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/ec/sri/sync-runs (the `EcListSRISyncRuns` operationId).
+	EcListSRISyncRunsWithResponse(ctx context.Context, params *EcListSRISyncRunsParams, reqEditors ...RequestEditorFn) (*EcListSRISyncRunsResponse, error)
+
+	// EcCreateSRISyncWithBodyWithResponse Trigger an automatic SRI received-documents sync
+	//
+	// Queues a received-documents sync (automatic catch-up up to 31 days, or an explicit historical backfill up to 4 years walked month by month, ending yesterday) for a connected live business on Pro or higher. Returns an existing in-flight run when one is already queued or running.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/ec/sri/sync-runs (the `EcCreateSRISync` operationId).
+	EcCreateSRISyncWithBodyWithResponse(ctx context.Context, params *EcCreateSRISyncParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcCreateSRISyncResponse, error)
+
+	// EcCreateSRISyncWithResponse Trigger an automatic SRI received-documents sync
+	//
+	// Queues a received-documents sync (automatic catch-up up to 31 days, or an explicit historical backfill up to 4 years walked month by month, ending yesterday) for a connected live business on Pro or higher. Returns an existing in-flight run when one is already queued or running.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/ec/sri/sync-runs (the `EcCreateSRISync` operationId).
+	EcCreateSRISyncWithResponse(ctx context.Context, params *EcCreateSRISyncParams, body EcCreateSRISyncJSONRequestBody, reqEditors ...RequestEditorFn) (*EcCreateSRISyncResponse, error)
+
+	// EcGetSRISyncRunWithResponse Get one SRI sync run
+	//
+	// Returns the current status, date window and document counts of one SRI received-documents sync run.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/ec/sri/sync-runs/{id} (the `EcGetSRISyncRun` operationId).
+	EcGetSRISyncRunWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetSRISyncRunResponse, error)
 
 	// EcCreateStockAdjustmentWithBodyWithResponse Adjust the stock
 	//
@@ -58072,9 +56806,9 @@ type ClientWithResponsesInterface interface {
 
 	// EcCreateWithholdingWithBodyWithResponse Issue withholding
 	//
-	// A withholding receipt ("comprobante de retención") records what you, as the buyer, withhold of renta, IVA or ISD from a supplier's documents. Give the `supplier` and, in `support_documents`, each document withheld from (usually the supplier's invoice: its number, date, access key, `tax_support`, subtotal, total, taxes and payments) with its `withholdings`. `POST /v1/ec/withholding-suggestions` builds that entry from the invoice's access key, with the renta code and IVA percent that apply; `GET /v1/ec/catalogs/renta_withholdings`, `iva_withholdings` and `tax_support` explain the codes.
+	// A withholding receipt ("comprobante de retención") records renta, IVA or ISD withheld from supplier documents. Send `supplier` and `support_documents` (number, date, access key, `tax_support`, amounts, taxes, payments and `withholdings`). Optional `fiscal_period` (`YYYY-MM`) defaults to the support documents' issue month. `POST /v1/ec/withholding-suggestions` builds entries from an access key; `GET /v1/ec/catalogs/{table}` lists codes.
 	//
-	// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/withholdings/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+	// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/withholdings/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -58083,9 +56817,9 @@ type ClientWithResponsesInterface interface {
 
 	// EcCreateWithholdingWithResponse Issue withholding
 	//
-	// A withholding receipt ("comprobante de retención") records what you, as the buyer, withhold of renta, IVA or ISD from a supplier's documents. Give the `supplier` and, in `support_documents`, each document withheld from (usually the supplier's invoice: its number, date, access key, `tax_support`, subtotal, total, taxes and payments) with its `withholdings`. `POST /v1/ec/withholding-suggestions` builds that entry from the invoice's access key, with the renta code and IVA percent that apply; `GET /v1/ec/catalogs/renta_withholdings`, `iva_withholdings` and `tax_support` explain the codes.
+	// A withholding receipt ("comprobante de retención") records renta, IVA or ISD withheld from supplier documents. Send `supplier` and `support_documents` (number, date, access key, `tax_support`, amounts, taxes, payments and `withholdings`). Optional `fiscal_period` (`YYYY-MM`) defaults to the support documents' issue month. `POST /v1/ec/withholding-suggestions` builds entries from an access key; `GET /v1/ec/catalogs/{table}` lists codes.
 	//
-	// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/withholdings/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+	// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/withholdings/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -58130,9 +56864,9 @@ type ClientWithResponsesInterface interface {
 
 	// StreamEventsWithResponse Stream events
 	//
-	// Your key's business's events in its environment, as [server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html), from the moment it opens: the same events, in the same envelope, as the webhooks POST, except that the agent a person connected hears only the events whose `data` the person reads through that resource's own `GET`, with their role and their establishments (`id`, `type`, `api_version`, `timestamp`, `data`, the resource as its `GET` answers it; every type and its `data` is in the document's `webhooks`). Each event is one message whose `data` is that JSON and whose `id` is the event's; they come in the order they were stored. A `read_only` key opens it too.
+	// Streams your business's events as [Server-Sent Events](https://html.spec.whatwg.org/multipage/server-sent-events.html) in the same JSON envelope as webhooks (`id`, `type`, `api_version`, `timestamp`, `data`). Available to `read_only` keys too.
 	//
-	// Resume with `Last-Event-ID`, which an `EventSource` sends by itself when it reconnects, or with `cursor`: the events after that one are sent first, from those kept (90 days), then the new ones. A stream opened without either starts after the business's newest event, whose `id` it sends first with no message, so a client that hears nothing still resumes from there. A comment line every 18 seconds keeps it open; after about 90 seconds it ends, with `retry: 1000`, and the client opens it again from its last event. A key holds at most 5 open at once: one more is `429 event_streams_exhausted` with `Retry-After`.
+	// Resume with `Last-Event-ID` or `cursor` to replay events kept for 90 days before live delivery; without either, it starts after the newest event and sends its `id` first. Heartbeats arrive every 18 seconds; streams close after about 90 seconds with `retry: 1000` for automatic reconnect. Maximum 5 open streams per key (`429 event_streams_exhausted`).
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -58141,7 +56875,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetEventWithResponse Retrieve an event
 	//
-	// One event of your key's business in its environment, in the envelope its webhook delivery and the stream carried: for a receiver that lost a delivery, or wants to check one it got against what was sent. The agent a person connected reads only an event whose `data` the person reads through that resource's own `GET`; any other is `404 event_not_found`. Events are kept 90 days.
+	// One event of your key's business in its environment, with the envelope fields its webhook delivery and the stream carried plus `object: "event"`: for a receiver that lost a delivery, or wants to check one it got against what was sent. The agent a person connected reads only an event whose `data` the person reads through that resource's own `GET`; any other is `404 event_not_found`. Events are kept 90 days.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -58258,7 +56992,7 @@ type ClientWithResponsesInterface interface {
 
 	// ReplayWebhookEndpointWithBodyWithResponse Replay events to an endpoint
 	//
-	// Delivers again what the endpoint's business and environment told since `since`, of the types `types` names (every type the endpoint hears without it), each delivery's payload saying `replay: true`. Received documents come first, every one issued since that day however long ago, as `received_document.created` with the id derived from its access key; then every other event recorded since that day, in the order it happened, under its own id. Events are kept 90 days, so nothing older than that is replayed but received documents. A receiver that deduplicates by `webhook-id` sees an event delivered live and again as one. It runs in the background, one per endpoint at a time; the endpoint's `replay` shows its progress. Answers `202` with the replay.
+	// Replays events from `since` onward for the requested `types` (or all subscribed types), marking each payload `replay: true`. Received documents issued since `since` replay first as `received_document.created` (any age); other events follow in order from the 90-day retention window with their original `webhook-id` for deduplication. Runs asynchronously, one replay per endpoint at a time (`409 replay_running`); check progress on the endpoint's `replay` field. Answers `202`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -58267,7 +57001,7 @@ type ClientWithResponsesInterface interface {
 
 	// ReplayWebhookEndpointWithResponse Replay events to an endpoint
 	//
-	// Delivers again what the endpoint's business and environment told since `since`, of the types `types` names (every type the endpoint hears without it), each delivery's payload saying `replay: true`. Received documents come first, every one issued since that day however long ago, as `received_document.created` with the id derived from its access key; then every other event recorded since that day, in the order it happened, under its own id. Events are kept 90 days, so nothing older than that is replayed but received documents. A receiver that deduplicates by `webhook-id` sees an event delivered live and again as one. It runs in the background, one per endpoint at a time; the endpoint's `replay` shows its progress. Answers `202` with the replay.
+	// Replays events from `since` onward for the requested `types` (or all subscribed types), marking each payload `replay: true`. Received documents issued since `since` replay first as `received_document.created` (any age); other events follow in order from the 90-day retention window with their original `webhook-id` for deduplication. Runs asynchronously, one replay per endpoint at a time (`409 replay_running`); check progress on the endpoint's `replay` field. Answers `202`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -58327,8 +57061,6 @@ type EcGetAtsResponse struct {
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
@@ -58399,8 +57131,6 @@ type EcDownloadAtsResponse struct {
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
@@ -58433,174 +57163,6 @@ func (r EcDownloadAtsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r EcDownloadAtsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-// EcGetBusinessResponse200Headers the declared response headers of an HTTP 200 response for EcGetBusiness
-type EcGetBusinessResponse200Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcGetBusinessResponse401Headers the declared response headers of an HTTP 401 response for EcGetBusiness
-type EcGetBusinessResponse401Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcGetBusinessResponse404Headers the declared response headers of an HTTP 404 response for EcGetBusiness
-type EcGetBusinessResponse404Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcGetBusinessResponse422Headers the declared response headers of an HTTP 422 response for EcGetBusiness
-type EcGetBusinessResponse422Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcGetBusinessResponse429Headers the declared response headers of an HTTP 429 response for EcGetBusiness
-type EcGetBusinessResponse429Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-	RetryAfter      *string
-}
-
-type EcGetBusinessResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *Business
-	// ApplicationProblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationProblemJSON401 *Problem
-	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *Problem
-	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
-	ApplicationProblemJSON422 *Problem
-	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
-	ApplicationProblemJSON429 *RateLimited
-	// Headers200 the parsed response headers for an HTTP 200 response
-	Headers200 *EcGetBusinessResponse200Headers
-	// Headers401 the parsed response headers for an HTTP 401 response
-	Headers401 *EcGetBusinessResponse401Headers
-	// Headers404 the parsed response headers for an HTTP 404 response
-	Headers404 *EcGetBusinessResponse404Headers
-	// Headers422 the parsed response headers for an HTTP 422 response
-	Headers422 *EcGetBusinessResponse422Headers
-	// Headers429 the parsed response headers for an HTTP 429 response
-	Headers429 *EcGetBusinessResponse429Headers
-}
-
-// Status returns HTTPResponse.Status
-func (r EcGetBusinessResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r EcGetBusinessResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r EcGetBusinessResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-// EcUpdateBusinessResponse200Headers the declared response headers of an HTTP 200 response for EcUpdateBusiness
-type EcUpdateBusinessResponse200Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcUpdateBusinessResponse401Headers the declared response headers of an HTTP 401 response for EcUpdateBusiness
-type EcUpdateBusinessResponse401Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcUpdateBusinessResponse404Headers the declared response headers of an HTTP 404 response for EcUpdateBusiness
-type EcUpdateBusinessResponse404Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcUpdateBusinessResponse422Headers the declared response headers of an HTTP 422 response for EcUpdateBusiness
-type EcUpdateBusinessResponse422Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcUpdateBusinessResponse429Headers the declared response headers of an HTTP 429 response for EcUpdateBusiness
-type EcUpdateBusinessResponse429Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-	RetryAfter      *string
-}
-
-type EcUpdateBusinessResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *Business
-	// ApplicationProblemJSON400 the response for an HTTP 400 `application/problem+json` response
-	ApplicationProblemJSON400 *BodyNotJSON
-	// ApplicationProblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationProblemJSON401 *Problem
-	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *Problem
-	// ApplicationProblemJSON413 the response for an HTTP 413 `application/problem+json` response
-	ApplicationProblemJSON413 *BodyTooLarge
-	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
-	ApplicationProblemJSON422 *Problem
-	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
-	ApplicationProblemJSON429 *RateLimited
-	// Headers200 the parsed response headers for an HTTP 200 response
-	Headers200 *EcUpdateBusinessResponse200Headers
-	// Headers401 the parsed response headers for an HTTP 401 response
-	Headers401 *EcUpdateBusinessResponse401Headers
-	// Headers404 the parsed response headers for an HTTP 404 response
-	Headers404 *EcUpdateBusinessResponse404Headers
-	// Headers422 the parsed response headers for an HTTP 422 response
-	Headers422 *EcUpdateBusinessResponse422Headers
-	// Headers429 the parsed response headers for an HTTP 429 response
-	Headers429 *EcUpdateBusinessResponse429Headers
-}
-
-// Status returns HTTPResponse.Status
-func (r EcUpdateBusinessResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r EcUpdateBusinessResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r EcUpdateBusinessResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -58641,8 +57203,6 @@ type EcListCatalogEntriesResponse struct {
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
@@ -58715,8 +57275,6 @@ type EcListCollectionsResponse struct {
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
@@ -58789,8 +57347,6 @@ type EcListContactsResponse struct {
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
@@ -58872,8 +57428,6 @@ type EcCreateContactResponse struct {
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
 	ApplicationProblemJSON409 *Problem
 	// ApplicationProblemJSON413 the response for an HTTP 413 `application/problem+json` response
@@ -59137,8 +57691,6 @@ type EcCreateCreditNoteResponse struct {
 	ApplicationProblemJSON402 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
 	ApplicationProblemJSON409 *Problem
 	// ApplicationProblemJSON413 the response for an HTTP 413 `application/problem+json` response
@@ -59227,8 +57779,6 @@ type EcPreviewCreditNoteResponse struct {
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
 	ApplicationProblemJSON409 *Problem
 	// ApplicationProblemJSON413 the response for an HTTP 413 `application/problem+json` response
@@ -59430,8 +57980,6 @@ type EcCreateDebitNoteResponse struct {
 	ApplicationProblemJSON402 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
 	ApplicationProblemJSON409 *Problem
 	// ApplicationProblemJSON413 the response for an HTTP 413 `application/problem+json` response
@@ -59520,8 +58068,6 @@ type EcPreviewDebitNoteResponse struct {
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
 	ApplicationProblemJSON409 *Problem
 	// ApplicationProblemJSON413 the response for an HTTP 413 `application/problem+json` response
@@ -59723,8 +58269,6 @@ type EcCreateDeliveryNoteResponse struct {
 	ApplicationProblemJSON402 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
 	ApplicationProblemJSON409 *Problem
 	// ApplicationProblemJSON413 the response for an HTTP 413 `application/problem+json` response
@@ -59813,8 +58357,6 @@ type EcPreviewDeliveryNoteResponse struct {
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
 	ApplicationProblemJSON409 *Problem
 	// ApplicationProblemJSON413 the response for an HTTP 413 `application/problem+json` response
@@ -59999,8 +58541,6 @@ type EcListDocumentsResponse struct {
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
@@ -61427,8 +59967,6 @@ type EcListDraftsResponse struct {
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
@@ -61504,8 +60042,6 @@ type EcCreateDraftResponse struct {
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
 	ApplicationProblemJSON409 *IdempotencyKeyReused
 	// ApplicationProblemJSON413 the response for an HTTP 413 `application/problem+json` response
@@ -61953,8 +60489,6 @@ type EcListEmissionPointsResponse struct {
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
@@ -62109,8 +60643,6 @@ type EcListEstablishmentsResponse struct {
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
@@ -62265,8 +60797,6 @@ type EcListImportsResponse struct {
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
@@ -62362,8 +60892,6 @@ type EcCreateImportResponse struct {
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
 	ApplicationProblemJSON409 *Problem
 	// ApplicationProblemJSON413 the response for an HTTP 413 `application/problem+json` response
@@ -62719,8 +61247,6 @@ type EcCreateInvoiceResponse struct {
 	ApplicationProblemJSON402 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
 	ApplicationProblemJSON409 *Problem
 	// ApplicationProblemJSON413 the response for an HTTP 413 `application/problem+json` response
@@ -62809,8 +61335,6 @@ type EcPreviewInvoiceResponse struct {
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
 	ApplicationProblemJSON409 *Problem
 	// ApplicationProblemJSON413 the response for an HTTP 413 `application/problem+json` response
@@ -62961,511 +61485,6 @@ func (r EcResubmitInvoiceResponse) ContentType() string {
 	return ""
 }
 
-// EcGetInvoiceReturnableResponse200Headers the declared response headers of an HTTP 200 response for EcGetInvoiceReturnable
-type EcGetInvoiceReturnableResponse200Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcGetInvoiceReturnableResponse401Headers the declared response headers of an HTTP 401 response for EcGetInvoiceReturnable
-type EcGetInvoiceReturnableResponse401Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcGetInvoiceReturnableResponse404Headers the declared response headers of an HTTP 404 response for EcGetInvoiceReturnable
-type EcGetInvoiceReturnableResponse404Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcGetInvoiceReturnableResponse409Headers the declared response headers of an HTTP 409 response for EcGetInvoiceReturnable
-type EcGetInvoiceReturnableResponse409Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcGetInvoiceReturnableResponse422Headers the declared response headers of an HTTP 422 response for EcGetInvoiceReturnable
-type EcGetInvoiceReturnableResponse422Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcGetInvoiceReturnableResponse429Headers the declared response headers of an HTTP 429 response for EcGetInvoiceReturnable
-type EcGetInvoiceReturnableResponse429Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-	RetryAfter      *string
-}
-
-type EcGetInvoiceReturnableResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *Returnable
-	// ApplicationProblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationProblemJSON401 *Problem
-	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *Problem
-	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
-	ApplicationProblemJSON409 *Problem
-	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
-	ApplicationProblemJSON422 *Problem
-	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
-	ApplicationProblemJSON429 *RateLimited
-	// Headers200 the parsed response headers for an HTTP 200 response
-	Headers200 *EcGetInvoiceReturnableResponse200Headers
-	// Headers401 the parsed response headers for an HTTP 401 response
-	Headers401 *EcGetInvoiceReturnableResponse401Headers
-	// Headers404 the parsed response headers for an HTTP 404 response
-	Headers404 *EcGetInvoiceReturnableResponse404Headers
-	// Headers409 the parsed response headers for an HTTP 409 response
-	Headers409 *EcGetInvoiceReturnableResponse409Headers
-	// Headers422 the parsed response headers for an HTTP 422 response
-	Headers422 *EcGetInvoiceReturnableResponse422Headers
-	// Headers429 the parsed response headers for an HTTP 429 response
-	Headers429 *EcGetInvoiceReturnableResponse429Headers
-}
-
-// Status returns HTTPResponse.Status
-func (r EcGetInvoiceReturnableResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r EcGetInvoiceReturnableResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r EcGetInvoiceReturnableResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-// EcListProductCategoriesResponse200Headers the declared response headers of an HTTP 200 response for EcListProductCategories
-type EcListProductCategoriesResponse200Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcListProductCategoriesResponse401Headers the declared response headers of an HTTP 401 response for EcListProductCategories
-type EcListProductCategoriesResponse401Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcListProductCategoriesResponse422Headers the declared response headers of an HTTP 422 response for EcListProductCategories
-type EcListProductCategoriesResponse422Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcListProductCategoriesResponse429Headers the declared response headers of an HTTP 429 response for EcListProductCategories
-type EcListProductCategoriesResponse429Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-	RetryAfter      *string
-}
-
-type EcListProductCategoriesResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *ProductCategoryList
-	// ApplicationProblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationProblemJSON401 *Problem
-	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
-	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
-	ApplicationProblemJSON422 *Problem
-	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
-	ApplicationProblemJSON429 *RateLimited
-	// Headers200 the parsed response headers for an HTTP 200 response
-	Headers200 *EcListProductCategoriesResponse200Headers
-	// Headers401 the parsed response headers for an HTTP 401 response
-	Headers401 *EcListProductCategoriesResponse401Headers
-	// Headers422 the parsed response headers for an HTTP 422 response
-	Headers422 *EcListProductCategoriesResponse422Headers
-	// Headers429 the parsed response headers for an HTTP 429 response
-	Headers429 *EcListProductCategoriesResponse429Headers
-}
-
-// Status returns HTTPResponse.Status
-func (r EcListProductCategoriesResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r EcListProductCategoriesResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r EcListProductCategoriesResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-// EcCreateProductCategoryResponse201Headers the declared response headers of an HTTP 201 response for EcCreateProductCategory
-type EcCreateProductCategoryResponse201Headers struct {
-	Location        string
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcCreateProductCategoryResponse401Headers the declared response headers of an HTTP 401 response for EcCreateProductCategory
-type EcCreateProductCategoryResponse401Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcCreateProductCategoryResponse422Headers the declared response headers of an HTTP 422 response for EcCreateProductCategory
-type EcCreateProductCategoryResponse422Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcCreateProductCategoryResponse429Headers the declared response headers of an HTTP 429 response for EcCreateProductCategory
-type EcCreateProductCategoryResponse429Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-	RetryAfter      *string
-}
-
-type EcCreateProductCategoryResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *ProductCategory
-	// ApplicationProblemJSON400 the response for an HTTP 400 `application/problem+json` response
-	ApplicationProblemJSON400 *BodyNotJSON
-	// ApplicationProblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationProblemJSON401 *Problem
-	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
-	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
-	ApplicationProblemJSON409 *IdempotencyKeyReused
-	// ApplicationProblemJSON413 the response for an HTTP 413 `application/problem+json` response
-	ApplicationProblemJSON413 *BodyTooLarge
-	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
-	ApplicationProblemJSON422 *Problem
-	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
-	ApplicationProblemJSON429 *RateLimited
-	// Headers201 the parsed response headers for an HTTP 201 response
-	Headers201 *EcCreateProductCategoryResponse201Headers
-	// Headers401 the parsed response headers for an HTTP 401 response
-	Headers401 *EcCreateProductCategoryResponse401Headers
-	// Headers422 the parsed response headers for an HTTP 422 response
-	Headers422 *EcCreateProductCategoryResponse422Headers
-	// Headers429 the parsed response headers for an HTTP 429 response
-	Headers429 *EcCreateProductCategoryResponse429Headers
-}
-
-// Status returns HTTPResponse.Status
-func (r EcCreateProductCategoryResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r EcCreateProductCategoryResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r EcCreateProductCategoryResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-// EcDeleteProductCategoryResponse204Headers the declared response headers of an HTTP 204 response for EcDeleteProductCategory
-type EcDeleteProductCategoryResponse204Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcDeleteProductCategoryResponse401Headers the declared response headers of an HTTP 401 response for EcDeleteProductCategory
-type EcDeleteProductCategoryResponse401Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcDeleteProductCategoryResponse404Headers the declared response headers of an HTTP 404 response for EcDeleteProductCategory
-type EcDeleteProductCategoryResponse404Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcDeleteProductCategoryResponse409Headers the declared response headers of an HTTP 409 response for EcDeleteProductCategory
-type EcDeleteProductCategoryResponse409Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcDeleteProductCategoryResponse422Headers the declared response headers of an HTTP 422 response for EcDeleteProductCategory
-type EcDeleteProductCategoryResponse422Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcDeleteProductCategoryResponse429Headers the declared response headers of an HTTP 429 response for EcDeleteProductCategory
-type EcDeleteProductCategoryResponse429Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-	RetryAfter      *string
-}
-
-type EcDeleteProductCategoryResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// ApplicationProblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationProblemJSON401 *Problem
-	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *Problem
-	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
-	ApplicationProblemJSON409 *Problem
-	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
-	ApplicationProblemJSON422 *Problem
-	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
-	ApplicationProblemJSON429 *RateLimited
-	// Headers204 the parsed response headers for an HTTP 204 response
-	Headers204 *EcDeleteProductCategoryResponse204Headers
-	// Headers401 the parsed response headers for an HTTP 401 response
-	Headers401 *EcDeleteProductCategoryResponse401Headers
-	// Headers404 the parsed response headers for an HTTP 404 response
-	Headers404 *EcDeleteProductCategoryResponse404Headers
-	// Headers409 the parsed response headers for an HTTP 409 response
-	Headers409 *EcDeleteProductCategoryResponse409Headers
-	// Headers422 the parsed response headers for an HTTP 422 response
-	Headers422 *EcDeleteProductCategoryResponse422Headers
-	// Headers429 the parsed response headers for an HTTP 429 response
-	Headers429 *EcDeleteProductCategoryResponse429Headers
-}
-
-// Status returns HTTPResponse.Status
-func (r EcDeleteProductCategoryResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r EcDeleteProductCategoryResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r EcDeleteProductCategoryResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-// EcGetProductCategoryResponse200Headers the declared response headers of an HTTP 200 response for EcGetProductCategory
-type EcGetProductCategoryResponse200Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcGetProductCategoryResponse401Headers the declared response headers of an HTTP 401 response for EcGetProductCategory
-type EcGetProductCategoryResponse401Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcGetProductCategoryResponse404Headers the declared response headers of an HTTP 404 response for EcGetProductCategory
-type EcGetProductCategoryResponse404Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcGetProductCategoryResponse422Headers the declared response headers of an HTTP 422 response for EcGetProductCategory
-type EcGetProductCategoryResponse422Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcGetProductCategoryResponse429Headers the declared response headers of an HTTP 429 response for EcGetProductCategory
-type EcGetProductCategoryResponse429Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-	RetryAfter      *string
-}
-
-type EcGetProductCategoryResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *ProductCategory
-	// ApplicationProblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationProblemJSON401 *Problem
-	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *Problem
-	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
-	ApplicationProblemJSON422 *Problem
-	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
-	ApplicationProblemJSON429 *RateLimited
-	// Headers200 the parsed response headers for an HTTP 200 response
-	Headers200 *EcGetProductCategoryResponse200Headers
-	// Headers401 the parsed response headers for an HTTP 401 response
-	Headers401 *EcGetProductCategoryResponse401Headers
-	// Headers404 the parsed response headers for an HTTP 404 response
-	Headers404 *EcGetProductCategoryResponse404Headers
-	// Headers422 the parsed response headers for an HTTP 422 response
-	Headers422 *EcGetProductCategoryResponse422Headers
-	// Headers429 the parsed response headers for an HTTP 429 response
-	Headers429 *EcGetProductCategoryResponse429Headers
-}
-
-// Status returns HTTPResponse.Status
-func (r EcGetProductCategoryResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r EcGetProductCategoryResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r EcGetProductCategoryResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-// EcUpdateProductCategoryResponse200Headers the declared response headers of an HTTP 200 response for EcUpdateProductCategory
-type EcUpdateProductCategoryResponse200Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcUpdateProductCategoryResponse401Headers the declared response headers of an HTTP 401 response for EcUpdateProductCategory
-type EcUpdateProductCategoryResponse401Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcUpdateProductCategoryResponse404Headers the declared response headers of an HTTP 404 response for EcUpdateProductCategory
-type EcUpdateProductCategoryResponse404Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcUpdateProductCategoryResponse422Headers the declared response headers of an HTTP 422 response for EcUpdateProductCategory
-type EcUpdateProductCategoryResponse422Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcUpdateProductCategoryResponse429Headers the declared response headers of an HTTP 429 response for EcUpdateProductCategory
-type EcUpdateProductCategoryResponse429Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-	RetryAfter      *string
-}
-
-type EcUpdateProductCategoryResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *ProductCategory
-	// ApplicationProblemJSON400 the response for an HTTP 400 `application/problem+json` response
-	ApplicationProblemJSON400 *BodyNotJSON
-	// ApplicationProblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationProblemJSON401 *Problem
-	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *Problem
-	// ApplicationProblemJSON413 the response for an HTTP 413 `application/problem+json` response
-	ApplicationProblemJSON413 *BodyTooLarge
-	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
-	ApplicationProblemJSON422 *Problem
-	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
-	ApplicationProblemJSON429 *RateLimited
-	// Headers200 the parsed response headers for an HTTP 200 response
-	Headers200 *EcUpdateProductCategoryResponse200Headers
-	// Headers401 the parsed response headers for an HTTP 401 response
-	Headers401 *EcUpdateProductCategoryResponse401Headers
-	// Headers404 the parsed response headers for an HTTP 404 response
-	Headers404 *EcUpdateProductCategoryResponse404Headers
-	// Headers422 the parsed response headers for an HTTP 422 response
-	Headers422 *EcUpdateProductCategoryResponse422Headers
-	// Headers429 the parsed response headers for an HTTP 429 response
-	Headers429 *EcUpdateProductCategoryResponse429Headers
-}
-
-// Status returns HTTPResponse.Status
-func (r EcUpdateProductCategoryResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r EcUpdateProductCategoryResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r EcUpdateProductCategoryResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 // EcListProductsResponse200Headers the declared response headers of an HTTP 200 response for EcListProducts
 type EcListProductsResponse200Headers struct {
 	RateLimit       *string
@@ -63500,8 +61519,6 @@ type EcListProductsResponse struct {
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
@@ -63583,8 +61600,6 @@ type EcCreateProductResponse struct {
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
 	ApplicationProblemJSON409 *Problem
 	// ApplicationProblemJSON413 the response for an HTTP 413 `application/problem+json` response
@@ -63858,8 +61873,6 @@ type EcCreatePurchaseSettlementResponse struct {
 	ApplicationProblemJSON402 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
 	ApplicationProblemJSON409 *Problem
 	// ApplicationProblemJSON413 the response for an HTTP 413 `application/problem+json` response
@@ -63948,8 +61961,6 @@ type EcPreviewPurchaseSettlementResponse struct {
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
 	ApplicationProblemJSON409 *Problem
 	// ApplicationProblemJSON413 the response for an HTTP 413 `application/problem+json` response
@@ -64100,90 +62111,6 @@ func (r EcResubmitPurchaseSettlementResponse) ContentType() string {
 	return ""
 }
 
-// EcSetSettlementTaxSupportResponse204Headers the declared response headers of an HTTP 204 response for EcSetSettlementTaxSupport
-type EcSetSettlementTaxSupportResponse204Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcSetSettlementTaxSupportResponse401Headers the declared response headers of an HTTP 401 response for EcSetSettlementTaxSupport
-type EcSetSettlementTaxSupportResponse401Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcSetSettlementTaxSupportResponse404Headers the declared response headers of an HTTP 404 response for EcSetSettlementTaxSupport
-type EcSetSettlementTaxSupportResponse404Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcSetSettlementTaxSupportResponse422Headers the declared response headers of an HTTP 422 response for EcSetSettlementTaxSupport
-type EcSetSettlementTaxSupportResponse422Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcSetSettlementTaxSupportResponse429Headers the declared response headers of an HTTP 429 response for EcSetSettlementTaxSupport
-type EcSetSettlementTaxSupportResponse429Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-	RetryAfter      *string
-}
-
-type EcSetSettlementTaxSupportResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// ApplicationProblemJSON400 the response for an HTTP 400 `application/problem+json` response
-	ApplicationProblemJSON400 *BodyNotJSON
-	// ApplicationProblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationProblemJSON401 *Problem
-	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *Problem
-	// ApplicationProblemJSON413 the response for an HTTP 413 `application/problem+json` response
-	ApplicationProblemJSON413 *BodyTooLarge
-	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
-	ApplicationProblemJSON422 *Problem
-	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
-	ApplicationProblemJSON429 *RateLimited
-	// Headers204 the parsed response headers for an HTTP 204 response
-	Headers204 *EcSetSettlementTaxSupportResponse204Headers
-	// Headers401 the parsed response headers for an HTTP 401 response
-	Headers401 *EcSetSettlementTaxSupportResponse401Headers
-	// Headers404 the parsed response headers for an HTTP 404 response
-	Headers404 *EcSetSettlementTaxSupportResponse404Headers
-	// Headers422 the parsed response headers for an HTTP 422 response
-	Headers422 *EcSetSettlementTaxSupportResponse422Headers
-	// Headers429 the parsed response headers for an HTTP 429 response
-	Headers429 *EcSetSettlementTaxSupportResponse429Headers
-}
-
-// Status returns HTTPResponse.Status
-func (r EcSetSettlementTaxSupportResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r EcSetSettlementTaxSupportResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r EcSetSettlementTaxSupportResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 // EcListQuotesResponse200Headers the declared response headers of an HTTP 200 response for EcListQuotes
 type EcListQuotesResponse200Headers struct {
 	RateLimit       *string
@@ -64218,8 +62145,6 @@ type EcListQuotesResponse struct {
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
@@ -64295,8 +62220,6 @@ type EcCreateQuoteResponse struct {
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
 	ApplicationProblemJSON409 *IdempotencyKeyReused
 	// ApplicationProblemJSON413 the response for an HTTP 413 `application/problem+json` response
@@ -64806,91 +62729,6 @@ func (r EcConvertQuoteResponse) ContentType() string {
 	return ""
 }
 
-// EcDuplicateQuoteResponse201Headers the declared response headers of an HTTP 201 response for EcDuplicateQuote
-type EcDuplicateQuoteResponse201Headers struct {
-	Location        string
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcDuplicateQuoteResponse401Headers the declared response headers of an HTTP 401 response for EcDuplicateQuote
-type EcDuplicateQuoteResponse401Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcDuplicateQuoteResponse404Headers the declared response headers of an HTTP 404 response for EcDuplicateQuote
-type EcDuplicateQuoteResponse404Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcDuplicateQuoteResponse422Headers the declared response headers of an HTTP 422 response for EcDuplicateQuote
-type EcDuplicateQuoteResponse422Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcDuplicateQuoteResponse429Headers the declared response headers of an HTTP 429 response for EcDuplicateQuote
-type EcDuplicateQuoteResponse429Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-	RetryAfter      *string
-}
-
-type EcDuplicateQuoteResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *Quote
-	// ApplicationProblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationProblemJSON401 *Problem
-	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *Problem
-	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
-	ApplicationProblemJSON409 *IdempotencyKeyReused
-	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
-	ApplicationProblemJSON422 *Problem
-	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
-	ApplicationProblemJSON429 *RateLimited
-	// Headers201 the parsed response headers for an HTTP 201 response
-	Headers201 *EcDuplicateQuoteResponse201Headers
-	// Headers401 the parsed response headers for an HTTP 401 response
-	Headers401 *EcDuplicateQuoteResponse401Headers
-	// Headers404 the parsed response headers for an HTTP 404 response
-	Headers404 *EcDuplicateQuoteResponse404Headers
-	// Headers422 the parsed response headers for an HTTP 422 response
-	Headers422 *EcDuplicateQuoteResponse422Headers
-	// Headers429 the parsed response headers for an HTTP 429 response
-	Headers429 *EcDuplicateQuoteResponse429Headers
-}
-
-// Status returns HTTPResponse.Status
-func (r EcDuplicateQuoteResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r EcDuplicateQuoteResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r EcDuplicateQuoteResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 // EcDownloadQuotePDFResponse200Headers the declared response headers of an HTTP 200 response for EcDownloadQuotePDF
 type EcDownloadQuotePDFResponse200Headers struct {
 	RateLimit       *string
@@ -65117,8 +62955,6 @@ type EcListReceivedDocumentsResponse struct {
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
 	ApplicationProblemJSON409 *Problem
 	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
@@ -65349,6 +63185,106 @@ func (r EcUpdateReceivedDocumentResponse) ContentType() string {
 	return ""
 }
 
+// EcDownloadReceivedDocumentPDFResponse200Headers the declared response headers of an HTTP 200 response for EcDownloadReceivedDocumentPDF
+type EcDownloadReceivedDocumentPDFResponse200Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcDownloadReceivedDocumentPDFResponse401Headers the declared response headers of an HTTP 401 response for EcDownloadReceivedDocumentPDF
+type EcDownloadReceivedDocumentPDFResponse401Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcDownloadReceivedDocumentPDFResponse404Headers the declared response headers of an HTTP 404 response for EcDownloadReceivedDocumentPDF
+type EcDownloadReceivedDocumentPDFResponse404Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcDownloadReceivedDocumentPDFResponse409Headers the declared response headers of an HTTP 409 response for EcDownloadReceivedDocumentPDF
+type EcDownloadReceivedDocumentPDFResponse409Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcDownloadReceivedDocumentPDFResponse422Headers the declared response headers of an HTTP 422 response for EcDownloadReceivedDocumentPDF
+type EcDownloadReceivedDocumentPDFResponse422Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcDownloadReceivedDocumentPDFResponse429Headers the declared response headers of an HTTP 429 response for EcDownloadReceivedDocumentPDF
+type EcDownloadReceivedDocumentPDFResponse429Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+	RetryAfter      *string
+}
+
+// EcDownloadReceivedDocumentPDFResponse503Headers the declared response headers of an HTTP 503 response for EcDownloadReceivedDocumentPDF
+type EcDownloadReceivedDocumentPDFResponse503Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+type EcDownloadReceivedDocumentPDFResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationProblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationProblemJSON401 *Problem
+	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationProblemJSON403 *KeyNotPermitted
+	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationProblemJSON404 *Problem
+	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationProblemJSON409 *Problem
+	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationProblemJSON422 *Problem
+	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON503 the response for an HTTP 503 `application/problem+json` response
+	ApplicationProblemJSON503 *Problem
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *EcDownloadReceivedDocumentPDFResponse200Headers
+	// Headers401 the parsed response headers for an HTTP 401 response
+	Headers401 *EcDownloadReceivedDocumentPDFResponse401Headers
+	// Headers404 the parsed response headers for an HTTP 404 response
+	Headers404 *EcDownloadReceivedDocumentPDFResponse404Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *EcDownloadReceivedDocumentPDFResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *EcDownloadReceivedDocumentPDFResponse422Headers
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *EcDownloadReceivedDocumentPDFResponse429Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *EcDownloadReceivedDocumentPDFResponse503Headers
+}
+
+// Status returns HTTPResponse.Status
+func (r EcDownloadReceivedDocumentPDFResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcDownloadReceivedDocumentPDFResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcDownloadReceivedDocumentPDFResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // EcDownloadReceivedDocumentXMLResponse200Headers the declared response headers of an HTTP 200 response for EcDownloadReceivedDocumentXML
 type EcDownloadReceivedDocumentXMLResponse200Headers struct {
 	RateLimit       *string
@@ -65475,8 +63411,6 @@ type EcListSeriesResponse struct {
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
@@ -65528,6 +63462,12 @@ type EcCreateSeriesResponse401Headers struct {
 	RateLimitPolicy *string
 }
 
+// EcCreateSeriesResponse402Headers the declared response headers of an HTTP 402 response for EcCreateSeries
+type EcCreateSeriesResponse402Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
 // EcCreateSeriesResponse409Headers the declared response headers of an HTTP 409 response for EcCreateSeries
 type EcCreateSeriesResponse409Headers struct {
 	RateLimit       *string
@@ -65547,6 +63487,12 @@ type EcCreateSeriesResponse429Headers struct {
 	RetryAfter      *string
 }
 
+// EcCreateSeriesResponse503Headers the declared response headers of an HTTP 503 response for EcCreateSeries
+type EcCreateSeriesResponse503Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
 type EcCreateSeriesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -65556,10 +63502,10 @@ type EcCreateSeriesResponse struct {
 	ApplicationProblemJSON400 *BodyNotJSON
 	// ApplicationProblemJSON401 the response for an HTTP 401 `application/problem+json` response
 	ApplicationProblemJSON401 *Problem
+	// ApplicationProblemJSON402 the response for an HTTP 402 `application/problem+json` response
+	ApplicationProblemJSON402 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
 	ApplicationProblemJSON409 *Problem
 	// ApplicationProblemJSON413 the response for an HTTP 413 `application/problem+json` response
@@ -65568,16 +63514,22 @@ type EcCreateSeriesResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON503 the response for an HTTP 503 `application/problem+json` response
+	ApplicationProblemJSON503 *Problem
 	// Headers201 the parsed response headers for an HTTP 201 response
 	Headers201 *EcCreateSeriesResponse201Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
 	Headers401 *EcCreateSeriesResponse401Headers
+	// Headers402 the parsed response headers for an HTTP 402 response
+	Headers402 *EcCreateSeriesResponse402Headers
 	// Headers409 the parsed response headers for an HTTP 409 response
 	Headers409 *EcCreateSeriesResponse409Headers
 	// Headers422 the parsed response headers for an HTTP 422 response
 	Headers422 *EcCreateSeriesResponse422Headers
 	// Headers429 the parsed response headers for an HTTP 429 response
 	Headers429 *EcCreateSeriesResponse429Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *EcCreateSeriesResponse503Headers
 }
 
 // Status returns HTTPResponse.Status
@@ -65698,6 +63650,12 @@ type EcUpdateSeriesResponse401Headers struct {
 	RateLimitPolicy *string
 }
 
+// EcUpdateSeriesResponse402Headers the declared response headers of an HTTP 402 response for EcUpdateSeries
+type EcUpdateSeriesResponse402Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
 // EcUpdateSeriesResponse404Headers the declared response headers of an HTTP 404 response for EcUpdateSeries
 type EcUpdateSeriesResponse404Headers struct {
 	RateLimit       *string
@@ -65723,6 +63681,12 @@ type EcUpdateSeriesResponse429Headers struct {
 	RetryAfter      *string
 }
 
+// EcUpdateSeriesResponse503Headers the declared response headers of an HTTP 503 response for EcUpdateSeries
+type EcUpdateSeriesResponse503Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
 type EcUpdateSeriesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -65732,6 +63696,8 @@ type EcUpdateSeriesResponse struct {
 	ApplicationProblemJSON400 *BodyNotJSON
 	// ApplicationProblemJSON401 the response for an HTTP 401 `application/problem+json` response
 	ApplicationProblemJSON401 *Problem
+	// ApplicationProblemJSON402 the response for an HTTP 402 `application/problem+json` response
+	ApplicationProblemJSON402 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
 	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
@@ -65744,10 +63710,14 @@ type EcUpdateSeriesResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON503 the response for an HTTP 503 `application/problem+json` response
+	ApplicationProblemJSON503 *Problem
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcUpdateSeriesResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
 	Headers401 *EcUpdateSeriesResponse401Headers
+	// Headers402 the parsed response headers for an HTTP 402 response
+	Headers402 *EcUpdateSeriesResponse402Headers
 	// Headers404 the parsed response headers for an HTTP 404 response
 	Headers404 *EcUpdateSeriesResponse404Headers
 	// Headers409 the parsed response headers for an HTTP 409 response
@@ -65756,6 +63726,8 @@ type EcUpdateSeriesResponse struct {
 	Headers422 *EcUpdateSeriesResponse422Headers
 	// Headers429 the parsed response headers for an HTTP 429 response
 	Headers429 *EcUpdateSeriesResponse429Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *EcUpdateSeriesResponse503Headers
 }
 
 // Status returns HTTPResponse.Status
@@ -65858,278 +63830,6 @@ func (r EcListSeriesGapsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r EcListSeriesGapsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-// EcListSRISyncRunsResponse200Headers the declared response headers of an HTTP 200 response for EcListSRISyncRuns
-type EcListSRISyncRunsResponse200Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcListSRISyncRunsResponse401Headers the declared response headers of an HTTP 401 response for EcListSRISyncRuns
-type EcListSRISyncRunsResponse401Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcListSRISyncRunsResponse409Headers the declared response headers of an HTTP 409 response for EcListSRISyncRuns
-type EcListSRISyncRunsResponse409Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcListSRISyncRunsResponse422Headers the declared response headers of an HTTP 422 response for EcListSRISyncRuns
-type EcListSRISyncRunsResponse422Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcListSRISyncRunsResponse429Headers the declared response headers of an HTTP 429 response for EcListSRISyncRuns
-type EcListSRISyncRunsResponse429Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-	RetryAfter      *string
-}
-
-type EcListSRISyncRunsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *SRISyncRunList
-	// ApplicationProblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationProblemJSON401 *Problem
-	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
-	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
-	ApplicationProblemJSON409 *Problem
-	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
-	ApplicationProblemJSON422 *Problem
-	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
-	ApplicationProblemJSON429 *RateLimited
-	// Headers200 the parsed response headers for an HTTP 200 response
-	Headers200 *EcListSRISyncRunsResponse200Headers
-	// Headers401 the parsed response headers for an HTTP 401 response
-	Headers401 *EcListSRISyncRunsResponse401Headers
-	// Headers409 the parsed response headers for an HTTP 409 response
-	Headers409 *EcListSRISyncRunsResponse409Headers
-	// Headers422 the parsed response headers for an HTTP 422 response
-	Headers422 *EcListSRISyncRunsResponse422Headers
-	// Headers429 the parsed response headers for an HTTP 429 response
-	Headers429 *EcListSRISyncRunsResponse429Headers
-}
-
-// Status returns HTTPResponse.Status
-func (r EcListSRISyncRunsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r EcListSRISyncRunsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r EcListSRISyncRunsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-// EcCreateSRISyncResponse202Headers the declared response headers of an HTTP 202 response for EcCreateSRISync
-type EcCreateSRISyncResponse202Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcCreateSRISyncResponse401Headers the declared response headers of an HTTP 401 response for EcCreateSRISync
-type EcCreateSRISyncResponse401Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcCreateSRISyncResponse403Headers the declared response headers of an HTTP 403 response for EcCreateSRISync
-type EcCreateSRISyncResponse403Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcCreateSRISyncResponse409Headers the declared response headers of an HTTP 409 response for EcCreateSRISync
-type EcCreateSRISyncResponse409Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcCreateSRISyncResponse422Headers the declared response headers of an HTTP 422 response for EcCreateSRISync
-type EcCreateSRISyncResponse422Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcCreateSRISyncResponse429Headers the declared response headers of an HTTP 429 response for EcCreateSRISync
-type EcCreateSRISyncResponse429Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-	RetryAfter      *string
-}
-
-type EcCreateSRISyncResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON202 the response for an HTTP 202 `application/json` response
-	JSON202 *SRISyncRun
-	// ApplicationProblemJSON400 the response for an HTTP 400 `application/problem+json` response
-	ApplicationProblemJSON400 *BodyNotJSON
-	// ApplicationProblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationProblemJSON401 *Problem
-	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationProblemJSON403 *Problem
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
-	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
-	ApplicationProblemJSON409 *Problem
-	// ApplicationProblemJSON413 the response for an HTTP 413 `application/problem+json` response
-	ApplicationProblemJSON413 *BodyTooLarge
-	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
-	ApplicationProblemJSON422 *Problem
-	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
-	ApplicationProblemJSON429 *RateLimited
-	// Headers202 the parsed response headers for an HTTP 202 response
-	Headers202 *EcCreateSRISyncResponse202Headers
-	// Headers401 the parsed response headers for an HTTP 401 response
-	Headers401 *EcCreateSRISyncResponse401Headers
-	// Headers403 the parsed response headers for an HTTP 403 response
-	Headers403 *EcCreateSRISyncResponse403Headers
-	// Headers409 the parsed response headers for an HTTP 409 response
-	Headers409 *EcCreateSRISyncResponse409Headers
-	// Headers422 the parsed response headers for an HTTP 422 response
-	Headers422 *EcCreateSRISyncResponse422Headers
-	// Headers429 the parsed response headers for an HTTP 429 response
-	Headers429 *EcCreateSRISyncResponse429Headers
-}
-
-// Status returns HTTPResponse.Status
-func (r EcCreateSRISyncResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r EcCreateSRISyncResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r EcCreateSRISyncResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-// EcGetSRISyncRunResponse200Headers the declared response headers of an HTTP 200 response for EcGetSRISyncRun
-type EcGetSRISyncRunResponse200Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcGetSRISyncRunResponse401Headers the declared response headers of an HTTP 401 response for EcGetSRISyncRun
-type EcGetSRISyncRunResponse401Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcGetSRISyncRunResponse404Headers the declared response headers of an HTTP 404 response for EcGetSRISyncRun
-type EcGetSRISyncRunResponse404Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcGetSRISyncRunResponse409Headers the declared response headers of an HTTP 409 response for EcGetSRISyncRun
-type EcGetSRISyncRunResponse409Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcGetSRISyncRunResponse422Headers the declared response headers of an HTTP 422 response for EcGetSRISyncRun
-type EcGetSRISyncRunResponse422Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
-// EcGetSRISyncRunResponse429Headers the declared response headers of an HTTP 429 response for EcGetSRISyncRun
-type EcGetSRISyncRunResponse429Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-	RetryAfter      *string
-}
-
-type EcGetSRISyncRunResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *SRISyncRun
-	// ApplicationProblemJSON401 the response for an HTTP 401 `application/problem+json` response
-	ApplicationProblemJSON401 *Problem
-	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *Problem
-	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
-	ApplicationProblemJSON409 *Problem
-	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
-	ApplicationProblemJSON422 *Problem
-	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
-	ApplicationProblemJSON429 *RateLimited
-	// Headers200 the parsed response headers for an HTTP 200 response
-	Headers200 *EcGetSRISyncRunResponse200Headers
-	// Headers401 the parsed response headers for an HTTP 401 response
-	Headers401 *EcGetSRISyncRunResponse401Headers
-	// Headers404 the parsed response headers for an HTTP 404 response
-	Headers404 *EcGetSRISyncRunResponse404Headers
-	// Headers409 the parsed response headers for an HTTP 409 response
-	Headers409 *EcGetSRISyncRunResponse409Headers
-	// Headers422 the parsed response headers for an HTTP 422 response
-	Headers422 *EcGetSRISyncRunResponse422Headers
-	// Headers429 the parsed response headers for an HTTP 429 response
-	Headers429 *EcGetSRISyncRunResponse429Headers
-}
-
-// Status returns HTTPResponse.Status
-func (r EcGetSRISyncRunResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r EcGetSRISyncRunResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r EcGetSRISyncRunResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -66272,8 +63972,6 @@ type EcGetSRIStatusResponse struct {
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
@@ -66306,6 +64004,274 @@ func (r EcGetSRIStatusResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r EcGetSRIStatusResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// EcListSRISyncRunsResponse200Headers the declared response headers of an HTTP 200 response for EcListSRISyncRuns
+type EcListSRISyncRunsResponse200Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcListSRISyncRunsResponse401Headers the declared response headers of an HTTP 401 response for EcListSRISyncRuns
+type EcListSRISyncRunsResponse401Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcListSRISyncRunsResponse409Headers the declared response headers of an HTTP 409 response for EcListSRISyncRuns
+type EcListSRISyncRunsResponse409Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcListSRISyncRunsResponse422Headers the declared response headers of an HTTP 422 response for EcListSRISyncRuns
+type EcListSRISyncRunsResponse422Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcListSRISyncRunsResponse429Headers the declared response headers of an HTTP 429 response for EcListSRISyncRuns
+type EcListSRISyncRunsResponse429Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+	RetryAfter      *string
+}
+
+type EcListSRISyncRunsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SRISyncRunList
+	// ApplicationProblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationProblemJSON401 *Problem
+	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationProblemJSON403 *KeyNotPermitted
+	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationProblemJSON409 *Problem
+	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationProblemJSON422 *Problem
+	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationProblemJSON429 *RateLimited
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *EcListSRISyncRunsResponse200Headers
+	// Headers401 the parsed response headers for an HTTP 401 response
+	Headers401 *EcListSRISyncRunsResponse401Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *EcListSRISyncRunsResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *EcListSRISyncRunsResponse422Headers
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *EcListSRISyncRunsResponse429Headers
+}
+
+// Status returns HTTPResponse.Status
+func (r EcListSRISyncRunsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcListSRISyncRunsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcListSRISyncRunsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// EcCreateSRISyncResponse202Headers the declared response headers of an HTTP 202 response for EcCreateSRISync
+type EcCreateSRISyncResponse202Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcCreateSRISyncResponse401Headers the declared response headers of an HTTP 401 response for EcCreateSRISync
+type EcCreateSRISyncResponse401Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcCreateSRISyncResponse403Headers the declared response headers of an HTTP 403 response for EcCreateSRISync
+type EcCreateSRISyncResponse403Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcCreateSRISyncResponse409Headers the declared response headers of an HTTP 409 response for EcCreateSRISync
+type EcCreateSRISyncResponse409Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcCreateSRISyncResponse422Headers the declared response headers of an HTTP 422 response for EcCreateSRISync
+type EcCreateSRISyncResponse422Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcCreateSRISyncResponse429Headers the declared response headers of an HTTP 429 response for EcCreateSRISync
+type EcCreateSRISyncResponse429Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+	RetryAfter      *string
+}
+
+type EcCreateSRISyncResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *SRISyncRun
+	// ApplicationProblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationProblemJSON400 *BodyNotJSON
+	// ApplicationProblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationProblemJSON401 *Problem
+	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationProblemJSON403 *Problem
+	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationProblemJSON409 *Problem
+	// ApplicationProblemJSON413 the response for an HTTP 413 `application/problem+json` response
+	ApplicationProblemJSON413 *BodyTooLarge
+	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationProblemJSON422 *Problem
+	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationProblemJSON429 *RateLimited
+	// Headers202 the parsed response headers for an HTTP 202 response
+	Headers202 *EcCreateSRISyncResponse202Headers
+	// Headers401 the parsed response headers for an HTTP 401 response
+	Headers401 *EcCreateSRISyncResponse401Headers
+	// Headers403 the parsed response headers for an HTTP 403 response
+	Headers403 *EcCreateSRISyncResponse403Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *EcCreateSRISyncResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *EcCreateSRISyncResponse422Headers
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *EcCreateSRISyncResponse429Headers
+}
+
+// Status returns HTTPResponse.Status
+func (r EcCreateSRISyncResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcCreateSRISyncResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcCreateSRISyncResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// EcGetSRISyncRunResponse200Headers the declared response headers of an HTTP 200 response for EcGetSRISyncRun
+type EcGetSRISyncRunResponse200Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcGetSRISyncRunResponse401Headers the declared response headers of an HTTP 401 response for EcGetSRISyncRun
+type EcGetSRISyncRunResponse401Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcGetSRISyncRunResponse404Headers the declared response headers of an HTTP 404 response for EcGetSRISyncRun
+type EcGetSRISyncRunResponse404Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcGetSRISyncRunResponse409Headers the declared response headers of an HTTP 409 response for EcGetSRISyncRun
+type EcGetSRISyncRunResponse409Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcGetSRISyncRunResponse422Headers the declared response headers of an HTTP 422 response for EcGetSRISyncRun
+type EcGetSRISyncRunResponse422Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// EcGetSRISyncRunResponse429Headers the declared response headers of an HTTP 429 response for EcGetSRISyncRun
+type EcGetSRISyncRunResponse429Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+	RetryAfter      *string
+}
+
+type EcGetSRISyncRunResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SRISyncRun
+	// ApplicationProblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationProblemJSON401 *Problem
+	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationProblemJSON403 *KeyNotPermitted
+	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationProblemJSON404 *Problem
+	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationProblemJSON409 *Problem
+	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationProblemJSON422 *Problem
+	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationProblemJSON429 *RateLimited
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *EcGetSRISyncRunResponse200Headers
+	// Headers401 the parsed response headers for an HTTP 401 response
+	Headers401 *EcGetSRISyncRunResponse401Headers
+	// Headers404 the parsed response headers for an HTTP 404 response
+	Headers404 *EcGetSRISyncRunResponse404Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *EcGetSRISyncRunResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *EcGetSRISyncRunResponse422Headers
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *EcGetSRISyncRunResponse429Headers
+}
+
+// Status returns HTTPResponse.Status
+func (r EcGetSRISyncRunResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcGetSRISyncRunResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcGetSRISyncRunResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -66538,8 +64504,6 @@ type EcListStockLevelsResponse struct {
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
@@ -66708,8 +64672,6 @@ type EcListStockMovementsResponse struct {
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
@@ -66997,8 +64959,6 @@ type EcCreateWithholdingResponse struct {
 	ApplicationProblemJSON402 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
 	ApplicationProblemJSON409 *Problem
 	// ApplicationProblemJSON413 the response for an HTTP 413 `application/problem+json` response
@@ -67087,8 +65047,6 @@ type EcPreviewWithholdingResponse struct {
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
 	ApplicationProblemJSON409 *Problem
 	// ApplicationProblemJSON413 the response for an HTTP 413 `application/problem+json` response
@@ -67251,12 +65209,6 @@ type StreamEventsResponse401Headers struct {
 	RateLimitPolicy *string
 }
 
-// StreamEventsResponse403Headers the declared response headers of an HTTP 403 response for StreamEvents
-type StreamEventsResponse403Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
 // StreamEventsResponse422Headers the declared response headers of an HTTP 422 response for StreamEvents
 type StreamEventsResponse422Headers struct {
 	RateLimit       *string
@@ -67269,9 +65221,7 @@ type StreamEventsResponse struct {
 	// ApplicationProblemJSON401 the response for an HTTP 401 `application/problem+json` response
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationProblemJSON403 *Problem
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
+	ApplicationProblemJSON403 *KeyNotPermitted
 	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
@@ -67280,8 +65230,6 @@ type StreamEventsResponse struct {
 	Headers200 *StreamEventsResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
 	Headers401 *StreamEventsResponse401Headers
-	// Headers403 the parsed response headers for an HTTP 403 response
-	Headers403 *StreamEventsResponse403Headers
 	// Headers422 the parsed response headers for an HTTP 422 response
 	Headers422 *StreamEventsResponse422Headers
 }
@@ -67404,12 +65352,6 @@ type GetMeResponse401Headers struct {
 	RateLimitPolicy *string
 }
 
-// GetMeResponse403Headers the declared response headers of an HTTP 403 response for GetMe
-type GetMeResponse403Headers struct {
-	RateLimit       *string
-	RateLimitPolicy *string
-}
-
 // GetMeResponse429Headers the declared response headers of an HTTP 429 response for GetMe
 type GetMeResponse429Headers struct {
 	RateLimit       *string
@@ -67425,9 +65367,7 @@ type GetMeResponse struct {
 	// ApplicationProblemJSON401 the response for an HTTP 401 `application/problem+json` response
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
-	ApplicationProblemJSON403 *Problem
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
+	ApplicationProblemJSON403 *KeyNotPermitted
 	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
 	ApplicationProblemJSON422 *HeaderNotValid
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
@@ -67436,8 +65376,6 @@ type GetMeResponse struct {
 	Headers200 *GetMeResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
 	Headers401 *GetMeResponse401Headers
-	// Headers403 the parsed response headers for an HTTP 403 response
-	Headers403 *GetMeResponse403Headers
 	// Headers429 the parsed response headers for an HTTP 429 response
 	Headers429 *GetMeResponse429Headers
 }
@@ -67494,8 +65432,6 @@ type GetUsageResponse struct {
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
 	ApplicationProblemJSON422 *HeaderNotValid
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
@@ -67566,8 +65502,6 @@ type ListWebhookEndpointsResponse struct {
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
@@ -67643,8 +65577,6 @@ type CreateWebhookEndpointResponse struct {
 	ApplicationProblemJSON401 *Problem
 	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
 	ApplicationProblemJSON403 *KeyNotPermitted
-	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
-	ApplicationProblemJSON404 *BusinessNotFound
 	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
 	ApplicationProblemJSON409 *IdempotencyKeyReused
 	// ApplicationProblemJSON413 the response for an HTTP 413 `application/problem+json` response
@@ -68398,51 +66330,6 @@ func (c *ClientWithResponses) EcDownloadAtsWithResponse(ctx context.Context, per
 	return ParseEcDownloadAtsResponse(rsp)
 }
 
-// EcGetBusinessWithResponse Get a business
-//
-// The business with its `kind` and its current certificate, if it has one. Its `issuing` says whether it issues in `live` now and, when it doesn't, what it lacks.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v1/ec/businesses/{id} (the `EcGetBusiness` operationId).
-func (c *ClientWithResponses) EcGetBusinessWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetBusinessResponse, error) {
-	rsp, err := c.EcGetBusiness(ctx, id, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseEcGetBusinessResponse(rsp)
-}
-
-// EcUpdateBusinessWithBodyWithResponse Update a business
-//
-// What the business's documents print: its trade name, its head office's address and contact, the address replies go to, the footer and its resolutions. Only the fields you send change. The legal name, the regime and whether it keeps accounting come from the SRI registry and cannot be edited (`422`). Documents already issued keep the data they were signed with.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /v1/ec/businesses/{id} (the `EcUpdateBusiness` operationId).
-func (c *ClientWithResponses) EcUpdateBusinessWithBodyWithResponse(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcUpdateBusinessResponse, error) {
-	rsp, err := c.EcUpdateBusinessWithBody(ctx, id, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseEcUpdateBusinessResponse(rsp)
-}
-
-// EcUpdateBusinessWithResponse Update a business
-//
-// What the business's documents print: its trade name, its head office's address and contact, the address replies go to, the footer and its resolutions. Only the fields you send change. The legal name, the regime and whether it keeps accounting come from the SRI registry and cannot be edited (`422`). Documents already issued keep the data they were signed with.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /v1/ec/businesses/{id} (the `EcUpdateBusiness` operationId).
-func (c *ClientWithResponses) EcUpdateBusinessWithResponse(ctx context.Context, id ID, body EcUpdateBusinessJSONRequestBody, reqEditors ...RequestEditorFn) (*EcUpdateBusinessResponse, error) {
-	rsp, err := c.EcUpdateBusiness(ctx, id, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseEcUpdateBusinessResponse(rsp)
-}
-
 // EcListCatalogEntriesWithResponse List an SRI table
 //
 // The codes of one of the SRI's tables, each with the value the API takes, its SRI code and name, what it means and whether it is in force; the SRI's messages with what causes each and what to do. Search them with `q`, such as `q=efectivo` in `payment_methods` or `q=cerveza` in `ice`. The same for every caller and environment.
@@ -68565,9 +66452,9 @@ func (c *ClientWithResponses) EcUpdateContactWithResponse(ctx context.Context, i
 
 // EcCreateCreditNoteWithBodyWithResponse Issue credit note
 //
-// A credit note ("nota de crédito") cancels or reduces an authorized invoice: a return, a discount granted afterwards, a corrected price. Name the invoice in `modified_document`: by `document_id` when it was issued in Fiscalbase, and then the `buyer` may be left out and each line given as the invoice line's `code` with the `quantity` credited; or by `number` and `issue_date` for one issued elsewhere, with the `buyer` and the `lines` in full. Say why in `reason`. Its total can't exceed the invoice's `credit_balance`, and an invoice issued to `consumidor_final` takes no credit note.
+// A credit note ("nota de crédito") cancels or reduces an authorized invoice. Reference it in `modified_document` (`document_id` if issued here, letting you omit `buyer` and send line `code` and `quantity`; otherwise `number`, `issue_date`, `buyer` and full `lines`) and state `reason`. Total cannot exceed `credit_balance`, and `consumidor_final` invoices take no credit note.
 //
-// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/credit-notes/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/credit-notes/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -68582,9 +66469,9 @@ func (c *ClientWithResponses) EcCreateCreditNoteWithBodyWithResponse(ctx context
 
 // EcCreateCreditNoteWithResponse Issue credit note
 //
-// A credit note ("nota de crédito") cancels or reduces an authorized invoice: a return, a discount granted afterwards, a corrected price. Name the invoice in `modified_document`: by `document_id` when it was issued in Fiscalbase, and then the `buyer` may be left out and each line given as the invoice line's `code` with the `quantity` credited; or by `number` and `issue_date` for one issued elsewhere, with the `buyer` and the `lines` in full. Say why in `reason`. Its total can't exceed the invoice's `credit_balance`, and an invoice issued to `consumidor_final` takes no credit note.
+// A credit note ("nota de crédito") cancels or reduces an authorized invoice. Reference it in `modified_document` (`document_id` if issued here, letting you omit `buyer` and send line `code` and `quantity`; otherwise `number`, `issue_date`, `buyer` and full `lines`) and state `reason`. Total cannot exceed `credit_balance`, and `consumidor_final` invoices take no credit note.
 //
-// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/credit-notes/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/credit-notes/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -68659,9 +66546,9 @@ func (c *ClientWithResponses) EcResubmitCreditNoteWithResponse(ctx context.Conte
 
 // EcCreateDebitNoteWithBodyWithResponse Issue debit note
 //
-// A debit note ("nota de débito") adds charges to an authorized invoice, such as late payment interest or expenses. Name the invoice in `modified_document` (by `document_id` when it was issued in Fiscalbase, otherwise by `number` and `issue_date`), and give the `buyer`, the `reasons` (each what is charged, its amount and its taxes) and the `payments`.
+// A debit note ("nota de débito") adds charges (interest, expenses) to an authorized invoice. Reference it in `modified_document` (`document_id` if issued here, otherwise `number` and `issue_date`), and send `buyer`, `reasons` (each with description, amount and taxes) and `payments`.
 //
-// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/debit-notes/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/debit-notes/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -68676,9 +66563,9 @@ func (c *ClientWithResponses) EcCreateDebitNoteWithBodyWithResponse(ctx context.
 
 // EcCreateDebitNoteWithResponse Issue debit note
 //
-// A debit note ("nota de débito") adds charges to an authorized invoice, such as late payment interest or expenses. Name the invoice in `modified_document` (by `document_id` when it was issued in Fiscalbase, otherwise by `number` and `issue_date`), and give the `buyer`, the `reasons` (each what is charged, its amount and its taxes) and the `payments`.
+// A debit note ("nota de débito") adds charges (interest, expenses) to an authorized invoice. Reference it in `modified_document` (`document_id` if issued here, otherwise `number` and `issue_date`), and send `buyer`, `reasons` (each with description, amount and taxes) and `payments`.
 //
-// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/debit-notes/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/debit-notes/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -68753,9 +66640,9 @@ func (c *ClientWithResponses) EcResubmitDebitNoteWithResponse(ctx context.Contex
 
 // EcCreateDeliveryNoteWithBodyWithResponse Issue delivery note
 //
-// A delivery note ("guía de remisión") supports moving goods: it has no amounts. Give where the goods leave from (`origin_address`), the `carrier` and its vehicle `plate`, when the transport starts and ends (`transport_start` not before today), and the `recipients`, each with its address, why the goods move (`reason`), its `items` and, for a sale, the invoice behind it in `support_document`.
+// A delivery note ("guía de remisión") supports moving goods and carries no amounts. Send `origin_address`, `carrier`, vehicle `plate`, transport dates (`transport_start` not before today) and `recipients`, each with address, `reason`, `items` and (for sales) the underlying invoice in `support_document`.
 //
-// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/delivery-notes/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/delivery-notes/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -68770,9 +66657,9 @@ func (c *ClientWithResponses) EcCreateDeliveryNoteWithBodyWithResponse(ctx conte
 
 // EcCreateDeliveryNoteWithResponse Issue delivery note
 //
-// A delivery note ("guía de remisión") supports moving goods: it has no amounts. Give where the goods leave from (`origin_address`), the `carrier` and its vehicle `plate`, when the transport starts and ends (`transport_start` not before today), and the `recipients`, each with its address, why the goods move (`reason`), its `items` and, for a sale, the invoice behind it in `support_document`.
+// A delivery note ("guía de remisión") supports moving goods and carries no amounts. Send `origin_address`, `carrier`, vehicle `plate`, transport dates (`transport_start` not before today) and `recipients`, each with address, `reason`, `items` and (for sales) the underlying invoice in `support_document`.
 //
-// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/delivery-notes/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/delivery-notes/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -69117,7 +67004,7 @@ func (c *ClientWithResponses) EcRenumberDocumentWithResponse(ctx context.Context
 
 // EcPrintDocumentTicketWithResponse Print a document as a shop receipt
 //
-// The document as a shop's receipt, for a thermal printer: everything the PDF prints, with its labels and in its order, laid out for a roll of the `width` and `columns` asked. Each line's price is before IVA, the access key prints as the digits of its number of authorization, and there is no barcode. It answers as soon as the document is numbered, without waiting for the SRI, and the SRI's time then prints once it has authorized it. A document the SRI returned or did not authorize is `409 document_not_authorized`. Two things the tax law sets are kept: a purchase settlement prints two copies, for the supplier to sign, and a Sandbox document says it has no tax validity while a live one does not. `text` is the receipt a console shows, `escpos` the bytes a thermal printer takes (code page 850, one cut per copy), and `pdf` the roll itself, for a browser's print dialog.
+// Thermal shop receipt for the document, laid out for the requested `width` and `columns` with pre-IVA line prices, the access key as authorization number and no barcode. Available as soon as the document is numbered; SRI authorization time appears once authorized (`409 document_not_authorized` if returned or not authorized). Purchase settlements print two copies; Sandbox receipts state they have no tax validity. Formats: `text` (plain receipt), `escpos` (CP850 thermal printer bytes with cut) and `pdf` (printable roll).
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -69357,7 +67244,7 @@ func (c *ClientWithResponses) EcListImportsWithResponse(ctx context.Context, par
 
 // EcCreateImportWithBodyWithResponse Import documents
 //
-// Upload your key's business's authorized documents as `multipart/form-data`, or as JSON with each file in base64 for a client that can't send a form: XML, ZIP or the SRI's key listings, issued and received alike. What the business issued (its history from a previous system) becomes its documents, its numbering moving past them; what another RUC issued to it goes to its received documents (`received`), in `live`, checked against the issuer's signature and the SRI, or in `sandbox`, where any well-formed XML addressed to the business is kept unchecked, as `unconfirmed` and with no tax validity. They are stored and queued: it answers `201` with the import in `queued`. Retrieve it or wait for the `import.completed` event. The same files while their import is still running return that import with `200`, and a repeated `Idempotency-Key` answers the first response again.
+// Uploads authorized documents as `multipart/form-data` or base64 JSON: XML, ZIP or SRI key listings, issued and received together. Documents issued by your business become imported history and advance numbering; those issued to it become received documents (verified against signature and SRI in `live`; kept `unconfirmed` in `sandbox`). Answers `201` with status `queued`; poll or wait for `import.completed`. Uploading the same files while running returns `200` with the active import; reusing `Idempotency-Key` replays the first response.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -69372,7 +67259,7 @@ func (c *ClientWithResponses) EcCreateImportWithBodyWithResponse(ctx context.Con
 
 // EcCreateImportWithResponse Import documents
 //
-// Upload your key's business's authorized documents as `multipart/form-data`, or as JSON with each file in base64 for a client that can't send a form: XML, ZIP or the SRI's key listings, issued and received alike. What the business issued (its history from a previous system) becomes its documents, its numbering moving past them; what another RUC issued to it goes to its received documents (`received`), in `live`, checked against the issuer's signature and the SRI, or in `sandbox`, where any well-formed XML addressed to the business is kept unchecked, as `unconfirmed` and with no tax validity. They are stored and queued: it answers `201` with the import in `queued`. Retrieve it or wait for the `import.completed` event. The same files while their import is still running return that import with `200`, and a repeated `Idempotency-Key` answers the first response again.
+// Uploads authorized documents as `multipart/form-data` or base64 JSON: XML, ZIP or SRI key listings, issued and received together. Documents issued by your business become imported history and advance numbering; those issued to it become received documents (verified against signature and SRI in `live`; kept `unconfirmed` in `sandbox`). Answers `201` with status `queued`; poll or wait for `import.completed`. Uploading the same files while running returns `200` with the active import; reusing `Idempotency-Key` replays the first response.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -69432,9 +67319,9 @@ func (c *ClientWithResponses) EcListImportItemsWithResponse(ctx context.Context,
 
 // EcCreateInvoiceWithBodyWithResponse Issue invoice
 //
-// An invoice ("factura") records a sale. Its body needs the `buyer` (identified by `ruc`, `cedula`, `pasaporte` or `exterior`, or `consumidor_final` for a sale of at most USD 50), the `lines`, each with its taxes (one `iva`, and an `ice` or `irbpnr` where they apply), and the `payments`, which add up to the total (a single payment may leave out its amount). Fiscalbase computes every total from the lines. Look up codes with `GET /v1/ec/catalogs/{table}` (`payment_methods`, `iva_rates`, `ice`). To cancel or reduce an invoice later, issue a credit note; to add charges, a debit note.
+// An invoice ("factura") records a sale. Send `buyer` (`ruc`, `cedula`, `pasaporte`, `exterior`, or `consumidor_final` up to USD 50), `lines` (each with one `iva`, plus `ice` or `irbpnr` when applicable) and `payments` matching the total (a single payment may omit `amount`). Fiscalbase computes totals. Look up codes at `GET /v1/ec/catalogs/{table}`. Adjust later with credit or debit notes.
 //
-// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/invoices/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/invoices/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -69449,9 +67336,9 @@ func (c *ClientWithResponses) EcCreateInvoiceWithBodyWithResponse(ctx context.Co
 
 // EcCreateInvoiceWithResponse Issue invoice
 //
-// An invoice ("factura") records a sale. Its body needs the `buyer` (identified by `ruc`, `cedula`, `pasaporte` or `exterior`, or `consumidor_final` for a sale of at most USD 50), the `lines`, each with its taxes (one `iva`, and an `ice` or `irbpnr` where they apply), and the `payments`, which add up to the total (a single payment may leave out its amount). Fiscalbase computes every total from the lines. Look up codes with `GET /v1/ec/catalogs/{table}` (`payment_methods`, `iva_rates`, `ice`). To cancel or reduce an invoice later, issue a credit note; to add charges, a debit note.
+// An invoice ("factura") records a sale. Send `buyer` (`ruc`, `cedula`, `pasaporte`, `exterior`, or `consumidor_final` up to USD 50), `lines` (each with one `iva`, plus `ice` or `irbpnr` when applicable) and `payments` matching the total (a single payment may omit `amount`). Fiscalbase computes totals. Look up codes at `GET /v1/ec/catalogs/{table}`. Adjust later with credit or debit notes.
 //
-// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/invoices/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/invoices/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -69522,126 +67409,6 @@ func (c *ClientWithResponses) EcResubmitInvoiceWithResponse(ctx context.Context,
 		return nil, err
 	}
 	return ParseEcResubmitInvoiceResponse(rsp)
-}
-
-// EcGetInvoiceReturnableWithResponse What can still be returned of an invoice
-//
-// Each line the invoice sold and how much of it the credit notes already took, from the invoice and the credit notes that stand against it: what a return screen steps through. A credit note that returns more of a line than is left is refused (`credited_quantity_exceeds_left`). A credit note line is a return of an invoice line when it has the same `code` (or, without one, the same description) at the same unit price. Only an authorized invoice can be credited.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v1/ec/invoices/{id}/returnable (the `EcGetInvoiceReturnable` operationId).
-func (c *ClientWithResponses) EcGetInvoiceReturnableWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetInvoiceReturnableResponse, error) {
-	rsp, err := c.EcGetInvoiceReturnable(ctx, id, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseEcGetInvoiceReturnableResponse(rsp)
-}
-
-// EcListProductCategoriesWithResponse List the product categories
-//
-// How your key's business groups what it sells in its environment, newest first. Sort by `position` to show them in the order the business chose.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v1/ec/product-categories (the `EcListProductCategories` operationId).
-func (c *ClientWithResponses) EcListProductCategoriesWithResponse(ctx context.Context, params *EcListProductCategoriesParams, reqEditors ...RequestEditorFn) (*EcListProductCategoriesResponse, error) {
-	rsp, err := c.EcListProductCategories(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseEcListProductCategoriesResponse(rsp)
-}
-
-// EcCreateProductCategoryWithBodyWithResponse Add a product category
-//
-// Adds a category to group the catalog's products under: a name, unique in your business, and its place among the others.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v1/ec/product-categories (the `EcCreateProductCategory` operationId).
-func (c *ClientWithResponses) EcCreateProductCategoryWithBodyWithResponse(ctx context.Context, params *EcCreateProductCategoryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcCreateProductCategoryResponse, error) {
-	rsp, err := c.EcCreateProductCategoryWithBody(ctx, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseEcCreateProductCategoryResponse(rsp)
-}
-
-// EcCreateProductCategoryWithResponse Add a product category
-//
-// Adds a category to group the catalog's products under: a name, unique in your business, and its place among the others.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v1/ec/product-categories (the `EcCreateProductCategory` operationId).
-func (c *ClientWithResponses) EcCreateProductCategoryWithResponse(ctx context.Context, params *EcCreateProductCategoryParams, body EcCreateProductCategoryJSONRequestBody, reqEditors ...RequestEditorFn) (*EcCreateProductCategoryResponse, error) {
-	rsp, err := c.EcCreateProductCategory(ctx, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseEcCreateProductCategoryResponse(rsp)
-}
-
-// EcDeleteProductCategoryWithResponse Delete a product category
-//
-// Deletes a category no product names, archived ones included: move them to another category or clear their `category_id` first.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /v1/ec/product-categories/{id} (the `EcDeleteProductCategory` operationId).
-func (c *ClientWithResponses) EcDeleteProductCategoryWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcDeleteProductCategoryResponse, error) {
-	rsp, err := c.EcDeleteProductCategory(ctx, id, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseEcDeleteProductCategoryResponse(rsp)
-}
-
-// EcGetProductCategoryWithResponse Retrieve a product category
-//
-// One category of the catalog by its id.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v1/ec/product-categories/{id} (the `EcGetProductCategory` operationId).
-func (c *ClientWithResponses) EcGetProductCategoryWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetProductCategoryResponse, error) {
-	rsp, err := c.EcGetProductCategory(ctx, id, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseEcGetProductCategoryResponse(rsp)
-}
-
-// EcUpdateProductCategoryWithBodyWithResponse Change a product category
-//
-// Changes a category's name or its place among the others: only what you send.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /v1/ec/product-categories/{id} (the `EcUpdateProductCategory` operationId).
-func (c *ClientWithResponses) EcUpdateProductCategoryWithBodyWithResponse(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcUpdateProductCategoryResponse, error) {
-	rsp, err := c.EcUpdateProductCategoryWithBody(ctx, id, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseEcUpdateProductCategoryResponse(rsp)
-}
-
-// EcUpdateProductCategoryWithResponse Change a product category
-//
-// Changes a category's name or its place among the others: only what you send.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /v1/ec/product-categories/{id} (the `EcUpdateProductCategory` operationId).
-func (c *ClientWithResponses) EcUpdateProductCategoryWithResponse(ctx context.Context, id ID, body EcUpdateProductCategoryJSONRequestBody, reqEditors ...RequestEditorFn) (*EcUpdateProductCategoryResponse, error) {
-	rsp, err := c.EcUpdateProductCategory(ctx, id, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseEcUpdateProductCategoryResponse(rsp)
 }
 
 // EcListProductsWithResponse List the products
@@ -69736,9 +67503,9 @@ func (c *ClientWithResponses) EcUpdateProductWithResponse(ctx context.Context, i
 
 // EcCreatePurchaseSettlementWithBodyWithResponse Issue purchase settlement
 //
-// A purchase settlement ("liquidación de compra") is issued by the buyer when the seller can't invoice, such as a person without a RUC. Give the `supplier`, the `lines` (IVA is the only tax it takes) and the `payments`. Renta and IVA withheld from such a purchase go on a withholding receipt.
+// A purchase settlement ("liquidación de compra") is issued by the buyer when a seller cannot invoice, such as a person without a RUC. Send `supplier`, `lines` (IVA only) and `payments`. Record renta and IVA withholdings on a separate withholding receipt.
 //
-// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/purchase-settlements/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/purchase-settlements/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -69753,9 +67520,9 @@ func (c *ClientWithResponses) EcCreatePurchaseSettlementWithBodyWithResponse(ctx
 
 // EcCreatePurchaseSettlementWithResponse Issue purchase settlement
 //
-// A purchase settlement ("liquidación de compra") is issued by the buyer when the seller can't invoice, such as a person without a RUC. Give the `supplier`, the `lines` (IVA is the only tax it takes) and the `payments`. Renta and IVA withheld from such a purchase go on a withholding receipt.
+// A purchase settlement ("liquidación de compra") is issued by the buyer when a seller cannot invoice, such as a person without a RUC. Send `supplier`, `lines` (IVA only) and `payments`. Record renta and IVA withholdings on a separate withholding receipt.
 //
-// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/purchase-settlements/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/purchase-settlements/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -69826,36 +67593,6 @@ func (c *ClientWithResponses) EcResubmitPurchaseSettlementWithResponse(ctx conte
 		return nil, err
 	}
 	return ParseEcResubmitPurchaseSettlementResponse(rsp)
-}
-
-// EcSetSettlementTaxSupportWithBodyWithResponse Set a purchase settlement's tax support
-//
-// Classify an authorized purchase settlement for the ATS. Send null to use the associated withholding's tax support when available.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /v1/ec/purchase-settlements/{id}/tax-support (the `EcSetSettlementTaxSupport` operationId).
-func (c *ClientWithResponses) EcSetSettlementTaxSupportWithBodyWithResponse(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcSetSettlementTaxSupportResponse, error) {
-	rsp, err := c.EcSetSettlementTaxSupportWithBody(ctx, id, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseEcSetSettlementTaxSupportResponse(rsp)
-}
-
-// EcSetSettlementTaxSupportWithResponse Set a purchase settlement's tax support
-//
-// Classify an authorized purchase settlement for the ATS. Send null to use the associated withholding's tax support when available.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /v1/ec/purchase-settlements/{id}/tax-support (the `EcSetSettlementTaxSupport` operationId).
-func (c *ClientWithResponses) EcSetSettlementTaxSupportWithResponse(ctx context.Context, id ID, body EcSetSettlementTaxSupportJSONRequestBody, reqEditors ...RequestEditorFn) (*EcSetSettlementTaxSupportResponse, error) {
-	rsp, err := c.EcSetSettlementTaxSupport(ctx, id, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseEcSetSettlementTaxSupportResponse(rsp)
 }
 
 // EcListQuotesWithResponse List the quotes
@@ -70008,21 +67745,6 @@ func (c *ClientWithResponses) EcConvertQuoteWithResponse(ctx context.Context, id
 	return ParseEcConvertQuoteResponse(rsp)
 }
 
-// EcDuplicateQuoteWithResponse Duplicate a quote
-//
-// A new `draft` with the same document and `metadata`, numbered next, dated today and valid as many days as the original was. Tells `quote.created`.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v1/ec/quotes/{id}/duplicate (the `EcDuplicateQuote` operationId).
-func (c *ClientWithResponses) EcDuplicateQuoteWithResponse(ctx context.Context, id ID, params *EcDuplicateQuoteParams, reqEditors ...RequestEditorFn) (*EcDuplicateQuoteResponse, error) {
-	rsp, err := c.EcDuplicateQuote(ctx, id, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseEcDuplicateQuoteResponse(rsp)
-}
-
 // EcDownloadQuotePDFWithResponse Download a quote's PDF
 //
 // Its current version on A4, in the PDF's layout, marked as a quote without tax validity: no access key, authorization or barcode.
@@ -70128,6 +67850,21 @@ func (c *ClientWithResponses) EcUpdateReceivedDocumentWithResponse(ctx context.C
 	return ParseEcUpdateReceivedDocumentResponse(rsp)
 }
 
+// EcDownloadReceivedDocumentPDFWithResponse Download a received document's RIDE PDF
+//
+// The A4 RIDE PDF rendered on demand from the stored SRI XML and cached in storage. `409` when its XML never arrived; `503` when the renderer is unavailable.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/ec/received-documents/{id}/pdf (the `EcDownloadReceivedDocumentPDF` operationId).
+func (c *ClientWithResponses) EcDownloadReceivedDocumentPDFWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcDownloadReceivedDocumentPDFResponse, error) {
+	rsp, err := c.EcDownloadReceivedDocumentPDF(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcDownloadReceivedDocumentPDFResponse(rsp)
+}
+
 // EcDownloadReceivedDocumentXMLWithResponse Download a received document's XML
 //
 // The SRI `autorizacion` with the signed document inside, as stored. `409` when its XML never arrived (listed only by a report, or out of the SRI's window).
@@ -70160,7 +67897,7 @@ func (c *ClientWithResponses) EcListSeriesWithResponse(ctx context.Context, para
 
 // EcCreateSeriesWithBodyWithResponse Open a series
 //
-// Opens a Fiscalbase series in your key's environment. Outside `sandbox`, the establishment must be listed as open for the RUC in the SRI registry; its address comes from there. At a live business a key or an agent opens a series only at an emission point the business already has (`GET /v1/ec/emission-points`): a new emission point is a person's to open, in the console (`422 emission_point_not_open` at `emission_point`). One already there is `409 series_exists`, with its `series_id`. An emission point another system used in the last 24 months is `409 series_used_elsewhere`, with `suggested_establishment` and `suggested_emission_point`, and the other system's `series_id` when its series of the type is there: a person takes that one over in the console, in Sucursales y cajas. Send an `Idempotency-Key` to retry safely. At a live business, a series turned on at an establishment where it issues nowhere yet counts toward its plan's establishments: past them it is `402 plan_limit` (`establishment_limit_reached`, with `limit` and the `plan` that allows more); establishments it already issues at are never refused.
+// Opens a Fiscalbase series in your key's environment. Outside `sandbox`, the establishment must be open in the SRI registry. On a live business, API keys can only open series at existing emission points (`GET /v1/ec/emission-points`; `422 emission_point_not_open` otherwise). Returns `409 series_exists` (with `series_id`) if already open, or `409 series_used_elsewhere` (with suggested point) if another system used it in the last 24 months. New live establishments count toward plan limits (`402 establishment_limit_reached`); SRI outages return `503 registry_unavailable`. Send `Idempotency-Key` to retry safely.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -70175,7 +67912,7 @@ func (c *ClientWithResponses) EcCreateSeriesWithBodyWithResponse(ctx context.Con
 
 // EcCreateSeriesWithResponse Open a series
 //
-// Opens a Fiscalbase series in your key's environment. Outside `sandbox`, the establishment must be listed as open for the RUC in the SRI registry; its address comes from there. At a live business a key or an agent opens a series only at an emission point the business already has (`GET /v1/ec/emission-points`): a new emission point is a person's to open, in the console (`422 emission_point_not_open` at `emission_point`). One already there is `409 series_exists`, with its `series_id`. An emission point another system used in the last 24 months is `409 series_used_elsewhere`, with `suggested_establishment` and `suggested_emission_point`, and the other system's `series_id` when its series of the type is there: a person takes that one over in the console, in Sucursales y cajas. Send an `Idempotency-Key` to retry safely. At a live business, a series turned on at an establishment where it issues nowhere yet counts toward its plan's establishments: past them it is `402 plan_limit` (`establishment_limit_reached`, with `limit` and the `plan` that allows more); establishments it already issues at are never refused.
+// Opens a Fiscalbase series in your key's environment. Outside `sandbox`, the establishment must be open in the SRI registry. On a live business, API keys can only open series at existing emission points (`GET /v1/ec/emission-points`; `422 emission_point_not_open` otherwise). Returns `409 series_exists` (with `series_id`) if already open, or `409 series_used_elsewhere` (with suggested point) if another system used it in the last 24 months. New live establishments count toward plan limits (`402 establishment_limit_reached`); SRI outages return `503 registry_unavailable`. Send `Idempotency-Key` to retry safely.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -70205,7 +67942,7 @@ func (c *ClientWithResponses) EcGetSeriesWithResponse(ctx context.Context, id ID
 
 // EcUpdateSeriesWithBodyWithResponse Activate, deactivate or advance a series
 //
-// Changes a Fiscalbase series: `active` turns it on or off, and `next_number` moves its numbering forward, like the initial sequence number of the SRI's Facturador, to continue after the last number another system used (`422` at `next_number` if the series already handed it out). Send either or both. Documents already numbered keep their number. Only a Fiscalbase series (`409 series_not_fiscalbase` for another system's). Turning one on outside `sandbox` checks that the SRI still lists its establishment as open. At a live business, a series turned on at an establishment where it issues nowhere yet counts toward its plan's establishments: past them it is `402 plan_limit` (`establishment_limit_reached`, with `limit` and the `plan` that allows more); establishments it already issues at are never refused. `series.updated` says what changed.
+// Updates a Fiscalbase series (`409 series_not_fiscalbase` for other systems'): toggle `active`, advance `next_number` forward (`422 next_number_taken` if already issued), or both. Already-numbered documents keep their numbers. Activating outside `sandbox` verifies the establishment is open in the SRI registry (`503 registry_unavailable` on outage). On live businesses, activating at a new establishment counts toward plan limits (`402 establishment_limit_reached`). Emits `series.updated` with changed fields.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -70220,7 +67957,7 @@ func (c *ClientWithResponses) EcUpdateSeriesWithBodyWithResponse(ctx context.Con
 
 // EcUpdateSeriesWithResponse Activate, deactivate or advance a series
 //
-// Changes a Fiscalbase series: `active` turns it on or off, and `next_number` moves its numbering forward, like the initial sequence number of the SRI's Facturador, to continue after the last number another system used (`422` at `next_number` if the series already handed it out). Send either or both. Documents already numbered keep their number. Only a Fiscalbase series (`409 series_not_fiscalbase` for another system's). Turning one on outside `sandbox` checks that the SRI still lists its establishment as open. At a live business, a series turned on at an establishment where it issues nowhere yet counts toward its plan's establishments: past them it is `402 plan_limit` (`establishment_limit_reached`, with `limit` and the `plan` that allows more); establishments it already issues at are never refused. `series.updated` says what changed.
+// Updates a Fiscalbase series (`409 series_not_fiscalbase` for other systems'): toggle `active`, advance `next_number` forward (`422 next_number_taken` if already issued), or both. Already-numbered documents keep their numbers. Activating outside `sandbox` verifies the establishment is open in the SRI registry (`503 registry_unavailable` on outage). On live businesses, activating at a new establishment counts toward plan limits (`402 establishment_limit_reached`). Emits `series.updated` with changed fields.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -70246,66 +67983,6 @@ func (c *ClientWithResponses) EcListSeriesGapsWithResponse(ctx context.Context, 
 		return nil, err
 	}
 	return ParseEcListSeriesGapsResponse(rsp)
-}
-
-// EcListSRISyncRunsWithResponse List SRI received-document sync runs
-//
-// Lists automatic and manual SRI received-document sync runs for the business, newest first.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v1/ec/sri-sync (the `EcListSRISyncRuns` operationId).
-func (c *ClientWithResponses) EcListSRISyncRunsWithResponse(ctx context.Context, params *EcListSRISyncRunsParams, reqEditors ...RequestEditorFn) (*EcListSRISyncRunsResponse, error) {
-	rsp, err := c.EcListSRISyncRuns(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseEcListSRISyncRunsResponse(rsp)
-}
-
-// EcCreateSRISyncWithBodyWithResponse Trigger an automatic SRI received-documents sync
-//
-// Queues a received-documents sync (automatic catch-up up to 31 days, or an explicit historical backfill up to 4 years walked month by month, ending yesterday) for a connected live business on Pro or higher. Returns an existing in-flight run when one is already queued or running.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v1/ec/sri-sync (the `EcCreateSRISync` operationId).
-func (c *ClientWithResponses) EcCreateSRISyncWithBodyWithResponse(ctx context.Context, params *EcCreateSRISyncParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcCreateSRISyncResponse, error) {
-	rsp, err := c.EcCreateSRISyncWithBody(ctx, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseEcCreateSRISyncResponse(rsp)
-}
-
-// EcCreateSRISyncWithResponse Trigger an automatic SRI received-documents sync
-//
-// Queues a received-documents sync (automatic catch-up up to 31 days, or an explicit historical backfill up to 4 years walked month by month, ending yesterday) for a connected live business on Pro or higher. Returns an existing in-flight run when one is already queued or running.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v1/ec/sri-sync (the `EcCreateSRISync` operationId).
-func (c *ClientWithResponses) EcCreateSRISyncWithResponse(ctx context.Context, params *EcCreateSRISyncParams, body EcCreateSRISyncJSONRequestBody, reqEditors ...RequestEditorFn) (*EcCreateSRISyncResponse, error) {
-	rsp, err := c.EcCreateSRISync(ctx, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseEcCreateSRISyncResponse(rsp)
-}
-
-// EcGetSRISyncRunWithResponse Get one SRI sync run
-//
-// Returns the current status, date window and document counts of one SRI received-documents sync run.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v1/ec/sri-sync/{id} (the `EcGetSRISyncRun` operationId).
-func (c *ClientWithResponses) EcGetSRISyncRunWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetSRISyncRunResponse, error) {
-	rsp, err := c.EcGetSRISyncRun(ctx, id, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseEcGetSRISyncRunResponse(rsp)
 }
 
 // EcGetSRIInvoiceWithResponse Read an invoice from the SRI
@@ -70336,6 +68013,66 @@ func (c *ClientWithResponses) EcGetSRIStatusWithResponse(ctx context.Context, re
 		return nil, err
 	}
 	return ParseEcGetSRIStatusResponse(rsp)
+}
+
+// EcListSRISyncRunsWithResponse List SRI received-document sync runs
+//
+// Lists automatic and manual SRI received-document sync runs for the business, newest first.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/ec/sri/sync-runs (the `EcListSRISyncRuns` operationId).
+func (c *ClientWithResponses) EcListSRISyncRunsWithResponse(ctx context.Context, params *EcListSRISyncRunsParams, reqEditors ...RequestEditorFn) (*EcListSRISyncRunsResponse, error) {
+	rsp, err := c.EcListSRISyncRuns(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcListSRISyncRunsResponse(rsp)
+}
+
+// EcCreateSRISyncWithBodyWithResponse Trigger an automatic SRI received-documents sync
+//
+// Queues a received-documents sync (automatic catch-up up to 31 days, or an explicit historical backfill up to 4 years walked month by month, ending yesterday) for a connected live business on Pro or higher. Returns an existing in-flight run when one is already queued or running.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/ec/sri/sync-runs (the `EcCreateSRISync` operationId).
+func (c *ClientWithResponses) EcCreateSRISyncWithBodyWithResponse(ctx context.Context, params *EcCreateSRISyncParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcCreateSRISyncResponse, error) {
+	rsp, err := c.EcCreateSRISyncWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcCreateSRISyncResponse(rsp)
+}
+
+// EcCreateSRISyncWithResponse Trigger an automatic SRI received-documents sync
+//
+// Queues a received-documents sync (automatic catch-up up to 31 days, or an explicit historical backfill up to 4 years walked month by month, ending yesterday) for a connected live business on Pro or higher. Returns an existing in-flight run when one is already queued or running.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/ec/sri/sync-runs (the `EcCreateSRISync` operationId).
+func (c *ClientWithResponses) EcCreateSRISyncWithResponse(ctx context.Context, params *EcCreateSRISyncParams, body EcCreateSRISyncJSONRequestBody, reqEditors ...RequestEditorFn) (*EcCreateSRISyncResponse, error) {
+	rsp, err := c.EcCreateSRISync(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcCreateSRISyncResponse(rsp)
+}
+
+// EcGetSRISyncRunWithResponse Get one SRI sync run
+//
+// Returns the current status, date window and document counts of one SRI received-documents sync run.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/ec/sri/sync-runs/{id} (the `EcGetSRISyncRun` operationId).
+func (c *ClientWithResponses) EcGetSRISyncRunWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetSRISyncRunResponse, error) {
+	rsp, err := c.EcGetSRISyncRun(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcGetSRISyncRunResponse(rsp)
 }
 
 // EcCreateStockAdjustmentWithBodyWithResponse Adjust the stock
@@ -70505,9 +68242,9 @@ func (c *ClientWithResponses) EcSuggestWithholdingsWithResponse(ctx context.Cont
 
 // EcCreateWithholdingWithBodyWithResponse Issue withholding
 //
-// A withholding receipt ("comprobante de retención") records what you, as the buyer, withhold of renta, IVA or ISD from a supplier's documents. Give the `supplier` and, in `support_documents`, each document withheld from (usually the supplier's invoice: its number, date, access key, `tax_support`, subtotal, total, taxes and payments) with its `withholdings`. `POST /v1/ec/withholding-suggestions` builds that entry from the invoice's access key, with the renta code and IVA percent that apply; `GET /v1/ec/catalogs/renta_withholdings`, `iva_withholdings` and `tax_support` explain the codes.
+// A withholding receipt ("comprobante de retención") records renta, IVA or ISD withheld from supplier documents. Send `supplier` and `support_documents` (number, date, access key, `tax_support`, amounts, taxes, payments and `withholdings`). Optional `fiscal_period` (`YYYY-MM`) defaults to the support documents' issue month. `POST /v1/ec/withholding-suggestions` builds entries from an access key; `GET /v1/ec/catalogs/{table}` lists codes.
 //
-// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/withholdings/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/withholdings/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -70522,9 +68259,9 @@ func (c *ClientWithResponses) EcCreateWithholdingWithBodyWithResponse(ctx contex
 
 // EcCreateWithholdingWithResponse Issue withholding
 //
-// A withholding receipt ("comprobante de retención") records what you, as the buyer, withhold of renta, IVA or ISD from a supplier's documents. Give the `supplier` and, in `support_documents`, each document withheld from (usually the supplier's invoice: its number, date, access key, `tax_support`, subtotal, total, taxes and payments) with its `withholdings`. `POST /v1/ec/withholding-suggestions` builds that entry from the invoice's access key, with the renta code and IVA percent that apply; `GET /v1/ec/catalogs/renta_withholdings`, `iva_withholdings` and `tax_support` explain the codes.
+// A withholding receipt ("comprobante de retención") records renta, IVA or ISD withheld from supplier documents. Send `supplier` and `support_documents` (number, date, access key, `tax_support`, amounts, taxes, payments and `withholdings`). Optional `fiscal_period` (`YYYY-MM`) defaults to the support documents' issue month. `POST /v1/ec/withholding-suggestions` builds entries from an access key; `GET /v1/ec/catalogs/{table}` lists codes.
 //
-// Issuing numbers the document, stores it and queues it to be signed and sent to the SRI, all at once: the issue date is today in Ecuador. The status then advances on its own (`pending`, `submitted`, then `authorized`, `returned` or `not_authorized`): the SRI's decision arrives on the event stream (`GET /v1/events`) and as a webhook, and retrieving the document shows it. A refused document says why in `sri_messages`, each with its `remedy`. Check the body first with `POST /v1/ec/withholdings/preview`, which spends no number, and pass its `preview_id` to issue exactly what was previewed. The `Idempotency-Key` header is required (`422 idempotency_key_required` without it): a retry with the same key and body answers the first response, status included, without numbering another document.
+// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/withholdings/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -70599,9 +68336,9 @@ func (c *ClientWithResponses) EcResubmitWithholdingWithResponse(ctx context.Cont
 
 // StreamEventsWithResponse Stream events
 //
-// Your key's business's events in its environment, as [server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html), from the moment it opens: the same events, in the same envelope, as the webhooks POST, except that the agent a person connected hears only the events whose `data` the person reads through that resource's own `GET`, with their role and their establishments (`id`, `type`, `api_version`, `timestamp`, `data`, the resource as its `GET` answers it; every type and its `data` is in the document's `webhooks`). Each event is one message whose `data` is that JSON and whose `id` is the event's; they come in the order they were stored. A `read_only` key opens it too.
+// Streams your business's events as [Server-Sent Events](https://html.spec.whatwg.org/multipage/server-sent-events.html) in the same JSON envelope as webhooks (`id`, `type`, `api_version`, `timestamp`, `data`). Available to `read_only` keys too.
 //
-// Resume with `Last-Event-ID`, which an `EventSource` sends by itself when it reconnects, or with `cursor`: the events after that one are sent first, from those kept (90 days), then the new ones. A stream opened without either starts after the business's newest event, whose `id` it sends first with no message, so a client that hears nothing still resumes from there. A comment line every 18 seconds keeps it open; after about 90 seconds it ends, with `retry: 1000`, and the client opens it again from its last event. A key holds at most 5 open at once: one more is `429 event_streams_exhausted` with `Retry-After`.
+// Resume with `Last-Event-ID` or `cursor` to replay events kept for 90 days before live delivery; without either, it starts after the newest event and sends its `id` first. Heartbeats arrive every 18 seconds; streams close after about 90 seconds with `retry: 1000` for automatic reconnect. Maximum 5 open streams per key (`429 event_streams_exhausted`).
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -70616,7 +68353,7 @@ func (c *ClientWithResponses) StreamEventsWithResponse(ctx context.Context, para
 
 // GetEventWithResponse Retrieve an event
 //
-// One event of your key's business in its environment, in the envelope its webhook delivery and the stream carried: for a receiver that lost a delivery, or wants to check one it got against what was sent. The agent a person connected reads only an event whose `data` the person reads through that resource's own `GET`; any other is `404 event_not_found`. Events are kept 90 days.
+// One event of your key's business in its environment, with the envelope fields its webhook delivery and the stream carried plus `object: "event"`: for a receiver that lost a delivery, or wants to check one it got against what was sent. The agent a person connected reads only an event whose `data` the person reads through that resource's own `GET`; any other is `404 event_not_found`. Events are kept 90 days.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -70811,7 +68548,7 @@ func (c *ClientWithResponses) ResendWebhookDeliveryWithResponse(ctx context.Cont
 
 // ReplayWebhookEndpointWithBodyWithResponse Replay events to an endpoint
 //
-// Delivers again what the endpoint's business and environment told since `since`, of the types `types` names (every type the endpoint hears without it), each delivery's payload saying `replay: true`. Received documents come first, every one issued since that day however long ago, as `received_document.created` with the id derived from its access key; then every other event recorded since that day, in the order it happened, under its own id. Events are kept 90 days, so nothing older than that is replayed but received documents. A receiver that deduplicates by `webhook-id` sees an event delivered live and again as one. It runs in the background, one per endpoint at a time; the endpoint's `replay` shows its progress. Answers `202` with the replay.
+// Replays events from `since` onward for the requested `types` (or all subscribed types), marking each payload `replay: true`. Received documents issued since `since` replay first as `received_document.created` (any age); other events follow in order from the 90-day retention window with their original `webhook-id` for deduplication. Runs asynchronously, one replay per endpoint at a time (`409 replay_running`); check progress on the endpoint's `replay` field. Answers `202`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -70826,7 +68563,7 @@ func (c *ClientWithResponses) ReplayWebhookEndpointWithBodyWithResponse(ctx cont
 
 // ReplayWebhookEndpointWithResponse Replay events to an endpoint
 //
-// Delivers again what the endpoint's business and environment told since `since`, of the types `types` names (every type the endpoint hears without it), each delivery's payload saying `replay: true`. Received documents come first, every one issued since that day however long ago, as `received_document.created` with the id derived from its access key; then every other event recorded since that day, in the order it happened, under its own id. Events are kept 90 days, so nothing older than that is replayed but received documents. A receiver that deduplicates by `webhook-id` sees an event delivered live and again as one. It runs in the background, one per endpoint at a time; the endpoint's `replay` shows its progress. Answers `202` with the replay.
+// Replays events from `since` onward for the requested `types` (or all subscribed types), marking each payload `replay: true`. Received documents issued since `since` replay first as `received_document.created` (any age); other events follow in order from the 90-day retention window with their original `webhook-id` for deduplication. Runs asynchronously, one replay per endpoint at a time (`409 replay_running`); check progress on the endpoint's `replay` field. Answers `202`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -70903,13 +68640,6 @@ func ParseEcGetAtsResponse(rsp *http.Response) (*EcGetAtsResponse, error) {
 			return nil, err
 		}
 		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Problem
@@ -71036,13 +68766,6 @@ func ParseEcDownloadAtsResponse(rsp *http.Response) (*EcDownloadAtsResponse, err
 		}
 		response.ApplicationProblemJSON403 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
-
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Problem
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -71140,332 +68863,6 @@ func ParseEcDownloadAtsResponse(rsp *http.Response) (*EcDownloadAtsResponse, err
 	return response, nil
 }
 
-// ParseEcGetBusinessResponse parses an HTTP response from a EcGetBusinessWithResponse call
-func ParseEcGetBusinessResponse(rsp *http.Response) (*EcGetBusinessResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &EcGetBusinessResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest Business
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest KeyNotPermitted
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest RateLimited
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON429 = &dest
-
-	}
-
-	switch {
-	case rsp.StatusCode == 200:
-		var headers EcGetBusinessResponse200Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers200 = &headers
-	case rsp.StatusCode == 401:
-		var headers EcGetBusinessResponse401Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers401 = &headers
-	case rsp.StatusCode == 404:
-		var headers EcGetBusinessResponse404Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers404 = &headers
-	case rsp.StatusCode == 422:
-		var headers EcGetBusinessResponse422Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers422 = &headers
-	case rsp.StatusCode == 429:
-		var headers EcGetBusinessResponse429Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RetryAfter = &value
-		}
-		response.Headers429 = &headers
-	}
-
-	return response, nil
-}
-
-// ParseEcUpdateBusinessResponse parses an HTTP response from a EcUpdateBusinessWithResponse call
-func ParseEcUpdateBusinessResponse(rsp *http.Response) (*EcUpdateBusinessResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &EcUpdateBusinessResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest Business
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest BodyNotJSON
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest KeyNotPermitted
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
-		var dest BodyTooLarge
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON413 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest RateLimited
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON429 = &dest
-
-	}
-
-	switch {
-	case rsp.StatusCode == 200:
-		var headers EcUpdateBusinessResponse200Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers200 = &headers
-	case rsp.StatusCode == 401:
-		var headers EcUpdateBusinessResponse401Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers401 = &headers
-	case rsp.StatusCode == 404:
-		var headers EcUpdateBusinessResponse404Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers404 = &headers
-	case rsp.StatusCode == 422:
-		var headers EcUpdateBusinessResponse422Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers422 = &headers
-	case rsp.StatusCode == 429:
-		var headers EcUpdateBusinessResponse429Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RetryAfter = &value
-		}
-		response.Headers429 = &headers
-	}
-
-	return response, nil
-}
-
 // ParseEcListCatalogEntriesResponse parses an HTTP response from a EcListCatalogEntriesWithResponse call
 func ParseEcListCatalogEntriesResponse(rsp *http.Response) (*EcListCatalogEntriesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -71500,13 +68897,6 @@ func ParseEcListCatalogEntriesResponse(rsp *http.Response) (*EcListCatalogEntrie
 			return nil, err
 		}
 		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Problem
@@ -71640,13 +69030,6 @@ func ParseEcListCollectionsResponse(rsp *http.Response) (*EcListCollectionsRespo
 		}
 		response.ApplicationProblemJSON403 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
-
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Problem
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -71778,13 +69161,6 @@ func ParseEcListContactsResponse(rsp *http.Response) (*EcListContactsResponse, e
 			return nil, err
 		}
 		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Problem
@@ -71924,13 +69300,6 @@ func ParseEcCreateContactResponse(rsp *http.Response) (*EcCreateContactResponse,
 			return nil, err
 		}
 		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest Problem
@@ -72442,13 +69811,6 @@ func ParseEcCreateCreditNoteResponse(rsp *http.Response) (*EcCreateCreditNoteRes
 		}
 		response.ApplicationProblemJSON403 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
-
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest Problem
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -72642,13 +70004,6 @@ func ParseEcPreviewCreditNoteResponse(rsp *http.Response) (*EcPreviewCreditNoteR
 			return nil, err
 		}
 		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest Problem
@@ -73045,13 +70400,6 @@ func ParseEcCreateDebitNoteResponse(rsp *http.Response) (*EcCreateDebitNoteRespo
 		}
 		response.ApplicationProblemJSON403 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
-
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest Problem
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -73245,13 +70593,6 @@ func ParseEcPreviewDebitNoteResponse(rsp *http.Response) (*EcPreviewDebitNoteRes
 			return nil, err
 		}
 		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest Problem
@@ -73648,13 +70989,6 @@ func ParseEcCreateDeliveryNoteResponse(rsp *http.Response) (*EcCreateDeliveryNot
 		}
 		response.ApplicationProblemJSON403 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
-
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest Problem
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -73848,13 +71182,6 @@ func ParseEcPreviewDeliveryNoteResponse(rsp *http.Response) (*EcPreviewDeliveryN
 			return nil, err
 		}
 		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest Problem
@@ -74236,13 +71563,6 @@ func ParseEcListDocumentsResponse(rsp *http.Response) (*EcListDocumentsResponse,
 			return nil, err
 		}
 		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Problem
@@ -77025,13 +74345,6 @@ func ParseEcListDraftsResponse(rsp *http.Response) (*EcListDraftsResponse, error
 		}
 		response.ApplicationProblemJSON403 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
-
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Problem
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -77170,13 +74483,6 @@ func ParseEcCreateDraftResponse(rsp *http.Response) (*EcCreateDraftResponse, err
 			return nil, err
 		}
 		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest IdempotencyKeyReused
@@ -78068,13 +75374,6 @@ func ParseEcListEmissionPointsResponse(rsp *http.Response) (*EcListEmissionPoint
 		}
 		response.ApplicationProblemJSON403 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
-
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Problem
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -78362,13 +75661,6 @@ func ParseEcListEstablishmentsResponse(rsp *http.Response) (*EcListEstablishment
 			return nil, err
 		}
 		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Problem
@@ -78658,13 +75950,6 @@ func ParseEcListImportsResponse(rsp *http.Response) (*EcListImportsResponse, err
 		}
 		response.ApplicationProblemJSON403 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
-
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Problem
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -78810,13 +76095,6 @@ func ParseEcCreateImportResponse(rsp *http.Response) (*EcCreateImportResponse, e
 			return nil, err
 		}
 		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest Problem
@@ -79528,13 +76806,6 @@ func ParseEcCreateInvoiceResponse(rsp *http.Response) (*EcCreateInvoiceResponse,
 		}
 		response.ApplicationProblemJSON403 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
-
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest Problem
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -79728,13 +76999,6 @@ func ParseEcPreviewInvoiceResponse(rsp *http.Response) (*EcPreviewInvoiceRespons
 			return nil, err
 		}
 		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest Problem
@@ -80082,994 +77346,6 @@ func ParseEcResubmitInvoiceResponse(rsp *http.Response) (*EcResubmitInvoiceRespo
 	return response, nil
 }
 
-// ParseEcGetInvoiceReturnableResponse parses an HTTP response from a EcGetInvoiceReturnableWithResponse call
-func ParseEcGetInvoiceReturnableResponse(rsp *http.Response) (*EcGetInvoiceReturnableResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &EcGetInvoiceReturnableResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest Returnable
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest KeyNotPermitted
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON409 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest RateLimited
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON429 = &dest
-
-	}
-
-	switch {
-	case rsp.StatusCode == 200:
-		var headers EcGetInvoiceReturnableResponse200Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers200 = &headers
-	case rsp.StatusCode == 401:
-		var headers EcGetInvoiceReturnableResponse401Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers401 = &headers
-	case rsp.StatusCode == 404:
-		var headers EcGetInvoiceReturnableResponse404Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers404 = &headers
-	case rsp.StatusCode == 409:
-		var headers EcGetInvoiceReturnableResponse409Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers409 = &headers
-	case rsp.StatusCode == 422:
-		var headers EcGetInvoiceReturnableResponse422Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers422 = &headers
-	case rsp.StatusCode == 429:
-		var headers EcGetInvoiceReturnableResponse429Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RetryAfter = &value
-		}
-		response.Headers429 = &headers
-	}
-
-	return response, nil
-}
-
-// ParseEcListProductCategoriesResponse parses an HTTP response from a EcListProductCategoriesWithResponse call
-func ParseEcListProductCategoriesResponse(rsp *http.Response) (*EcListProductCategoriesResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &EcListProductCategoriesResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ProductCategoryList
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest KeyNotPermitted
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest RateLimited
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON429 = &dest
-
-	}
-
-	switch {
-	case rsp.StatusCode == 200:
-		var headers EcListProductCategoriesResponse200Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers200 = &headers
-	case rsp.StatusCode == 401:
-		var headers EcListProductCategoriesResponse401Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers401 = &headers
-	case rsp.StatusCode == 422:
-		var headers EcListProductCategoriesResponse422Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers422 = &headers
-	case rsp.StatusCode == 429:
-		var headers EcListProductCategoriesResponse429Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RetryAfter = &value
-		}
-		response.Headers429 = &headers
-	}
-
-	return response, nil
-}
-
-// ParseEcCreateProductCategoryResponse parses an HTTP response from a EcCreateProductCategoryWithResponse call
-func ParseEcCreateProductCategoryResponse(rsp *http.Response) (*EcCreateProductCategoryResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &EcCreateProductCategoryResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest ProductCategory
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON201 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest BodyNotJSON
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest KeyNotPermitted
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
-		var dest IdempotencyKeyReused
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON409 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
-		var dest BodyTooLarge
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON413 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest RateLimited
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON429 = &dest
-
-	}
-
-	switch {
-	case rsp.StatusCode == 201:
-		var headers EcCreateProductCategoryResponse201Headers
-		if values := rsp.Header.Values("Location"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "Location", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.Location = value
-		}
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers201 = &headers
-	case rsp.StatusCode == 401:
-		var headers EcCreateProductCategoryResponse401Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers401 = &headers
-	case rsp.StatusCode == 422:
-		var headers EcCreateProductCategoryResponse422Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers422 = &headers
-	case rsp.StatusCode == 429:
-		var headers EcCreateProductCategoryResponse429Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RetryAfter = &value
-		}
-		response.Headers429 = &headers
-	}
-
-	return response, nil
-}
-
-// ParseEcDeleteProductCategoryResponse parses an HTTP response from a EcDeleteProductCategoryWithResponse call
-func ParseEcDeleteProductCategoryResponse(rsp *http.Response) (*EcDeleteProductCategoryResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &EcDeleteProductCategoryResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest KeyNotPermitted
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON409 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest RateLimited
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON429 = &dest
-
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		var headers EcDeleteProductCategoryResponse204Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers204 = &headers
-	case rsp.StatusCode == 401:
-		var headers EcDeleteProductCategoryResponse401Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers401 = &headers
-	case rsp.StatusCode == 404:
-		var headers EcDeleteProductCategoryResponse404Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers404 = &headers
-	case rsp.StatusCode == 409:
-		var headers EcDeleteProductCategoryResponse409Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers409 = &headers
-	case rsp.StatusCode == 422:
-		var headers EcDeleteProductCategoryResponse422Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers422 = &headers
-	case rsp.StatusCode == 429:
-		var headers EcDeleteProductCategoryResponse429Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RetryAfter = &value
-		}
-		response.Headers429 = &headers
-	}
-
-	return response, nil
-}
-
-// ParseEcGetProductCategoryResponse parses an HTTP response from a EcGetProductCategoryWithResponse call
-func ParseEcGetProductCategoryResponse(rsp *http.Response) (*EcGetProductCategoryResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &EcGetProductCategoryResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ProductCategory
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest KeyNotPermitted
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest RateLimited
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON429 = &dest
-
-	}
-
-	switch {
-	case rsp.StatusCode == 200:
-		var headers EcGetProductCategoryResponse200Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers200 = &headers
-	case rsp.StatusCode == 401:
-		var headers EcGetProductCategoryResponse401Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers401 = &headers
-	case rsp.StatusCode == 404:
-		var headers EcGetProductCategoryResponse404Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers404 = &headers
-	case rsp.StatusCode == 422:
-		var headers EcGetProductCategoryResponse422Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers422 = &headers
-	case rsp.StatusCode == 429:
-		var headers EcGetProductCategoryResponse429Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RetryAfter = &value
-		}
-		response.Headers429 = &headers
-	}
-
-	return response, nil
-}
-
-// ParseEcUpdateProductCategoryResponse parses an HTTP response from a EcUpdateProductCategoryWithResponse call
-func ParseEcUpdateProductCategoryResponse(rsp *http.Response) (*EcUpdateProductCategoryResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &EcUpdateProductCategoryResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ProductCategory
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest BodyNotJSON
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest KeyNotPermitted
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
-		var dest BodyTooLarge
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON413 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest RateLimited
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON429 = &dest
-
-	}
-
-	switch {
-	case rsp.StatusCode == 200:
-		var headers EcUpdateProductCategoryResponse200Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers200 = &headers
-	case rsp.StatusCode == 401:
-		var headers EcUpdateProductCategoryResponse401Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers401 = &headers
-	case rsp.StatusCode == 404:
-		var headers EcUpdateProductCategoryResponse404Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers404 = &headers
-	case rsp.StatusCode == 422:
-		var headers EcUpdateProductCategoryResponse422Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers422 = &headers
-	case rsp.StatusCode == 429:
-		var headers EcUpdateProductCategoryResponse429Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RetryAfter = &value
-		}
-		response.Headers429 = &headers
-	}
-
-	return response, nil
-}
-
 // ParseEcListProductsResponse parses an HTTP response from a EcListProductsWithResponse call
 func ParseEcListProductsResponse(rsp *http.Response) (*EcListProductsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -81104,13 +77380,6 @@ func ParseEcListProductsResponse(rsp *http.Response) (*EcListProductsResponse, e
 			return nil, err
 		}
 		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Problem
@@ -81250,13 +77519,6 @@ func ParseEcCreateProductResponse(rsp *http.Response) (*EcCreateProductResponse,
 			return nil, err
 		}
 		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest Problem
@@ -81792,13 +78054,6 @@ func ParseEcCreatePurchaseSettlementResponse(rsp *http.Response) (*EcCreatePurch
 		}
 		response.ApplicationProblemJSON403 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
-
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest Problem
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -81992,13 +78247,6 @@ func ParseEcPreviewPurchaseSettlementResponse(rsp *http.Response) (*EcPreviewPur
 			return nil, err
 		}
 		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest Problem
@@ -82346,172 +78594,6 @@ func ParseEcResubmitPurchaseSettlementResponse(rsp *http.Response) (*EcResubmitP
 	return response, nil
 }
 
-// ParseEcSetSettlementTaxSupportResponse parses an HTTP response from a EcSetSettlementTaxSupportWithResponse call
-func ParseEcSetSettlementTaxSupportResponse(rsp *http.Response) (*EcSetSettlementTaxSupportResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &EcSetSettlementTaxSupportResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest BodyNotJSON
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest KeyNotPermitted
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
-		var dest BodyTooLarge
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON413 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest RateLimited
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON429 = &dest
-
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		var headers EcSetSettlementTaxSupportResponse204Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers204 = &headers
-	case rsp.StatusCode == 401:
-		var headers EcSetSettlementTaxSupportResponse401Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers401 = &headers
-	case rsp.StatusCode == 404:
-		var headers EcSetSettlementTaxSupportResponse404Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers404 = &headers
-	case rsp.StatusCode == 422:
-		var headers EcSetSettlementTaxSupportResponse422Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers422 = &headers
-	case rsp.StatusCode == 429:
-		var headers EcSetSettlementTaxSupportResponse429Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RetryAfter = &value
-		}
-		response.Headers429 = &headers
-	}
-
-	return response, nil
-}
-
 // ParseEcListQuotesResponse parses an HTTP response from a EcListQuotesWithResponse call
 func ParseEcListQuotesResponse(rsp *http.Response) (*EcListQuotesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -82546,13 +78628,6 @@ func ParseEcListQuotesResponse(rsp *http.Response) (*EcListQuotesResponse, error
 			return nil, err
 		}
 		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Problem
@@ -82692,13 +78767,6 @@ func ParseEcCreateQuoteResponse(rsp *http.Response) (*EcCreateQuoteResponse, err
 			return nil, err
 		}
 		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest IdempotencyKeyReused
@@ -83749,176 +79817,6 @@ func ParseEcConvertQuoteResponse(rsp *http.Response) (*EcConvertQuoteResponse, e
 	return response, nil
 }
 
-// ParseEcDuplicateQuoteResponse parses an HTTP response from a EcDuplicateQuoteWithResponse call
-func ParseEcDuplicateQuoteResponse(rsp *http.Response) (*EcDuplicateQuoteResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &EcDuplicateQuoteResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest Quote
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON201 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest KeyNotPermitted
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
-		var dest IdempotencyKeyReused
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON409 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest RateLimited
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON429 = &dest
-
-	}
-
-	switch {
-	case rsp.StatusCode == 201:
-		var headers EcDuplicateQuoteResponse201Headers
-		if values := rsp.Header.Values("Location"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "Location", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.Location = value
-		}
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers201 = &headers
-	case rsp.StatusCode == 401:
-		var headers EcDuplicateQuoteResponse401Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers401 = &headers
-	case rsp.StatusCode == 404:
-		var headers EcDuplicateQuoteResponse404Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers404 = &headers
-	case rsp.StatusCode == 422:
-		var headers EcDuplicateQuoteResponse422Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers422 = &headers
-	case rsp.StatusCode == 429:
-		var headers EcDuplicateQuoteResponse429Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RetryAfter = &value
-		}
-		response.Headers429 = &headers
-	}
-
-	return response, nil
-}
-
 // ParseEcDownloadQuotePDFResponse parses an HTTP response from a EcDownloadQuotePDFWithResponse call
 func ParseEcDownloadQuotePDFResponse(rsp *http.Response) (*EcDownloadQuotePDFResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -84320,13 +80218,6 @@ func ParseEcListReceivedDocumentsResponse(rsp *http.Response) (*EcListReceivedDo
 			return nil, err
 		}
 		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest Problem
@@ -84823,6 +80714,203 @@ func ParseEcUpdateReceivedDocumentResponse(rsp *http.Response) (*EcUpdateReceive
 	return response, nil
 }
 
+// ParseEcDownloadReceivedDocumentPDFResponse parses an HTTP response from a EcDownloadReceivedDocumentPDFWithResponse call
+func ParseEcDownloadReceivedDocumentPDFResponse(rsp *http.Response) (*EcDownloadReceivedDocumentPDFResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcDownloadReceivedDocumentPDFResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest KeyNotPermitted
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON503 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers EcDownloadReceivedDocumentPDFResponse200Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers200 = &headers
+	case rsp.StatusCode == 401:
+		var headers EcDownloadReceivedDocumentPDFResponse401Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers401 = &headers
+	case rsp.StatusCode == 404:
+		var headers EcDownloadReceivedDocumentPDFResponse404Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers404 = &headers
+	case rsp.StatusCode == 409:
+		var headers EcDownloadReceivedDocumentPDFResponse409Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers EcDownloadReceivedDocumentPDFResponse422Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 429:
+		var headers EcDownloadReceivedDocumentPDFResponse429Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
+	case rsp.StatusCode == 503:
+		var headers EcDownloadReceivedDocumentPDFResponse503Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers503 = &headers
+	}
+
+	return response, nil
+}
+
 // ParseEcDownloadReceivedDocumentXMLResponse parses an HTTP response from a EcDownloadReceivedDocumentXMLWithResponse call
 func ParseEcDownloadReceivedDocumentXMLResponse(rsp *http.Response) (*EcDownloadReceivedDocumentXMLResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -85038,13 +81126,6 @@ func ParseEcListSeriesResponse(rsp *http.Response) (*EcListSeriesResponse, error
 		}
 		response.ApplicationProblemJSON403 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
-
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Problem
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -85177,19 +81258,19 @@ func ParseEcCreateSeriesResponse(rsp *http.Response) (*EcCreateSeriesResponse, e
 		}
 		response.ApplicationProblemJSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest KeyNotPermitted
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest Problem
@@ -85218,6 +81299,13 @@ func ParseEcCreateSeriesResponse(rsp *http.Response) (*EcCreateSeriesResponse, e
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON503 = &dest
 
 	}
 
@@ -85263,6 +81351,23 @@ func ParseEcCreateSeriesResponse(rsp *http.Response) (*EcCreateSeriesResponse, e
 			headers.RateLimitPolicy = &value
 		}
 		response.Headers401 = &headers
+	case rsp.StatusCode == 402:
+		var headers EcCreateSeriesResponse402Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers402 = &headers
 	case rsp.StatusCode == 409:
 		var headers EcCreateSeriesResponse409Headers
 		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
@@ -85321,6 +81426,23 @@ func ParseEcCreateSeriesResponse(rsp *http.Response) (*EcCreateSeriesResponse, e
 			headers.RetryAfter = &value
 		}
 		response.Headers429 = &headers
+	case rsp.StatusCode == 503:
+		var headers EcCreateSeriesResponse503Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers503 = &headers
 	}
 
 	return response, nil
@@ -85517,6 +81639,13 @@ func ParseEcUpdateSeriesResponse(rsp *http.Response) (*EcUpdateSeriesResponse, e
 		}
 		response.ApplicationProblemJSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON402 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest KeyNotPermitted
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -85559,6 +81688,13 @@ func ParseEcUpdateSeriesResponse(rsp *http.Response) (*EcUpdateSeriesResponse, e
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON503 = &dest
+
 	}
 
 	switch {
@@ -85596,6 +81732,23 @@ func ParseEcUpdateSeriesResponse(rsp *http.Response) (*EcUpdateSeriesResponse, e
 			headers.RateLimitPolicy = &value
 		}
 		response.Headers401 = &headers
+	case rsp.StatusCode == 402:
+		var headers EcUpdateSeriesResponse402Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers402 = &headers
 	case rsp.StatusCode == 404:
 		var headers EcUpdateSeriesResponse404Headers
 		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
@@ -85671,6 +81824,23 @@ func ParseEcUpdateSeriesResponse(rsp *http.Response) (*EcUpdateSeriesResponse, e
 			headers.RetryAfter = &value
 		}
 		response.Headers429 = &headers
+	case rsp.StatusCode == 503:
+		var headers EcUpdateSeriesResponse503Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers503 = &headers
 	}
 
 	return response, nil
@@ -85832,6 +82002,342 @@ func ParseEcListSeriesGapsResponse(rsp *http.Response) (*EcListSeriesGapsRespons
 	return response, nil
 }
 
+// ParseEcGetSRIInvoiceResponse parses an HTTP response from a EcGetSRIInvoiceWithResponse call
+func ParseEcGetSRIInvoiceResponse(rsp *http.Response) (*EcGetSRIInvoiceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcGetSRIInvoiceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SRIInvoice
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest KeyNotPermitted
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON503 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers EcGetSRIInvoiceResponse200Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers200 = &headers
+	case rsp.StatusCode == 401:
+		var headers EcGetSRIInvoiceResponse401Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers401 = &headers
+	case rsp.StatusCode == 404:
+		var headers EcGetSRIInvoiceResponse404Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers404 = &headers
+	case rsp.StatusCode == 409:
+		var headers EcGetSRIInvoiceResponse409Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers EcGetSRIInvoiceResponse422Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 429:
+		var headers EcGetSRIInvoiceResponse429Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
+	case rsp.StatusCode == 503:
+		var headers EcGetSRIInvoiceResponse503Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers503 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseEcGetSRIStatusResponse parses an HTTP response from a EcGetSRIStatusWithResponse call
+func ParseEcGetSRIStatusResponse(rsp *http.Response) (*EcGetSRIStatusResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcGetSRIStatusResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SRIStatus
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest KeyNotPermitted
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimited
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers EcGetSRIStatusResponse200Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers200 = &headers
+	case rsp.StatusCode == 401:
+		var headers EcGetSRIStatusResponse401Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers401 = &headers
+	case rsp.StatusCode == 422:
+		var headers EcGetSRIStatusResponse422Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 429:
+		var headers EcGetSRIStatusResponse429Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
 // ParseEcListSRISyncRunsResponse parses an HTTP response from a EcListSRISyncRunsWithResponse call
 func ParseEcListSRISyncRunsResponse(rsp *http.Response) (*EcListSRISyncRunsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -85866,13 +82372,6 @@ func ParseEcListSRISyncRunsResponse(rsp *http.Response) (*EcListSRISyncRunsRespo
 			return nil, err
 		}
 		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest Problem
@@ -86036,13 +82535,6 @@ func ParseEcCreateSRISyncResponse(rsp *http.Response) (*EcCreateSRISyncResponse,
 			return nil, err
 		}
 		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest Problem
@@ -86342,349 +82834,6 @@ func ParseEcGetSRISyncRunResponse(rsp *http.Response) (*EcGetSRISyncRunResponse,
 		response.Headers422 = &headers
 	case rsp.StatusCode == 429:
 		var headers EcGetSRISyncRunResponse429Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RetryAfter = &value
-		}
-		response.Headers429 = &headers
-	}
-
-	return response, nil
-}
-
-// ParseEcGetSRIInvoiceResponse parses an HTTP response from a EcGetSRIInvoiceWithResponse call
-func ParseEcGetSRIInvoiceResponse(rsp *http.Response) (*EcGetSRIInvoiceResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &EcGetSRIInvoiceResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest SRIInvoice
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest KeyNotPermitted
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON409 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest RateLimited
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON429 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON503 = &dest
-
-	}
-
-	switch {
-	case rsp.StatusCode == 200:
-		var headers EcGetSRIInvoiceResponse200Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers200 = &headers
-	case rsp.StatusCode == 401:
-		var headers EcGetSRIInvoiceResponse401Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers401 = &headers
-	case rsp.StatusCode == 404:
-		var headers EcGetSRIInvoiceResponse404Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers404 = &headers
-	case rsp.StatusCode == 409:
-		var headers EcGetSRIInvoiceResponse409Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers409 = &headers
-	case rsp.StatusCode == 422:
-		var headers EcGetSRIInvoiceResponse422Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers422 = &headers
-	case rsp.StatusCode == 429:
-		var headers EcGetSRIInvoiceResponse429Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RetryAfter = &value
-		}
-		response.Headers429 = &headers
-	case rsp.StatusCode == 503:
-		var headers EcGetSRIInvoiceResponse503Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers503 = &headers
-	}
-
-	return response, nil
-}
-
-// ParseEcGetSRIStatusResponse parses an HTTP response from a EcGetSRIStatusWithResponse call
-func ParseEcGetSRIStatusResponse(rsp *http.Response) (*EcGetSRIStatusResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &EcGetSRIStatusResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest SRIStatus
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest KeyNotPermitted
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Problem
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest RateLimited
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON429 = &dest
-
-	}
-
-	switch {
-	case rsp.StatusCode == 200:
-		var headers EcGetSRIStatusResponse200Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers200 = &headers
-	case rsp.StatusCode == 401:
-		var headers EcGetSRIStatusResponse401Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers401 = &headers
-	case rsp.StatusCode == 422:
-		var headers EcGetSRIStatusResponse422Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers422 = &headers
-	case rsp.StatusCode == 429:
-		var headers EcGetSRIStatusResponse429Headers
 		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -87135,13 +83284,6 @@ func ParseEcListStockLevelsResponse(rsp *http.Response) (*EcListStockLevelsRespo
 		}
 		response.ApplicationProblemJSON403 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
-
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Problem
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -87467,13 +83609,6 @@ func ParseEcListStockMovementsResponse(rsp *http.Response) (*EcListStockMovement
 			return nil, err
 		}
 		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Problem
@@ -88019,13 +84154,6 @@ func ParseEcCreateWithholdingResponse(rsp *http.Response) (*EcCreateWithholdingR
 		}
 		response.ApplicationProblemJSON403 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
-
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest Problem
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -88219,13 +84347,6 @@ func ParseEcPreviewWithholdingResponse(rsp *http.Response) (*EcPreviewWithholdin
 			return nil, err
 		}
 		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest Problem
@@ -88595,18 +84716,11 @@ func ParseStreamEventsResponse(rsp *http.Response) (*StreamEventsResponse, error
 		response.ApplicationProblemJSON401 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
+		var dest KeyNotPermitted
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Problem
@@ -88659,23 +84773,6 @@ func ParseStreamEventsResponse(rsp *http.Response) (*StreamEventsResponse, error
 			headers.RateLimitPolicy = &value
 		}
 		response.Headers401 = &headers
-	case rsp.StatusCode == 403:
-		var headers StreamEventsResponse403Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers403 = &headers
 	case rsp.StatusCode == 422:
 		var headers StreamEventsResponse422Headers
 		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
@@ -88883,18 +84980,11 @@ func ParseGetMeResponse(rsp *http.Response) (*GetMeResponse, error) {
 		response.ApplicationProblemJSON401 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Problem
+		var dest KeyNotPermitted
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest HeaderNotValid
@@ -88947,23 +85037,6 @@ func ParseGetMeResponse(rsp *http.Response) (*GetMeResponse, error) {
 			headers.RateLimitPolicy = &value
 		}
 		response.Headers401 = &headers
-	case rsp.StatusCode == 403:
-		var headers GetMeResponse403Headers
-		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimit = &value
-		}
-		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.RateLimitPolicy = &value
-		}
-		response.Headers403 = &headers
 	case rsp.StatusCode == 429:
 		var headers GetMeResponse429Headers
 		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
@@ -89027,13 +85100,6 @@ func ParseGetUsageResponse(rsp *http.Response) (*GetUsageResponse, error) {
 			return nil, err
 		}
 		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest HeaderNotValid
@@ -89149,13 +85215,6 @@ func ParseListWebhookEndpointsResponse(rsp *http.Response) (*ListWebhookEndpoint
 			return nil, err
 		}
 		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Problem
@@ -89295,13 +85354,6 @@ func ParseCreateWebhookEndpointResponse(rsp *http.Response) (*CreateWebhookEndpo
 			return nil, err
 		}
 		response.ApplicationProblemJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest BusinessNotFound
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationProblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest IdempotencyKeyReused
