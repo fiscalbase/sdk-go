@@ -14640,9 +14640,6 @@ type CreateProduct struct {
 	// Position Where it sits among the favourites, from the smallest.
 	Position *int `json:"position,omitempty"`
 
-	// PriceWithIva What one unit costs on the shelf, IVA included, as a decimal string with cents. The line's `unit_price` is this without the IVA. The ICE and IRBPNR a line carries are charged on top. Needed unless `sold_by` is `open_price`, where the cashier types the price and this is only the one proposed.
-	PriceWithIva *string `json:"price_with_iva,omitempty"`
-
 	// SoldBy `unit`: by the piece. `weight`: by weight or volume, the quantity a decimal and `unit` what it is measured in. `open_price`: at a price typed at the counter.
 	SoldBy *CreateProductSoldBy `json:"sold_by,omitempty"`
 
@@ -14657,6 +14654,9 @@ type CreateProduct struct {
 
 	// Unit Unit of measure.
 	Unit *string `json:"unit,omitempty"`
+
+	// UnitPrice What one unit costs before taxes (`precioUnitario`), as a decimal string with up to six decimal places. IVA, ICE and IRBPNR are calculated on top. Needed unless `sold_by` is `open_price`, where the cashier types the price and this is only the one proposed.
+	UnitPrice *string `json:"unit_price,omitempty"`
 }
 
 // CreateProduct_AdditionalInfo defines model for CreateProduct.AdditionalInfo.
@@ -20637,12 +20637,7 @@ type Product struct {
 	Image       nullable.Nullable[Product_Image] `json:"image"`
 	Object      ProductObject                    `json:"object"`
 	Position    int                              `json:"position"`
-
-	// PriceWithIva What one unit costs on the shelf, IVA included. `null` for a product sold at an `open_price` that has none proposed. The ICE and IRBPNR a line carries are charged on top.
-	//
-	// Example: 1.15
-	PriceWithIva nullable.Nullable[string] `json:"price_with_iva"`
-	SoldBy       ProductSoldBy             `json:"sold_by"`
+	SoldBy      ProductSoldBy                    `json:"sold_by"`
 
 	// Stock Its stock, when it tracks it and the business keeps its inventory on a plan that includes it; `null` otherwise. `GET /v1/ec/stock-levels?product_id=` lists it per establishment.
 	Stock nullable.Nullable[Product_Stock] `json:"stock"`
@@ -20659,7 +20654,7 @@ type Product struct {
 	// Unit The line's `unit` of measure.
 	Unit nullable.Nullable[string] `json:"unit"`
 
-	// UnitPrice The line's `unit_price` for this product: `price_with_iva` without its IVA, to six decimals. `null` when there is no price.
+	// UnitPrice What one unit costs before taxes (`precioUnitario`), up to six decimal places. `null` for a product sold at an `open_price` that has none proposed. IVA, ICE and IRBPNR are calculated on top.
 	//
 	// Example: 1
 	UnitPrice nullable.Nullable[string] `json:"unit_price"`
@@ -28320,9 +28315,6 @@ type UpdateProduct struct {
 	// Position Where it sits among the favourites, from the smallest.
 	Position *int `json:"position,omitempty"`
 
-	// PriceWithIva What one unit costs on the shelf, IVA included, as a decimal string with cents. The line's `unit_price` is this without the IVA. The ICE and IRBPNR a line carries are charged on top. Needed unless `sold_by` is `open_price`, where the cashier types the price and this is only the one proposed.
-	PriceWithIva nullable.Nullable[string] `json:"price_with_iva,omitempty"`
-
 	// SoldBy `unit`: by the piece. `weight`: by weight or volume, the quantity a decimal and `unit` what it is measured in. `open_price`: at a price typed at the counter.
 	SoldBy *UpdateProductSoldBy `json:"sold_by,omitempty"`
 
@@ -28337,6 +28329,9 @@ type UpdateProduct struct {
 
 	// Unit Unit of measure.
 	Unit nullable.Nullable[string] `json:"unit,omitempty"`
+
+	// UnitPrice What one unit costs before taxes (`precioUnitario`), as a decimal string with up to six decimal places. IVA, ICE and IRBPNR are calculated on top. Needed unless `sold_by` is `open_price`, where the cashier types the price and this is only the one proposed.
+	UnitPrice nullable.Nullable[string] `json:"unit_price,omitempty"`
 }
 
 // UpdateProduct_AdditionalInfo defines model for UpdateProduct.AdditionalInfo.
@@ -44560,7 +44555,7 @@ type ClientInterface interface {
 
 	// EcCreateProductWithBody Add a product
 	//
-	// Adds a product to the catalog. Its line fields are named as a document's line names them, so a sale copies them into the line it issues: `description`, `code`, `auxiliary_code`, `unit`, `taxes` and `additional_info`, with `unit_price` worked out from `price_with_iva`.
+	// Adds a product to the catalog. Its line fields are named as a document's line names them, so a sale copies them into the line it issues: `description`, `unit_price`, `code`, `auxiliary_code`, `unit`, `taxes` and `additional_info`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -44569,7 +44564,7 @@ type ClientInterface interface {
 
 	// EcCreateProduct Add a product
 	//
-	// Adds a product to the catalog. Its line fields are named as a document's line names them, so a sale copies them into the line it issues: `description`, `code`, `auxiliary_code`, `unit`, `taxes` and `additional_info`, with `unit_price` worked out from `price_with_iva`.
+	// Adds a product to the catalog. Its line fields are named as a document's line names them, so a sale copies them into the line it issues: `description`, `unit_price`, `code`, `auxiliary_code`, `unit`, `taxes` and `additional_info`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -46575,7 +46570,7 @@ func (c *Client) EcListProducts(ctx context.Context, params *EcListProductsParam
 
 // EcCreateProductWithBody Add a product
 //
-// Adds a product to the catalog. Its line fields are named as a document's line names them, so a sale copies them into the line it issues: `description`, `code`, `auxiliary_code`, `unit`, `taxes` and `additional_info`, with `unit_price` worked out from `price_with_iva`.
+// Adds a product to the catalog. Its line fields are named as a document's line names them, so a sale copies them into the line it issues: `description`, `unit_price`, `code`, `auxiliary_code`, `unit`, `taxes` and `additional_info`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -46594,7 +46589,7 @@ func (c *Client) EcCreateProductWithBody(ctx context.Context, params *EcCreatePr
 
 // EcCreateProduct Add a product
 //
-// Adds a product to the catalog. Its line fields are named as a document's line names them, so a sale copies them into the line it issues: `description`, `code`, `auxiliary_code`, `unit`, `taxes` and `additional_info`, with `unit_price` worked out from `price_with_iva`.
+// Adds a product to the catalog. Its line fields are named as a document's line names them, so a sale copies them into the line it issues: `description`, `unit_price`, `code`, `auxiliary_code`, `unit`, `taxes` and `additional_info`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -56316,7 +56311,7 @@ type ClientWithResponsesInterface interface {
 
 	// EcCreateProductWithBodyWithResponse Add a product
 	//
-	// Adds a product to the catalog. Its line fields are named as a document's line names them, so a sale copies them into the line it issues: `description`, `code`, `auxiliary_code`, `unit`, `taxes` and `additional_info`, with `unit_price` worked out from `price_with_iva`.
+	// Adds a product to the catalog. Its line fields are named as a document's line names them, so a sale copies them into the line it issues: `description`, `unit_price`, `code`, `auxiliary_code`, `unit`, `taxes` and `additional_info`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -56325,7 +56320,7 @@ type ClientWithResponsesInterface interface {
 
 	// EcCreateProductWithResponse Add a product
 	//
-	// Adds a product to the catalog. Its line fields are named as a document's line names them, so a sale copies them into the line it issues: `description`, `code`, `auxiliary_code`, `unit`, `taxes` and `additional_info`, with `unit_price` worked out from `price_with_iva`.
+	// Adds a product to the catalog. Its line fields are named as a document's line names them, so a sale copies them into the line it issues: `description`, `unit_price`, `code`, `auxiliary_code`, `unit`, `taxes` and `additional_info`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -67428,7 +67423,7 @@ func (c *ClientWithResponses) EcListProductsWithResponse(ctx context.Context, pa
 
 // EcCreateProductWithBodyWithResponse Add a product
 //
-// Adds a product to the catalog. Its line fields are named as a document's line names them, so a sale copies them into the line it issues: `description`, `code`, `auxiliary_code`, `unit`, `taxes` and `additional_info`, with `unit_price` worked out from `price_with_iva`.
+// Adds a product to the catalog. Its line fields are named as a document's line names them, so a sale copies them into the line it issues: `description`, `unit_price`, `code`, `auxiliary_code`, `unit`, `taxes` and `additional_info`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -67443,7 +67438,7 @@ func (c *ClientWithResponses) EcCreateProductWithBodyWithResponse(ctx context.Co
 
 // EcCreateProductWithResponse Add a product
 //
-// Adds a product to the catalog. Its line fields are named as a document's line names them, so a sale copies them into the line it issues: `description`, `code`, `auxiliary_code`, `unit`, `taxes` and `additional_info`, with `unit_price` worked out from `price_with_iva`.
+// Adds a product to the catalog. Its line fields are named as a document's line names them, so a sale copies them into the line it issues: `description`, `unit_price`, `code`, `auxiliary_code`, `unit`, `taxes` and `additional_info`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
