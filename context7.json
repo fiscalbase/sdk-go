@@ -1,5 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
+  "url": "https://context7.com/fiscalbase/sdk-go",
+  "public_key": "pk_Eqq4g78dntheVDgupDXaY",
   "projectTitle": "Fiscalbase Go SDK",
   "description": "Official typed Go SDK for Fiscalbase: Ecuador SRI electronic invoicing across all six document families, RUC/cédula taxpayer lookup, XML/PDF downloads, and Standard Webhooks verification.",
   "branch": "main",
