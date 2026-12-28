@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Fiscalbase Go SDK",
+  "description": "Official typed Go SDK for Fiscalbase: Ecuador SRI electronic invoicing across all six document families, RUC/cédula taxpayer lookup, XML/PDF downloads, and Standard Webhooks verification.",
+  "branch": "main",
+  "excludeFolders": ["scripts", "testdata"],
+  "excludeFiles": ["LICENSE", "go.sum"],
+  "rules": [
+    "Keep FISCALBASE_API_KEY on the server only; fb_sandbox_ routes to api-sandbox.fiscalbase.io and fb_live_ routes to api.fiscalbase.io.",
+    "Pass monetary amounts, quantities, and unit prices as decimal strings, and supply a stable IdempotencyKey per order in IssueOptions.",
+    "Pass context.Context to every resource call; cancelling the context stops waiting locally and does not void an issued invoice.",
+    "Wait for a verified invoice.authorized webhook (fiscalbase.VerifyWebhook on raw r.Body bytes) before delivering XML or PDF files.",
+    "Full API reference, OpenAPI 3.1 spec, and remote MCP server (https://mcp.fiscalbase.io/mcp) live at https://docs.fiscalbase.io/reference."
+  ]
+}
