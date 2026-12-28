@@ -3,15 +3,25 @@
   "url": "https://context7.com/fiscalbase/sdk-go",
   "public_key": "pk_Eqq4g78dntheVDgupDXaY",
   "projectTitle": "Fiscalbase Go SDK",
-  "description": "Official typed Go SDK for Fiscalbase: Ecuador SRI electronic invoicing across all six document families, RUC/cédula taxpayer lookup, XML/PDF downloads, and Standard Webhooks verification.",
+  "description": "Official typed Go SDK for Fiscalbase: Ecuador SRI electronic invoicing across all six document families, RUC/cédula taxpayer lookup, quotes, XML/PDF downloads, cursor pagination, and Standard Webhooks verification.",
   "branch": "main",
-  "excludeFolders": ["scripts", "testdata"],
-  "excludeFiles": ["LICENSE", "go.sum"],
+  "excludeFolders": ["scripts", "testdata", "spec"],
+  "excludeFiles": [
+    "LICENSE",
+    "go.sum",
+    "contract_test.go",
+    "properties_test.go",
+    "resources_test.go",
+    "transport_test.go",
+    "webhook_test.go"
+  ],
   "rules": [
-    "Keep FISCALBASE_API_KEY on the server only; fb_sandbox_ routes to api-sandbox.fiscalbase.io and fb_live_ routes to api.fiscalbase.io.",
-    "Pass monetary amounts, quantities, and unit prices as decimal strings, and supply a stable IdempotencyKey per order in IssueOptions.",
-    "Pass context.Context to every resource call; cancelling the context stops waiting locally and does not void an issued invoice.",
-    "Wait for a verified invoice.authorized webhook (fiscalbase.VerifyWebhook on raw r.Body bytes) before delivering XML or PDF files.",
-    "Full API reference, OpenAPI 3.1 spec, and remote MCP server (https://mcp.fiscalbase.io/mcp) live at https://docs.fiscalbase.io/reference."
+    "Construct the client with fiscalbase.New(key, opts...) from github.com/fiscalbase/sdk-go (there is no NewClient constructor); fb_sandbox_ routes to api-sandbox.fiscalbase.io while fb_test_ and fb_live_ route to api.fiscalbase.io.",
+    "Populate contract union structs with From* methods (FromFinalConsumerBuyer, FromRUCBuyer, FromInvoiceIVAInput, FromDocumentReference, FromCreditedLine) and unwrap contract.Document values with As* methods (AsInvoice, AsCreditNote).",
+    "Read nullable fields on contract models through nullable.Nullable[T].Get() (for example Registration.Get(), NextCursor.Get(), QuoteID.Get()) instead of dereferencing pointers.",
+    "Pass quantities, unit prices, and monetary amounts as decimal strings, and send a stable IdempotencyKey per order in fiscalbase.IssueOptions (or fiscalbase.ConvertOptions for Quotes.Convert).",
+    "Inspect API failures with errors.As(err, &apiErr) using *fiscalbase.APIError (StatusCode, RequestID, Problem.Type, Problem.Code, Problem.Errors) and check context.DeadlineExceeded with errors.Is.",
+    "Verify webhooks with fiscalbase.VerifyWebhook(rawBody, r.Header, secret) on unmodified io.ReadAll(r.Body) bytes before checking event.Known and unmarshaling event.Data; wait for invoice.authorized before downloading XML or PDF.",
+    "Use client.API (*contract.ClientWithResponses) for operations outside the resource services, EcCreateImportMultipartWithResponse with types.File for multipart imports, and client.API.StreamEvents (closing resp.Body) for SSE."
   ]
 }

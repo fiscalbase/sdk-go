@@ -1,4 +1,3 @@
-// Package fiscalbase provides a server-side client for the public Fiscalbase v1 API.
 package fiscalbase
 
 //go:generate python3 scripts/generate.py
@@ -29,6 +28,7 @@ type Client struct {
 	Documents           DocumentService
 }
 
+// Option configures a [Client] created by [New].
 type Option func(*settings) error
 type settings struct {
 	transport http.RoundTripper
