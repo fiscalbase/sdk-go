@@ -72,8 +72,8 @@ const (
 
 // Defines values for AtsFrequency.
 const (
-	Monthly   AtsFrequency = "monthly"
-	Semestral AtsFrequency = "semestral"
+	AtsFrequencyMonthly   AtsFrequency = "monthly"
+	AtsFrequencySemestral AtsFrequency = "semestral"
 )
 
 // Defines values for AtsObject.
@@ -1021,8 +1021,9 @@ const (
 
 // Defines values for CreateDraftSource.
 const (
-	CreateDraftSourceComposer CreateDraftSource = "composer"
-	CreateDraftSourceCounter  CreateDraftSource = "counter"
+	CreateDraftSourceComposer   CreateDraftSource = "composer"
+	CreateDraftSourceCounter    CreateDraftSource = "counter"
+	CreateDraftSourcePausedSale CreateDraftSource = "paused_sale"
 )
 
 // Defines values for CreateDraftType.
@@ -1387,6 +1388,13 @@ const (
 	CreatePurchaseSettlementAdditionalDiscountsRateIva5     CreatePurchaseSettlementAdditionalDiscountsRate = "iva_5"
 	CreatePurchaseSettlementAdditionalDiscountsRateIva8     CreatePurchaseSettlementAdditionalDiscountsRate = "iva_8"
 	CreatePurchaseSettlementAdditionalDiscountsRateNoObjeto CreatePurchaseSettlementAdditionalDiscountsRate = "no_objeto"
+)
+
+// Defines values for CreatePurchaseSettlementIvaCollectedBy.
+const (
+	CreatePurchaseSettlementIvaCollectedByCardIssuer CreatePurchaseSettlementIvaCollectedBy = "card_issuer"
+	CreatePurchaseSettlementIvaCollectedByNone       CreatePurchaseSettlementIvaCollectedBy = "none"
+	CreatePurchaseSettlementIvaCollectedBySupplier   CreatePurchaseSettlementIvaCollectedBy = "supplier"
 )
 
 // Defines values for CreatePurchaseSettlementLinesTaxesRate.
@@ -3149,8 +3157,9 @@ const (
 
 // Defines values for DraftSource.
 const (
-	DraftSourceComposer DraftSource = "composer"
-	DraftSourceCounter  DraftSource = "counter"
+	DraftSourceComposer   DraftSource = "composer"
+	DraftSourceCounter    DraftSource = "counter"
+	DraftSourcePausedSale DraftSource = "paused_sale"
 )
 
 // Defines values for DraftType.
@@ -4577,6 +4586,13 @@ const (
 	PurchaseSettlementEnvironmentTest    PurchaseSettlementEnvironment = "test"
 )
 
+// Defines values for PurchaseSettlementIvaCollectedBy.
+const (
+	PurchaseSettlementIvaCollectedByCardIssuer PurchaseSettlementIvaCollectedBy = "card_issuer"
+	PurchaseSettlementIvaCollectedByNone       PurchaseSettlementIvaCollectedBy = "none"
+	PurchaseSettlementIvaCollectedBySupplier   PurchaseSettlementIvaCollectedBy = "supplier"
+)
+
 // Defines values for PurchaseSettlementLinesTaxes0Rate.
 const (
 	PurchaseSettlementLinesTaxes0RateExento   PurchaseSettlementLinesTaxes0Rate = "exento"
@@ -4854,6 +4870,13 @@ const (
 	PurchaseSettlementVerificationUnconfirmed PurchaseSettlementVerification = "unconfirmed"
 )
 
+// Defines values for PurchaseSettlementContentIvaCollectedBy.
+const (
+	PurchaseSettlementContentIvaCollectedByCardIssuer PurchaseSettlementContentIvaCollectedBy = "card_issuer"
+	PurchaseSettlementContentIvaCollectedByNone       PurchaseSettlementContentIvaCollectedBy = "none"
+	PurchaseSettlementContentIvaCollectedBySupplier   PurchaseSettlementContentIvaCollectedBy = "supplier"
+)
+
 // Defines values for PurchaseSettlementContentLinesTaxes0Rate.
 const (
 	PurchaseSettlementContentLinesTaxes0RateExento   PurchaseSettlementContentLinesTaxes0Rate = "exento"
@@ -5080,6 +5103,13 @@ const (
 // Defines values for PurchaseSettlementContentTaxes2Type.
 const (
 	PurchaseSettlementContentTaxes2TypeIrbpnr PurchaseSettlementContentTaxes2Type = "irbpnr"
+)
+
+// Defines values for PurchaseSettlementPreviewDocumentIvaCollectedBy.
+const (
+	PurchaseSettlementPreviewDocumentIvaCollectedByCardIssuer PurchaseSettlementPreviewDocumentIvaCollectedBy = "card_issuer"
+	PurchaseSettlementPreviewDocumentIvaCollectedByNone       PurchaseSettlementPreviewDocumentIvaCollectedBy = "none"
+	PurchaseSettlementPreviewDocumentIvaCollectedBySupplier   PurchaseSettlementPreviewDocumentIvaCollectedBy = "supplier"
 )
 
 // Defines values for PurchaseSettlementPreviewDocumentLinesTaxes0Rate.
@@ -7515,6 +7545,13 @@ const (
 	ResubmitPurchaseSettlementAdditionalDiscountsRateNoObjeto ResubmitPurchaseSettlementAdditionalDiscountsRate = "no_objeto"
 )
 
+// Defines values for ResubmitPurchaseSettlementIvaCollectedBy.
+const (
+	ResubmitPurchaseSettlementIvaCollectedByCardIssuer ResubmitPurchaseSettlementIvaCollectedBy = "card_issuer"
+	ResubmitPurchaseSettlementIvaCollectedByNone       ResubmitPurchaseSettlementIvaCollectedBy = "none"
+	ResubmitPurchaseSettlementIvaCollectedBySupplier   ResubmitPurchaseSettlementIvaCollectedBy = "supplier"
+)
+
 // Defines values for ResubmitPurchaseSettlementLinesTaxesRate.
 const (
 	ResubmitPurchaseSettlementLinesTaxesRateExento   ResubmitPurchaseSettlementLinesTaxesRate = "exento"
@@ -8186,6 +8223,31 @@ const (
 	RUCRegistrationRegimeLessThanNil         RUCRegistrationRegime = "<nil>"
 	RUCRegistrationRegimeRimpeEmprendedor    RUCRegistrationRegime = "rimpe_emprendedor"
 	RUCRegistrationRegimeRimpeNegocioPopular RUCRegistrationRegime = "rimpe_negocio_popular"
+)
+
+// Defines values for SandboxEnvironment.
+const (
+	SandboxEnvironmentSandbox SandboxEnvironment = "sandbox"
+)
+
+// Defines values for SandboxObject.
+const (
+	SandboxObjectSandbox SandboxObject = "sandbox"
+)
+
+// Defines values for SandboxStatus.
+const (
+	PendingClaim SandboxStatus = "pending_claim"
+)
+
+// Defines values for SandboxClaimObject.
+const (
+	SandboxClaimObjectSandboxClaim SandboxClaimObject = "sandbox_claim"
+)
+
+// Defines values for SandboxClaimStatus.
+const (
+	Claimed SandboxClaimStatus = "claimed"
 )
 
 // Defines values for SeriesEnvironment.
@@ -10489,6 +10551,21 @@ const (
 	Services             WithholdingSuggestionRequestKind = "services"
 )
 
+// Defines values for Frequency.
+const (
+	FrequencyMonthly Frequency = "monthly"
+)
+
+// Defines values for EcGetAtsParamsFrequency.
+const (
+	EcGetAtsParamsFrequencyMonthly EcGetAtsParamsFrequency = "monthly"
+)
+
+// Defines values for EcDownloadAtsParamsFrequency.
+const (
+	EcDownloadAtsParamsFrequencyMonthly EcDownloadAtsParamsFrequency = "monthly"
+)
+
 // Defines values for EcListCatalogEntriesParamsTable.
 const (
 	EcListCatalogEntriesParamsTableConstructionMaterials   EcListCatalogEntriesParamsTable = "construction_materials"
@@ -11691,7 +11768,7 @@ type Ats struct {
 	// Example: USD
 	Currency string `json:"currency"`
 
-	// DueDate The day the SRI expects it by: the ninth digit of the RUC's day in the month after next (a semester's in August or February), moved to the next business day (Resolución NAC-DGERCGC12-00001, art. 4).
+	// DueDate Estimated ATS deadline based on the ninth digit of the RUC, two months after the period ends. Article 4 of NAC-DGERCGC12-00001 moves it to the next business day. If that crosses a month boundary, confirm with the SRI. Its general calendar uses the previous business day.
 	//
 	// Example: 2026-12-16
 	DueDate openapi_types.Date `json:"due_date"`
@@ -12276,6 +12353,14 @@ type CertificateHolderIdentificationType string
 // CertificateKind `natural_person` if the holder signs for themselves, `legal_representative` if they represent a company. Only known for certificates uploaded since Fiscalbase started reading it; null on earlier ones or if the certification authority does not say.
 type CertificateKind string
 
+// ClaimSandbox defines model for ClaimSandbox.
+type ClaimSandbox struct {
+	// Code The six-digit confirmation code sent to the owner's email address.
+	//
+	// Example: 482913
+	Code string `json:"code"`
+}
+
 // Collection defines model for Collection.
 type Collection struct {
 	// Amount What was received.
@@ -12614,7 +12699,7 @@ type ConvertQuote_Invoice_Export struct {
 	SubtotalIncoterm string `json:"subtotal_incoterm"`
 }
 
-// ConvertQuote_Invoice_FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
+// ConvertQuote_Invoice_FiscalMachine Optional details of the fiscal machine that issued the document.
 type ConvertQuote_Invoice_FiscalMachine struct {
 	// Brand Brand (`marca`).
 	Brand string `json:"brand"`
@@ -13066,12 +13151,14 @@ type ConvertQuote_Invoice struct {
 	// Export Export invoice (annex 4). The buyer needs an address.
 	Export *ConvertQuote_Invoice_Export `json:"export,omitempty"`
 
-	// FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
+	// FiscalMachine Optional details of the fiscal machine that issued the document.
 	FiscalMachine *ConvertQuote_Invoice_FiscalMachine `json:"fiscal_machine,omitempty"`
 
 	// IvaRefunds IVA refunded to an older adult (`valorDevolucionIva`, annex 20), by rate, as the SRI's DIG service authorized it. It is subtracted from the total; the buyer must identify with a `cedula`.
 	IvaRefunds *[]ConvertQuote_Invoice_IvaRefunds `json:"iva_refunds,omitempty"`
-	Lines      []InvoiceLineInput                 `json:"lines"`
+
+	// Lines Each invoice or quote line requires a quantity greater than zero, with up to six decimal places. A free item has a positive quantity and a zero unit price.
+	Lines []InvoiceLineInput `json:"lines"`
 
 	// Metadata Up to 20 pairs of your own, such as your order id, returned as sent and never interpreted; lists filter by them (`metadata[key]=value`).
 	Metadata *map[string]string `json:"metadata,omitempty"`
@@ -13080,7 +13167,7 @@ type ConvertQuote_Invoice struct {
 	Negotiable *ConvertQuote_Invoice_Negotiable `json:"negotiable,omitempty"`
 	Payments   []InvoicePaymentInput            `json:"payments"`
 
-	// Plate Vehicle plate (`placa`): of the commercial transport service (tabla 33), three letters and four digits such as `PCM4567`, or of the vehicle fuel was dispatched to (tabla 29), `ZZZ9999` when there is none. No spaces, stored in capitals.
+	// Plate Vehicle plate (`placa`): of the commercial transport service (tabla 33), three letters and four digits such as `PCM4567`, or of the vehicle fuel was dispatched to (tabla 29), `ZZZ9999` when there is none. No spaces, stored in capitals. For a non-taxi commercial transport contract involving multiple vehicles, use one of their plates (pad three digits with a leading zero) and include `CONTRATO` in the transport line description.
 	Plate *string `json:"plate,omitempty"`
 
 	// Reimbursement Expense reimbursement (annex 5): the documents being reimbursed. We compute their totals.
@@ -13156,7 +13243,7 @@ type CreateCreditNote struct {
 	// Establishment The establishment whose series numbers it, such as `001`. Without it, the first active series of the document type.
 	Establishment *string `json:"establishment,omitempty"`
 
-	// FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
+	// FiscalMachine Optional details of the fiscal machine that issued the document.
 	FiscalMachine *CreateCreditNote_FiscalMachine `json:"fiscal_machine,omitempty"`
 
 	// IvaRefunds IVA refunded to an older adult (`valorDevolucionIva`, annex 20), by rate, as the SRI's DIG service authorized it. It is subtracted from the total; the buyer must identify with a `cedula`.
@@ -13281,7 +13368,7 @@ type CreateCreditNote_DeliverTo struct {
 	Email *string `json:"email,omitempty"`
 }
 
-// CreateCreditNote_FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
+// CreateCreditNote_FiscalMachine Optional details of the fiscal machine that issued the document.
 type CreateCreditNote_FiscalMachine struct {
 	// Brand Brand (`marca`).
 	Brand string `json:"brand"`
@@ -13392,9 +13479,9 @@ type CreateCreditNote_Lines_0 struct {
 	// AdditionalInfo Up to 3 details printed under the line (`detAdicional`), each a `name` and a `value`.
 	AdditionalInfo *[]CreateCreditNote_Lines_0_AdditionalInfo `json:"additional_info,omitempty"`
 
-	// AuxiliaryCode Auxiliary code (`codigoAuxiliar`), which some lines must carry.
+	// AuxiliaryCode Auxiliary code (`codigoAuxiliar` on facturas, `codigoAdicional` on notas de crédito), which some lines must carry.
 	//
-	// A line at `iva_5` must carry the code of the construction material it sells, from tabla 31 (annex 23; `GET /v1/ec/catalogs/construction_materials`). A commercial transport operator, taxis aside, or one of its members carries its code from tabla 32 (annex 25; `GET /v1/ec/catalogs/transport_services`): `H492001` for the operator invoicing its client, which requires the invoice's `plate`, or `H492002` for a member invoicing the operator, which requires a buyer with a RUC.
+	// A line at `iva_5` must carry the code of the construction material it sells, from tabla 31 (annex 23; `GET /v1/ec/catalogs/construction_materials`). A commercial transport operator, taxis aside, or one of its members carries its code from tabla 32 (annex 25; `GET /v1/ec/catalogs/transport_services`): `H492001` for the operator invoicing its client, which requires the invoice's `plate`, or `H492002` for a member invoicing the operator, which requires a buyer with a RUC. Per Res. NAC-DGERCGC26-00000059, when omitted on a non-`iva_5` factura or nota de crédito line, Fiscalbase fills it from the resolved catalog product's valid GTIN barcode (or from `code` when uncataloged and already a valid GTIN).
 	AuxiliaryCode *string `json:"auxiliary_code,omitempty"`
 
 	// Code Main code of the product or service (`codigoPrincipal`).
@@ -13476,7 +13563,7 @@ type CreateDebitNote struct {
 	// Establishment The establishment whose series numbers it, such as `001`. Without it, the first active series of the document type.
 	Establishment *string `json:"establishment,omitempty"`
 
-	// FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
+	// FiscalMachine Optional details of the fiscal machine that issued the document.
 	FiscalMachine *CreateDebitNote_FiscalMachine `json:"fiscal_machine,omitempty"`
 
 	// IvaRefunds IVA refunded to an older adult (`valorDevolucionIva`, annex 20), by rate, as the SRI's DIG service authorized it. It is subtracted from the total; the buyer must identify with a `cedula`.
@@ -13597,7 +13684,7 @@ type CreateDebitNote_DeliverTo struct {
 	Email *string `json:"email,omitempty"`
 }
 
-// CreateDebitNote_FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
+// CreateDebitNote_FiscalMachine Optional details of the fiscal machine that issued the document.
 type CreateDebitNote_FiscalMachine struct {
 	// Brand Brand (`marca`).
 	Brand string `json:"brand"`
@@ -13799,7 +13886,7 @@ type CreateDeliveryNote struct {
 	// Establishment The establishment whose series numbers it, such as `001`. Without it, the first active series of the document type.
 	Establishment *string `json:"establishment,omitempty"`
 
-	// FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
+	// FiscalMachine Optional details of the fiscal machine that issued the document.
 	FiscalMachine *CreateDeliveryNote_FiscalMachine `json:"fiscal_machine,omitempty"`
 
 	// Metadata Up to 20 pairs of your own, such as your order id, returned as sent and never interpreted; lists filter by them (`metadata[key]=value`).
@@ -13872,7 +13959,7 @@ type CreateDeliveryNote_DeliverTo struct {
 	Email *string `json:"email,omitempty"`
 }
 
-// CreateDeliveryNote_FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
+// CreateDeliveryNote_FiscalMachine Optional details of the fiscal machine that issued the document.
 type CreateDeliveryNote_FiscalMachine struct {
 	// Brand Brand (`marca`).
 	Brand string `json:"brand"`
@@ -14094,12 +14181,14 @@ type CreateInvoice struct {
 	// Export Export invoice (annex 4). The buyer needs an address.
 	Export *CreateInvoice_Export `json:"export,omitempty"`
 
-	// FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
+	// FiscalMachine Optional details of the fiscal machine that issued the document.
 	FiscalMachine *CreateInvoice_FiscalMachine `json:"fiscal_machine,omitempty"`
 
 	// IvaRefunds IVA refunded to an older adult (`valorDevolucionIva`, annex 20), by rate, as the SRI's DIG service authorized it. It is subtracted from the total; the buyer must identify with a `cedula`.
 	IvaRefunds *[]CreateInvoice_IvaRefunds `json:"iva_refunds,omitempty"`
-	Lines      []InvoiceLineInput          `json:"lines"`
+
+	// Lines Each invoice or quote line requires a quantity greater than zero, with up to six decimal places. A free item has a positive quantity and a zero unit price.
+	Lines []InvoiceLineInput `json:"lines"`
 
 	// Metadata Up to 20 pairs of your own, such as your order id, returned as sent and never interpreted; lists filter by them (`metadata[key]=value`).
 	Metadata *map[string]string `json:"metadata,omitempty"`
@@ -14108,7 +14197,7 @@ type CreateInvoice struct {
 	Negotiable *CreateInvoice_Negotiable `json:"negotiable,omitempty"`
 	Payments   []InvoicePaymentInput     `json:"payments"`
 
-	// Plate Vehicle plate (`placa`): of the commercial transport service (tabla 33), three letters and four digits such as `PCM4567`, or of the vehicle fuel was dispatched to (tabla 29), `ZZZ9999` when there is none. No spaces, stored in capitals.
+	// Plate Vehicle plate (`placa`): of the commercial transport service (tabla 33), three letters and four digits such as `PCM4567`, or of the vehicle fuel was dispatched to (tabla 29), `ZZZ9999` when there is none. No spaces, stored in capitals. For a non-taxi commercial transport contract involving multiple vehicles, use one of their plates (pad three digits with a leading zero) and include `CONTRATO` in the transport line description.
 	Plate *string `json:"plate,omitempty"`
 
 	// Reimbursement Expense reimbursement (annex 5): the documents being reimbursed. We compute their totals.
@@ -14193,7 +14282,7 @@ type CreateInvoice_Export struct {
 	SubtotalIncoterm string `json:"subtotal_incoterm"`
 }
 
-// CreateInvoice_FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
+// CreateInvoice_FiscalMachine Optional details of the fiscal machine that issued the document.
 type CreateInvoice_FiscalMachine struct {
 	// Brand Brand (`marca`).
 	Brand string `json:"brand"`
@@ -14618,9 +14707,9 @@ type CreateProduct struct {
 	// AdditionalInfo Up to 3 details printed under the line (`detAdicional`), each a `name` and a `value`.
 	AdditionalInfo *[]CreateProduct_AdditionalInfo `json:"additional_info,omitempty"`
 
-	// AuxiliaryCode Auxiliary code (`codigoAuxiliar`), which some lines must carry.
+	// AuxiliaryCode Auxiliary code (`codigoAuxiliar` on facturas, `codigoAdicional` on notas de crédito), which some lines must carry.
 	//
-	// A line at `iva_5` must carry the code of the construction material it sells, from tabla 31 (annex 23; `GET /v1/ec/catalogs/construction_materials`). A commercial transport operator, taxis aside, or one of its members carries its code from tabla 32 (annex 25; `GET /v1/ec/catalogs/transport_services`): `H492001` for the operator invoicing its client, which requires the invoice's `plate`, or `H492002` for a member invoicing the operator, which requires a buyer with a RUC.
+	// A line at `iva_5` must carry the code of the construction material it sells, from tabla 31 (annex 23; `GET /v1/ec/catalogs/construction_materials`). A commercial transport operator, taxis aside, or one of its members carries its code from tabla 32 (annex 25; `GET /v1/ec/catalogs/transport_services`): `H492001` for the operator invoicing its client, which requires the invoice's `plate`, or `H492002` for a member invoicing the operator, which requires a buyer with a RUC. Per Res. NAC-DGERCGC26-00000059, when omitted on a non-`iva_5` factura or nota de crédito line, Fiscalbase fills it from the resolved catalog product's valid GTIN barcode (or from `code` when uncataloged and already a valid GTIN).
 	AuxiliaryCode *string `json:"auxiliary_code,omitempty"`
 
 	// Barcode The code printed on the package or the shelf, up to 50 characters, unique among the business's products for sale in the environment. One of 8, 12, 13 or 14 digits is an EAN or a UPC and must end in its check digit.
@@ -14741,7 +14830,7 @@ type CreateProduct_Taxes struct {
 	union json.RawMessage
 }
 
-// CreatePurchaseSettlement The issue date is always today in Ecuador: documents are transmitted when issued.
+// CreatePurchaseSettlement The issue date defaults to today in Ecuador and may be backdated up to 90 days (never in the future).
 //
 // Example: {"lines":[{"code":"ART-9","description":"Tapices de lana","quantity":"4","taxes":[{"rate":"iva_0","type":"iva"}],"unit_price":"65.00"}],"payments":[{"method":"sin_sistema_financiero"}],"supplier":{"address":"Guano, Chimborazo","email":"rosa.quishpe@example.ec","identification":"0603456781","identification_type":"cedula","name":"ROSA QUISHPE"}}
 type CreatePurchaseSettlement struct {
@@ -14762,9 +14851,15 @@ type CreatePurchaseSettlement struct {
 	// Establishment The establishment whose series numbers it, such as `001`. Without it, the first active series of the document type.
 	Establishment *string `json:"establishment,omitempty"`
 
-	// FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
+	// FiscalMachine Optional details of the fiscal machine that issued the document.
 	FiscalMachine *CreatePurchaseSettlement_FiscalMachine `json:"fiscal_machine,omitempty"`
-	Lines         []CreatePurchaseSettlement_Lines        `json:"lines"`
+
+	// IssueDate Issue date (`YYYY-MM-DD`) carried by the purchase settlement. Defaults to today in Ecuador; may be backdated up to 90 days (never in the future).
+	IssueDate *openapi_types.Date `json:"issue_date,omitempty"`
+
+	// IvaCollectedBy Who collected the IVA on this purchase. `card_issuer`: the credit, debit or prepaid card issuer collected the 15% IVA on a foreign digital service (RALRTI art. 146.1); the card statement serves as the withholding receipt so no IVA withholding is issued. `supplier`: a supplier registered with the SRI already charged the IVA directly. `none`: nobody collected the IVA, so the buyer must withhold 100% of the IVA on a separate withholding receipt (unless the supplier is the buyer's own employee). Defaults to `card_issuer` when `supplier.identification_type` is `exterior` and every payment is by card; otherwise `none`.
+	IvaCollectedBy *CreatePurchaseSettlementIvaCollectedBy `json:"iva_collected_by,omitempty"`
+	Lines          []CreatePurchaseSettlement_Lines        `json:"lines"`
 
 	// Metadata Up to 20 pairs of your own, such as your order id, returned as sent and never interpreted; lists filter by them (`metadata[key]=value`).
 	Metadata *map[string]string `json:"metadata,omitempty"`
@@ -14805,7 +14900,7 @@ type CreatePurchaseSettlement_DeliverTo struct {
 	Email *string `json:"email,omitempty"`
 }
 
-// CreatePurchaseSettlement_FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
+// CreatePurchaseSettlement_FiscalMachine Optional details of the fiscal machine that issued the document.
 type CreatePurchaseSettlement_FiscalMachine struct {
 	// Brand Brand (`marca`).
 	Brand string `json:"brand"`
@@ -14816,6 +14911,9 @@ type CreatePurchaseSettlement_FiscalMachine struct {
 	// Serial Serial (`serie`).
 	Serial string `json:"serial"`
 }
+
+// CreatePurchaseSettlementIvaCollectedBy Who collected the IVA on this purchase. `card_issuer`: the credit, debit or prepaid card issuer collected the 15% IVA on a foreign digital service (RALRTI art. 146.1); the card statement serves as the withholding receipt so no IVA withholding is issued. `supplier`: a supplier registered with the SRI already charged the IVA directly. `none`: nobody collected the IVA, so the buyer must withhold 100% of the IVA on a separate withholding receipt (unless the supplier is the buyer's own employee). Defaults to `card_issuer` when `supplier.identification_type` is `exterior` and every payment is by card; otherwise `none`.
+type CreatePurchaseSettlementIvaCollectedBy string
 
 // CreatePurchaseSettlement_Lines_AdditionalInfo defines model for CreatePurchaseSettlement.Lines.AdditionalInfo.
 type CreatePurchaseSettlement_Lines_AdditionalInfo struct {
@@ -14855,9 +14953,9 @@ type CreatePurchaseSettlement_Lines struct {
 	// AdditionalInfo Up to 3 details printed under the line (`detAdicional`), each a `name` and a `value`.
 	AdditionalInfo *[]CreatePurchaseSettlement_Lines_AdditionalInfo `json:"additional_info,omitempty"`
 
-	// AuxiliaryCode Auxiliary code (`codigoAuxiliar`), which some lines must carry.
+	// AuxiliaryCode Auxiliary code (`codigoAuxiliar` on facturas, `codigoAdicional` on notas de crédito), which some lines must carry.
 	//
-	// A line at `iva_5` must carry the code of the construction material it sells, from tabla 31 (annex 23; `GET /v1/ec/catalogs/construction_materials`). A commercial transport operator, taxis aside, or one of its members carries its code from tabla 32 (annex 25; `GET /v1/ec/catalogs/transport_services`): `H492001` for the operator invoicing its client, which requires the invoice's `plate`, or `H492002` for a member invoicing the operator, which requires a buyer with a RUC.
+	// A line at `iva_5` must carry the code of the construction material it sells, from tabla 31 (annex 23; `GET /v1/ec/catalogs/construction_materials`). A commercial transport operator, taxis aside, or one of its members carries its code from tabla 32 (annex 25; `GET /v1/ec/catalogs/transport_services`): `H492001` for the operator invoicing its client, which requires the invoice's `plate`, or `H492002` for a member invoicing the operator, which requires a buyer with a RUC. Per Res. NAC-DGERCGC26-00000059, when omitted on a non-`iva_5` factura or nota de crédito line, Fiscalbase fills it from the resolved catalog product's valid GTIN barcode (or from `code` when uncataloged and already a valid GTIN).
 	AuxiliaryCode *string `json:"auxiliary_code,omitempty"`
 	Code          string  `json:"code"`
 
@@ -15320,6 +15418,21 @@ type CreateQuote struct {
 	ValidUntil openapi_types.Date `json:"valid_until"`
 }
 
+// CreateSandbox defines model for CreateSandbox.
+type CreateSandbox struct {
+	Agent *SandboxAgent `json:"agent,omitempty"`
+
+	// Email The human owner's email address. Receives the six-digit confirmation code to claim the Sandbox within 7 days.
+	//
+	// Example: dev@tuempresa.ec
+	Email string `json:"email"`
+
+	// Name Optional name of the person who will own the Sandbox.
+	//
+	// Example: Ana Torres
+	Name *string `json:"name,omitempty"`
+}
+
 // CreateSeries defines model for CreateSeries.
 type CreateSeries struct {
 	EmissionPoint string `json:"emission_point"`
@@ -15442,7 +15555,7 @@ type CreateWithholding struct {
 	// Establishment The establishment whose series numbers it, such as `001`. Without it, the first active series of the document type.
 	Establishment *string `json:"establishment,omitempty"`
 
-	// FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
+	// FiscalMachine Optional details of the fiscal machine that issued the document.
 	FiscalMachine *CreateWithholding_FiscalMachine `json:"fiscal_machine,omitempty"`
 
 	// FiscalPeriod Fiscal period (YYYY-MM); defaults to support docs' shared issue month or withholding's issue month.
@@ -15479,7 +15592,7 @@ type CreateWithholding_DeliverTo struct {
 	Email *string `json:"email,omitempty"`
 }
 
-// CreateWithholding_FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
+// CreateWithholding_FiscalMachine Optional details of the fiscal machine that issued the document.
 type CreateWithholding_FiscalMachine struct {
 	// Brand Brand (`marca`).
 	Brand string `json:"brand"`
@@ -16497,7 +16610,7 @@ type CreditNote struct {
 	Irbpnr    string                    `json:"irbpnr"`
 	IssueDate openapi_types.Date        `json:"issue_date"`
 
-	// IssuedAt When it was issued, with date and time. On a document issued here it is the moment Fiscalbase accepted and numbered it, which sets its issue date (always today in Ecuador). SRI documents carry only the date, so on an imported one (`channel` `imported`) it is the time the SRI authorized it, and null if nothing dates it.
+	// IssuedAt When it was issued, with date and time. On a document issued here it is the moment Fiscalbase accepted and numbered it, which sets its issue date (today in Ecuador, or the chosen past `issue_date` on a purchase settlement). SRI documents carry only the date, so on an imported one (`channel` `imported`) it is the time the SRI authorized it, and null if nothing dates it.
 	IssuedAt nullable.Nullable[time.Time] `json:"issued_at"`
 	Iva      string                       `json:"iva"`
 	Lines    []CreditNote_Lines           `json:"lines"`
@@ -17218,7 +17331,7 @@ type DebitNote struct {
 	Irbpnr    string                    `json:"irbpnr"`
 	IssueDate openapi_types.Date        `json:"issue_date"`
 
-	// IssuedAt When it was issued, with date and time. On a document issued here it is the moment Fiscalbase accepted and numbered it, which sets its issue date (always today in Ecuador). SRI documents carry only the date, so on an imported one (`channel` `imported`) it is the time the SRI authorized it, and null if nothing dates it.
+	// IssuedAt When it was issued, with date and time. On a document issued here it is the moment Fiscalbase accepted and numbered it, which sets its issue date (today in Ecuador, or the chosen past `issue_date` on a purchase settlement). SRI documents carry only the date, so on an imported one (`channel` `imported`) it is the time the SRI authorized it, and null if nothing dates it.
 	IssuedAt nullable.Nullable[time.Time] `json:"issued_at"`
 	Iva      string                       `json:"iva"`
 
@@ -17941,7 +18054,7 @@ type DeliveryNote struct {
 	ImportID  nullable.Nullable[string] `json:"import_id"`
 	IssueDate openapi_types.Date        `json:"issue_date"`
 
-	// IssuedAt When it was issued, with date and time. On a document issued here it is the moment Fiscalbase accepted and numbered it, which sets its issue date (always today in Ecuador). SRI documents carry only the date, so on an imported one (`channel` `imported`) it is the time the SRI authorized it, and null if nothing dates it.
+	// IssuedAt When it was issued, with date and time. On a document issued here it is the moment Fiscalbase accepted and numbered it, which sets its issue date (today in Ecuador, or the chosen past `issue_date` on a purchase settlement). SRI documents carry only the date, so on an imported one (`channel` `imported`) it is the time the SRI authorized it, and null if nothing dates it.
 	IssuedAt nullable.Nullable[time.Time] `json:"issued_at"`
 
 	// Listing With `verification` `listed`, the listing that shows it authorized and where it came from. Any listing of keys counts, so which one it was is recorded. null otherwise.
@@ -18924,7 +19037,7 @@ type Invoice struct {
 	Irbpnr    string                    `json:"irbpnr"`
 	IssueDate openapi_types.Date        `json:"issue_date"`
 
-	// IssuedAt When it was issued, with date and time. On a document issued here it is the moment Fiscalbase accepted and numbered it, which sets its issue date (always today in Ecuador). SRI documents carry only the date, so on an imported one (`channel` `imported`) it is the time the SRI authorized it, and null if nothing dates it.
+	// IssuedAt When it was issued, with date and time. On a document issued here it is the moment Fiscalbase accepted and numbered it, which sets its issue date (today in Ecuador, or the chosen past `issue_date` on a purchase settlement). SRI documents carry only the date, so on an imported one (`channel` `imported`) it is the time the SRI authorized it, and null if nothing dates it.
 	IssuedAt nullable.Nullable[time.Time] `json:"issued_at"`
 	Iva      string                       `json:"iva"`
 	Lines    []Invoice_Lines              `json:"lines"`
@@ -19810,9 +19923,9 @@ type InvoiceLineInput struct {
 	// AdditionalInfo Up to 3 details printed under the line (`detAdicional`), each a `name` and a `value`.
 	AdditionalInfo *[]InvoiceLineInput_AdditionalInfo `json:"additional_info,omitempty"`
 
-	// AuxiliaryCode Auxiliary code (`codigoAuxiliar`), which some lines must carry.
+	// AuxiliaryCode Auxiliary code (`codigoAuxiliar` on facturas, `codigoAdicional` on notas de crédito), which some lines must carry.
 	//
-	// A line at `iva_5` must carry the code of the construction material it sells, from tabla 31 (annex 23; `GET /v1/ec/catalogs/construction_materials`). A commercial transport operator, taxis aside, or one of its members carries its code from tabla 32 (annex 25; `GET /v1/ec/catalogs/transport_services`): `H492001` for the operator invoicing its client, which requires the invoice's `plate`, or `H492002` for a member invoicing the operator, which requires a buyer with a RUC.
+	// A line at `iva_5` must carry the code of the construction material it sells, from tabla 31 (annex 23; `GET /v1/ec/catalogs/construction_materials`). A commercial transport operator, taxis aside, or one of its members carries its code from tabla 32 (annex 25; `GET /v1/ec/catalogs/transport_services`): `H492001` for the operator invoicing its client, which requires the invoice's `plate`, or `H492002` for a member invoicing the operator, which requires a buyer with a RUC. Per Res. NAC-DGERCGC26-00000059, when omitted on a non-`iva_5` factura or nota de crédito line, Fiscalbase fills it from the resolved catalog product's valid GTIN barcode (or from `code` when uncataloged and already a valid GTIN).
 	AuxiliaryCode *string `json:"auxiliary_code,omitempty"`
 
 	// Code Main code of the product or service (`codigoPrincipal`).
@@ -20823,10 +20936,13 @@ type PurchaseSettlement struct {
 	Irbpnr    string                    `json:"irbpnr"`
 	IssueDate openapi_types.Date        `json:"issue_date"`
 
-	// IssuedAt When it was issued, with date and time. On a document issued here it is the moment Fiscalbase accepted and numbered it, which sets its issue date (always today in Ecuador). SRI documents carry only the date, so on an imported one (`channel` `imported`) it is the time the SRI authorized it, and null if nothing dates it.
+	// IssuedAt When it was issued, with date and time. On a document issued here it is the moment Fiscalbase accepted and numbered it, which sets its issue date (today in Ecuador, or the chosen past `issue_date` on a purchase settlement). SRI documents carry only the date, so on an imported one (`channel` `imported`) it is the time the SRI authorized it, and null if nothing dates it.
 	IssuedAt nullable.Nullable[time.Time] `json:"issued_at"`
 	Iva      string                       `json:"iva"`
-	Lines    []PurchaseSettlement_Lines   `json:"lines"`
+
+	// IvaCollectedBy Who collected the IVA on this purchase: `card_issuer`, `supplier` or `none`. Only `none` requires withholding 100% of the IVA on a separate withholding receipt.
+	IvaCollectedBy PurchaseSettlementIvaCollectedBy `json:"iva_collected_by"`
+	Lines          []PurchaseSettlement_Lines       `json:"lines"`
 
 	// Listing With `verification` `listed`, the listing that shows it authorized and where it came from. Any listing of keys counts, so which one it was is recorded. null otherwise.
 	Listing    nullable.Nullable[Listing]                       `json:"listing"`
@@ -20898,6 +21014,9 @@ type PurchaseSettlement_FiscalMachine struct {
 	Model  string `json:"model"`
 	Serial string `json:"serial"`
 }
+
+// PurchaseSettlementIvaCollectedBy Who collected the IVA on this purchase: `card_issuer`, `supplier` or `none`. Only `none` requires withholding 100% of the IVA on a separate withholding receipt.
+type PurchaseSettlementIvaCollectedBy string
 
 // PurchaseSettlement_Lines_AdditionalInfo defines model for PurchaseSettlement.Lines.AdditionalInfo.
 type PurchaseSettlement_Lines_AdditionalInfo struct {
@@ -21197,6 +21316,9 @@ type PurchaseSettlementContent struct {
 	Irbpnr         string                                                     `json:"irbpnr"`
 	IssueDate      openapi_types.Date                                         `json:"issue_date"`
 	Iva            string                                                     `json:"iva"`
+
+	// IvaCollectedBy Who collected the IVA on this purchase: `card_issuer`, `supplier` or `none`. Only `none` requires withholding 100% of the IVA on a separate withholding receipt.
+	IvaCollectedBy PurchaseSettlementContentIvaCollectedBy                    `json:"iva_collected_by"`
 	Lines          []PurchaseSettlementContent_Lines                          `json:"lines"`
 	Negotiable     nullable.Nullable[PurchaseSettlementContent_Negotiable]    `json:"negotiable"`
 	Payments       []PurchaseSettlementContent_Payments                       `json:"payments"`
@@ -21219,6 +21341,9 @@ type PurchaseSettlementContent_FiscalMachine struct {
 	Model  string `json:"model"`
 	Serial string `json:"serial"`
 }
+
+// PurchaseSettlementContentIvaCollectedBy Who collected the IVA on this purchase: `card_issuer`, `supplier` or `none`. Only `none` requires withholding 100% of the IVA on a separate withholding receipt.
+type PurchaseSettlementContentIvaCollectedBy string
 
 // PurchaseSettlementContent_Lines_AdditionalInfo defines model for PurchaseSettlementContent.Lines.AdditionalInfo.
 type PurchaseSettlementContent_Lines_AdditionalInfo struct {
@@ -21498,7 +21623,7 @@ type PurchaseSettlementPreview struct {
 	Document    PurchaseSettlementPreview_Document   `json:"document"`
 	Environment PurchaseSettlementPreviewEnvironment `json:"environment"`
 
-	// IssueDate Today in Ecuador: the date it would carry.
+	// IssueDate The issue date it would carry (today in Ecuador, or the requested past `issue_date`).
 	IssueDate openapi_types.Date              `json:"issue_date"`
 	Object    PurchaseSettlementPreviewObject `json:"object"`
 
@@ -21528,6 +21653,9 @@ type PurchaseSettlementPreview_Document_FiscalMachine struct {
 	Model  string `json:"model"`
 	Serial string `json:"serial"`
 }
+
+// PurchaseSettlementPreviewDocumentIvaCollectedBy Who collected the IVA on this purchase: `card_issuer`, `supplier` or `none`. Only `none` requires withholding 100% of the IVA on a separate withholding receipt.
+type PurchaseSettlementPreviewDocumentIvaCollectedBy string
 
 // PurchaseSettlementPreview_Document_Lines_AdditionalInfo defines model for PurchaseSettlementPreview.Document.Lines.AdditionalInfo.
 type PurchaseSettlementPreview_Document_Lines_AdditionalInfo struct {
@@ -21802,6 +21930,9 @@ type PurchaseSettlementPreview_Document struct {
 	Irbpnr         string                                                              `json:"irbpnr"`
 	IssueDate      openapi_types.Date                                                  `json:"issue_date"`
 	Iva            string                                                              `json:"iva"`
+
+	// IvaCollectedBy Who collected the IVA on this purchase: `card_issuer`, `supplier` or `none`. Only `none` requires withholding 100% of the IVA on a separate withholding receipt.
+	IvaCollectedBy PurchaseSettlementPreviewDocumentIvaCollectedBy                     `json:"iva_collected_by"`
 	Lines          []PurchaseSettlementPreview_Document_Lines                          `json:"lines"`
 	Negotiable     nullable.Nullable[PurchaseSettlementPreview_Document_Negotiable]    `json:"negotiable"`
 	Payments       []PurchaseSettlementPreview_Document_Payments                       `json:"payments"`
@@ -24198,7 +24329,7 @@ type ResubmitCreditNote struct {
 	// DeliverTo Where the buyer gets the document. It is kept with the request, and an authorized document's email goes to `email` as well as to the addresses the document names.
 	DeliverTo *ResubmitCreditNote_DeliverTo `json:"deliver_to,omitempty"`
 
-	// FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
+	// FiscalMachine Optional details of the fiscal machine that issued the document.
 	FiscalMachine *ResubmitCreditNote_FiscalMachine `json:"fiscal_machine,omitempty"`
 
 	// IvaRefunds IVA refunded to an older adult (`valorDevolucionIva`, annex 20), by rate, as the SRI's DIG service authorized it. It is subtracted from the total; the buyer must identify with a `cedula`.
@@ -24323,7 +24454,7 @@ type ResubmitCreditNote_DeliverTo struct {
 	Email *string `json:"email,omitempty"`
 }
 
-// ResubmitCreditNote_FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
+// ResubmitCreditNote_FiscalMachine Optional details of the fiscal machine that issued the document.
 type ResubmitCreditNote_FiscalMachine struct {
 	// Brand Brand (`marca`).
 	Brand string `json:"brand"`
@@ -24434,9 +24565,9 @@ type ResubmitCreditNote_Lines_0 struct {
 	// AdditionalInfo Up to 3 details printed under the line (`detAdicional`), each a `name` and a `value`.
 	AdditionalInfo *[]ResubmitCreditNote_Lines_0_AdditionalInfo `json:"additional_info,omitempty"`
 
-	// AuxiliaryCode Auxiliary code (`codigoAuxiliar`), which some lines must carry.
+	// AuxiliaryCode Auxiliary code (`codigoAuxiliar` on facturas, `codigoAdicional` on notas de crédito), which some lines must carry.
 	//
-	// A line at `iva_5` must carry the code of the construction material it sells, from tabla 31 (annex 23; `GET /v1/ec/catalogs/construction_materials`). A commercial transport operator, taxis aside, or one of its members carries its code from tabla 32 (annex 25; `GET /v1/ec/catalogs/transport_services`): `H492001` for the operator invoicing its client, which requires the invoice's `plate`, or `H492002` for a member invoicing the operator, which requires a buyer with a RUC.
+	// A line at `iva_5` must carry the code of the construction material it sells, from tabla 31 (annex 23; `GET /v1/ec/catalogs/construction_materials`). A commercial transport operator, taxis aside, or one of its members carries its code from tabla 32 (annex 25; `GET /v1/ec/catalogs/transport_services`): `H492001` for the operator invoicing its client, which requires the invoice's `plate`, or `H492002` for a member invoicing the operator, which requires a buyer with a RUC. Per Res. NAC-DGERCGC26-00000059, when omitted on a non-`iva_5` factura or nota de crédito line, Fiscalbase fills it from the resolved catalog product's valid GTIN barcode (or from `code` when uncataloged and already a valid GTIN).
 	AuxiliaryCode *string `json:"auxiliary_code,omitempty"`
 
 	// Code Main code of the product or service (`codigoPrincipal`).
@@ -24510,7 +24641,7 @@ type ResubmitDebitNote struct {
 	// DeliverTo Where the buyer gets the document. It is kept with the request, and an authorized document's email goes to `email` as well as to the addresses the document names.
 	DeliverTo *ResubmitDebitNote_DeliverTo `json:"deliver_to,omitempty"`
 
-	// FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
+	// FiscalMachine Optional details of the fiscal machine that issued the document.
 	FiscalMachine *ResubmitDebitNote_FiscalMachine `json:"fiscal_machine,omitempty"`
 
 	// IvaRefunds IVA refunded to an older adult (`valorDevolucionIva`, annex 20), by rate, as the SRI's DIG service authorized it. It is subtracted from the total; the buyer must identify with a `cedula`.
@@ -24631,7 +24762,7 @@ type ResubmitDebitNote_DeliverTo struct {
 	Email *string `json:"email,omitempty"`
 }
 
-// ResubmitDebitNote_FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
+// ResubmitDebitNote_FiscalMachine Optional details of the fiscal machine that issued the document.
 type ResubmitDebitNote_FiscalMachine struct {
 	// Brand Brand (`marca`).
 	Brand string `json:"brand"`
@@ -24825,7 +24956,7 @@ type ResubmitDeliveryNote struct {
 	// DeliverTo Where the buyer gets the document. It is kept with the request, and an authorized document's email goes to `email` as well as to the addresses the document names.
 	DeliverTo *ResubmitDeliveryNote_DeliverTo `json:"deliver_to,omitempty"`
 
-	// FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
+	// FiscalMachine Optional details of the fiscal machine that issued the document.
 	FiscalMachine *ResubmitDeliveryNote_FiscalMachine `json:"fiscal_machine,omitempty"`
 
 	// Metadata Up to 20 pairs of your own, such as your order id, returned as sent and never interpreted; lists filter by them (`metadata[key]=value`).
@@ -24898,7 +25029,7 @@ type ResubmitDeliveryNote_DeliverTo struct {
 	Email *string `json:"email,omitempty"`
 }
 
-// ResubmitDeliveryNote_FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
+// ResubmitDeliveryNote_FiscalMachine Optional details of the fiscal machine that issued the document.
 type ResubmitDeliveryNote_FiscalMachine struct {
 	// Brand Brand (`marca`).
 	Brand string `json:"brand"`
@@ -25073,12 +25204,14 @@ type ResubmitInvoice struct {
 	// Export Export invoice (annex 4). The buyer needs an address.
 	Export *ResubmitInvoice_Export `json:"export,omitempty"`
 
-	// FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
+	// FiscalMachine Optional details of the fiscal machine that issued the document.
 	FiscalMachine *ResubmitInvoice_FiscalMachine `json:"fiscal_machine,omitempty"`
 
 	// IvaRefunds IVA refunded to an older adult (`valorDevolucionIva`, annex 20), by rate, as the SRI's DIG service authorized it. It is subtracted from the total; the buyer must identify with a `cedula`.
 	IvaRefunds *[]ResubmitInvoice_IvaRefunds `json:"iva_refunds,omitempty"`
-	Lines      []InvoiceLineInput            `json:"lines"`
+
+	// Lines Each invoice or quote line requires a quantity greater than zero, with up to six decimal places. A free item has a positive quantity and a zero unit price.
+	Lines []InvoiceLineInput `json:"lines"`
 
 	// Metadata Up to 20 pairs of your own, such as your order id, returned as sent and never interpreted; lists filter by them (`metadata[key]=value`).
 	Metadata *map[string]string `json:"metadata,omitempty"`
@@ -25087,7 +25220,7 @@ type ResubmitInvoice struct {
 	Negotiable *ResubmitInvoice_Negotiable `json:"negotiable,omitempty"`
 	Payments   []InvoicePaymentInput       `json:"payments"`
 
-	// Plate Vehicle plate (`placa`): of the commercial transport service (tabla 33), three letters and four digits such as `PCM4567`, or of the vehicle fuel was dispatched to (tabla 29), `ZZZ9999` when there is none. No spaces, stored in capitals.
+	// Plate Vehicle plate (`placa`): of the commercial transport service (tabla 33), three letters and four digits such as `PCM4567`, or of the vehicle fuel was dispatched to (tabla 29), `ZZZ9999` when there is none. No spaces, stored in capitals. For a non-taxi commercial transport contract involving multiple vehicles, use one of their plates (pad three digits with a leading zero) and include `CONTRATO` in the transport line description.
 	Plate *string `json:"plate,omitempty"`
 
 	// Reimbursement Expense reimbursement (annex 5): the documents being reimbursed. We compute their totals.
@@ -25172,7 +25305,7 @@ type ResubmitInvoice_Export struct {
 	SubtotalIncoterm string `json:"subtotal_incoterm"`
 }
 
-// ResubmitInvoice_FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
+// ResubmitInvoice_FiscalMachine Optional details of the fiscal machine that issued the document.
 type ResubmitInvoice_FiscalMachine struct {
 	// Brand Brand (`marca`).
 	Brand string `json:"brand"`
@@ -25605,9 +25738,12 @@ type ResubmitPurchaseSettlement struct {
 	// DeliverTo Where the buyer gets the document. It is kept with the request, and an authorized document's email goes to `email` as well as to the addresses the document names.
 	DeliverTo *ResubmitPurchaseSettlement_DeliverTo `json:"deliver_to,omitempty"`
 
-	// FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
+	// FiscalMachine Optional details of the fiscal machine that issued the document.
 	FiscalMachine *ResubmitPurchaseSettlement_FiscalMachine `json:"fiscal_machine,omitempty"`
-	Lines         []ResubmitPurchaseSettlement_Lines        `json:"lines"`
+
+	// IvaCollectedBy Who collected the IVA on this purchase. `card_issuer`: the credit, debit or prepaid card issuer collected the 15% IVA on a foreign digital service (RALRTI art. 146.1); the card statement serves as the withholding receipt so no IVA withholding is issued. `supplier`: a supplier registered with the SRI already charged the IVA directly. `none`: nobody collected the IVA, so the buyer must withhold 100% of the IVA on a separate withholding receipt (unless the supplier is the buyer's own employee). Defaults to `card_issuer` when `supplier.identification_type` is `exterior` and every payment is by card; otherwise `none`.
+	IvaCollectedBy *ResubmitPurchaseSettlementIvaCollectedBy `json:"iva_collected_by,omitempty"`
+	Lines          []ResubmitPurchaseSettlement_Lines        `json:"lines"`
 
 	// Metadata Up to 20 pairs of your own, such as your order id, returned as sent and never interpreted; lists filter by them (`metadata[key]=value`).
 	Metadata *map[string]string `json:"metadata,omitempty"`
@@ -25648,7 +25784,7 @@ type ResubmitPurchaseSettlement_DeliverTo struct {
 	Email *string `json:"email,omitempty"`
 }
 
-// ResubmitPurchaseSettlement_FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
+// ResubmitPurchaseSettlement_FiscalMachine Optional details of the fiscal machine that issued the document.
 type ResubmitPurchaseSettlement_FiscalMachine struct {
 	// Brand Brand (`marca`).
 	Brand string `json:"brand"`
@@ -25659,6 +25795,9 @@ type ResubmitPurchaseSettlement_FiscalMachine struct {
 	// Serial Serial (`serie`).
 	Serial string `json:"serial"`
 }
+
+// ResubmitPurchaseSettlementIvaCollectedBy Who collected the IVA on this purchase. `card_issuer`: the credit, debit or prepaid card issuer collected the 15% IVA on a foreign digital service (RALRTI art. 146.1); the card statement serves as the withholding receipt so no IVA withholding is issued. `supplier`: a supplier registered with the SRI already charged the IVA directly. `none`: nobody collected the IVA, so the buyer must withhold 100% of the IVA on a separate withholding receipt (unless the supplier is the buyer's own employee). Defaults to `card_issuer` when `supplier.identification_type` is `exterior` and every payment is by card; otherwise `none`.
+type ResubmitPurchaseSettlementIvaCollectedBy string
 
 // ResubmitPurchaseSettlement_Lines_AdditionalInfo defines model for ResubmitPurchaseSettlement.Lines.AdditionalInfo.
 type ResubmitPurchaseSettlement_Lines_AdditionalInfo struct {
@@ -25698,9 +25837,9 @@ type ResubmitPurchaseSettlement_Lines struct {
 	// AdditionalInfo Up to 3 details printed under the line (`detAdicional`), each a `name` and a `value`.
 	AdditionalInfo *[]ResubmitPurchaseSettlement_Lines_AdditionalInfo `json:"additional_info,omitempty"`
 
-	// AuxiliaryCode Auxiliary code (`codigoAuxiliar`), which some lines must carry.
+	// AuxiliaryCode Auxiliary code (`codigoAuxiliar` on facturas, `codigoAdicional` on notas de crédito), which some lines must carry.
 	//
-	// A line at `iva_5` must carry the code of the construction material it sells, from tabla 31 (annex 23; `GET /v1/ec/catalogs/construction_materials`). A commercial transport operator, taxis aside, or one of its members carries its code from tabla 32 (annex 25; `GET /v1/ec/catalogs/transport_services`): `H492001` for the operator invoicing its client, which requires the invoice's `plate`, or `H492002` for a member invoicing the operator, which requires a buyer with a RUC.
+	// A line at `iva_5` must carry the code of the construction material it sells, from tabla 31 (annex 23; `GET /v1/ec/catalogs/construction_materials`). A commercial transport operator, taxis aside, or one of its members carries its code from tabla 32 (annex 25; `GET /v1/ec/catalogs/transport_services`): `H492001` for the operator invoicing its client, which requires the invoice's `plate`, or `H492002` for a member invoicing the operator, which requires a buyer with a RUC. Per Res. NAC-DGERCGC26-00000059, when omitted on a non-`iva_5` factura or nota de crédito line, Fiscalbase fills it from the resolved catalog product's valid GTIN barcode (or from `code` when uncataloged and already a valid GTIN).
 	AuxiliaryCode *string `json:"auxiliary_code,omitempty"`
 	Code          string  `json:"code"`
 
@@ -26156,7 +26295,7 @@ type ResubmitWithholding struct {
 	// DeliverTo Where the buyer gets the document. It is kept with the request, and an authorized document's email goes to `email` as well as to the addresses the document names.
 	DeliverTo *ResubmitWithholding_DeliverTo `json:"deliver_to,omitempty"`
 
-	// FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
+	// FiscalMachine Optional details of the fiscal machine that issued the document.
 	FiscalMachine *ResubmitWithholding_FiscalMachine `json:"fiscal_machine,omitempty"`
 
 	// FiscalPeriod Fiscal period (YYYY-MM); defaults to support docs' shared issue month or withholding's issue month.
@@ -26193,7 +26332,7 @@ type ResubmitWithholding_DeliverTo struct {
 	Email *string `json:"email,omitempty"`
 }
 
-// ResubmitWithholding_FiscalMachine The fiscal machine the document is issued from (annex 13). Only when one issues it.
+// ResubmitWithholding_FiscalMachine Optional details of the fiscal machine that issued the document.
 type ResubmitWithholding_FiscalMachine struct {
 	// Brand Brand (`marca`).
 	Brand string `json:"brand"`
@@ -27170,6 +27309,98 @@ type RUCRegistration_Establishments struct {
 
 // RUCRegistrationRegime defines model for RUCRegistration.Regime.
 type RUCRegistrationRegime string
+
+// Sandbox defines model for Sandbox.
+type Sandbox struct {
+	// APIBaseURL Sandbox API host where the returned `fb_sandbox_…` key works.
+	//
+	// Example: https://api-sandbox.fiscalbase.io
+	APIBaseURL string `json:"api_base_url"`
+
+	// APIKey One-time full-permission `fb_sandbox_…` API key. Save it locally in `.env` and never echo it in chat. Returned only on the first `201` response; idempotent replays return `null`.
+	APIKey nullable.Nullable[string] `json:"api_key"`
+
+	// APIKeyPrefix Non-secret prefix identifying the provisioned Sandbox key.
+	//
+	// Example: fb_sandbox_Ab12
+	APIKeyPrefix string          `json:"api_key_prefix"`
+	Business     SandboxBusiness `json:"business"`
+
+	// ClaimCodeExpiresAt When the current six-digit confirmation code expires.
+	ClaimCodeExpiresAt time.Time `json:"claim_code_expires_at"`
+
+	// ClaimCodeSent Whether a six-digit confirmation code was queued to `email`.
+	ClaimCodeSent bool `json:"claim_code_sent"`
+
+	// ConsoleURL Sandbox console where the owner signs in to inspect test invoices and manage keys.
+	//
+	// Example: https://sandbox.fiscalbase.io
+	ConsoleURL  string             `json:"console_url"`
+	Environment SandboxEnvironment `json:"environment"`
+
+	// ExpiresAt When the unclaimed Sandbox and its key expire (7 days after creation) if not confirmed.
+	ExpiresAt time.Time     `json:"expires_at"`
+	ID        string        `json:"id"`
+	Object    SandboxObject `json:"object"`
+	Status    SandboxStatus `json:"status"`
+}
+
+// SandboxEnvironment defines model for Sandbox.Environment.
+type SandboxEnvironment string
+
+// SandboxObject defines model for Sandbox.Object.
+type SandboxObject string
+
+// SandboxStatus defines model for Sandbox.Status.
+type SandboxStatus string
+
+// SandboxAgent defines model for SandboxAgent.
+type SandboxAgent struct {
+	// Client Optional identifier of the AI agent or tool creating the Sandbox (for example `claude-code`, `cursor`, or `codex`).
+	//
+	// Example: claude-code
+	Client *string `json:"client,omitempty"`
+}
+
+// SandboxBusiness defines model for SandboxBusiness.
+type SandboxBusiness struct {
+	// EmissionPoint Example: 001
+	EmissionPoint string `json:"emission_point"`
+
+	// Establishment Example: 001
+	Establishment string `json:"establishment"`
+	ID            string `json:"id"`
+
+	// LegalName Example: NEGOCIO DE PRUEBA S.A.S.
+	LegalName string `json:"legal_name"`
+
+	// RUC Example: 1799999990001
+	RUC string `json:"ruc"`
+}
+
+// SandboxClaim defines model for SandboxClaim.
+type SandboxClaim struct {
+	ClaimedAt time.Time `json:"claimed_at"`
+
+	// ConsoleURL Sandbox console where the owner can sign in with their email.
+	//
+	// Example: https://sandbox.fiscalbase.io
+	ConsoleURL string             `json:"console_url"`
+	ID         string             `json:"id"`
+	Object     SandboxClaimObject `json:"object"`
+
+	// ProductionSignUpURL Human-only sign-up to activate real SRI issuing in Producción with a real RUC and `.p12` signature.
+	//
+	// Example: https://app.fiscalbase.io/sign-up
+	ProductionSignUpURL string             `json:"production_sign_up_url"`
+	Status              SandboxClaimStatus `json:"status"`
+}
+
+// SandboxClaimObject defines model for SandboxClaim.Object.
+type SandboxClaimObject string
+
+// SandboxClaimStatus defines model for SandboxClaim.Status.
+type SandboxClaimStatus string
 
 // SendQuote defines model for SendQuote.
 type SendQuote struct {
@@ -28293,9 +28524,9 @@ type UpdateProduct struct {
 	// Archived `true` archives it: it leaves the products for sale and its barcode is free again. `false` brings an archived one back, unless another product for sale has taken its barcode.
 	Archived *bool `json:"archived,omitempty"`
 
-	// AuxiliaryCode Auxiliary code (`codigoAuxiliar`), which some lines must carry.
+	// AuxiliaryCode Auxiliary code (`codigoAuxiliar` on facturas, `codigoAdicional` on notas de crédito), which some lines must carry.
 	//
-	// A line at `iva_5` must carry the code of the construction material it sells, from tabla 31 (annex 23; `GET /v1/ec/catalogs/construction_materials`). A commercial transport operator, taxis aside, or one of its members carries its code from tabla 32 (annex 25; `GET /v1/ec/catalogs/transport_services`): `H492001` for the operator invoicing its client, which requires the invoice's `plate`, or `H492002` for a member invoicing the operator, which requires a buyer with a RUC.
+	// A line at `iva_5` must carry the code of the construction material it sells, from tabla 31 (annex 23; `GET /v1/ec/catalogs/construction_materials`). A commercial transport operator, taxis aside, or one of its members carries its code from tabla 32 (annex 25; `GET /v1/ec/catalogs/transport_services`): `H492001` for the operator invoicing its client, which requires the invoice's `plate`, or `H492002` for a member invoicing the operator, which requires a buyer with a RUC. Per Res. NAC-DGERCGC26-00000059, when omitted on a non-`iva_5` factura or nota de crédito line, Fiscalbase fills it from the resolved catalog product's valid GTIN barcode (or from `code` when uncataloged and already a valid GTIN).
 	AuxiliaryCode nullable.Nullable[string] `json:"auxiliary_code,omitempty"`
 
 	// Barcode The code printed on the package or the shelf, up to 50 characters, unique among the business's products for sale in the environment. One of 8, 12, 13 or 14 digits is an EAN or a UPC and must end in its check digit.
@@ -28698,7 +28929,7 @@ type Withholding struct {
 	Isd       string                    `json:"isd"`
 	IssueDate openapi_types.Date        `json:"issue_date"`
 
-	// IssuedAt When it was issued, with date and time. On a document issued here it is the moment Fiscalbase accepted and numbered it, which sets its issue date (always today in Ecuador). SRI documents carry only the date, so on an imported one (`channel` `imported`) it is the time the SRI authorized it, and null if nothing dates it.
+	// IssuedAt When it was issued, with date and time. On a document issued here it is the moment Fiscalbase accepted and numbered it, which sets its issue date (today in Ecuador, or the chosen past `issue_date` on a purchase settlement). SRI documents carry only the date, so on an imported one (`channel` `imported`) it is the time the SRI authorized it, and null if nothing dates it.
 	IssuedAt nullable.Nullable[time.Time] `json:"issued_at"`
 	Iva      string                       `json:"iva"`
 
@@ -30810,8 +31041,8 @@ type DeliveryID = string
 // FiscalbaseEmissionPoint defines model for FiscalbaseEmissionPoint.
 type FiscalbaseEmissionPoint = string
 
-// ID The resource UUID.
-type ID = string
+// Frequency Set `monthly` for one month, including June or December. Omit it for the default (a semester for RIMPE, one month otherwise). Use the same frequency for the preview and ZIP.
+type Frequency string
 
 // IdempotencyKeyOptional Send the same key to retry safely: a repeat of the same request answers what the first answered, without doing it again. Keys are scoped to the business the call acts for and its environment; the same key with another request is `409 idempotency_key_reused`.
 //
@@ -30831,7 +31062,7 @@ type Limit = int
 // Example: {"order_id":"5812345678901"}
 type Metadata map[string]string
 
-// Period The month, `yyyy-mm`. A RIMPE business files by semester: name it by its last month, `yyyy-06` or `yyyy-12`.
+// Period The reporting month, `yyyy-mm`. For a semester use its last month, `yyyy-06` or `yyyy-12`.
 //
 // Example: 2026-10
 type Period = string
@@ -30857,11 +31088,32 @@ type HeaderNotValid = Problem
 // IdempotencyKeyReused An RFC 9457 problem. Its `code`'s parameters, as members beside it: `minimum`, `maximum`, `inclusive` and `origin` for `too_small` and `too_big`; `expected` for `invalid_type`; `format` and `pattern` for `invalid_format`; `values` for `invalid_value`; and each of Fiscalbase's codes its own, such as `certificate_tax_id` and `business_tax_id` for `tax_id_mismatch`.
 type IdempotencyKeyReused = Problem
 
+// InternalError An RFC 9457 problem. Its `code`'s parameters, as members beside it: `minimum`, `maximum`, `inclusive` and `origin` for `too_small` and `too_big`; `expected` for `invalid_type`; `format` and `pattern` for `invalid_format`; `values` for `invalid_value`; and each of Fiscalbase's codes its own, such as `certificate_tax_id` and `business_tax_id` for `tax_id_mismatch`.
+type InternalError = Problem
+
 // KeyNotPermitted An RFC 9457 problem. Its `code`'s parameters, as members beside it: `minimum`, `maximum`, `inclusive` and `origin` for `too_small` and `too_big`; `expected` for `invalid_type`; `format` and `pattern` for `invalid_format`; `values` for `invalid_value`; and each of Fiscalbase's codes its own, such as `certificate_tax_id` and `business_tax_id` for `tax_id_mismatch`.
 type KeyNotPermitted = Problem
 
 // RateLimited An RFC 9457 problem. Its `code`'s parameters, as members beside it: `minimum`, `maximum`, `inclusive` and `origin` for `too_small` and `too_big`; `expected` for `invalid_type`; `format` and `pattern` for `invalid_format`; `values` for `invalid_value`; and each of Fiscalbase's codes its own, such as `certificate_tax_id` and `business_tax_id` for `tax_id_mismatch`.
 type RateLimited = Problem
+
+// EcGetAtsParams defines parameters for EcGetAts.
+type EcGetAtsParams struct {
+	// Frequency Set `monthly` for one month, including June or December. Omit it for the default (a semester for RIMPE, one month otherwise). Use the same frequency for the preview and ZIP.
+	Frequency *EcGetAtsParamsFrequency `form:"frequency,omitempty" json:"frequency,omitempty"`
+}
+
+// EcGetAtsParamsFrequency defines parameters for EcGetAts.
+type EcGetAtsParamsFrequency string
+
+// EcDownloadAtsParams defines parameters for EcDownloadAts.
+type EcDownloadAtsParams struct {
+	// Frequency Set `monthly` for one month, including June or December. Omit it for the default (a semester for RIMPE, one month otherwise). Use the same frequency for the preview and ZIP.
+	Frequency *EcDownloadAtsParamsFrequency `form:"frequency,omitempty" json:"frequency,omitempty"`
+}
+
+// EcDownloadAtsParamsFrequency defines parameters for EcDownloadAts.
+type EcDownloadAtsParamsFrequency string
 
 // EcListCatalogEntriesParams defines parameters for EcListCatalogEntries.
 type EcListCatalogEntriesParams struct {
@@ -31084,7 +31336,7 @@ type EcListDocumentsParams struct {
 	// Include `total_count` adds where the page sits among the documents the filters select: `total_count` and `offset`. Leave it out when you only page.
 	Include *EcListDocumentsParamsInclude `form:"include,omitempty" json:"include,omitempty"`
 
-	// Type Only these types, by their `object`; repeat it for several (`type=invoice&type=credit_note`). Without it, all of them.
+	// Type Only these types, by their `type`; repeat it for several (`type=invoice&type=credit_note`). Without it, all of them.
 	Type []EcListDocumentsParamsType `form:"type,omitempty" json:"type,omitempty"`
 
 	// Metadata Only those whose `metadata` has exactly these pairs, for example `metadata[order_id]=5812345678901`. Up to 20; all must match.
@@ -31450,8 +31702,11 @@ type EcListProductsParams struct {
 	// Cursor The `next_cursor` or `prev_cursor` of a previous response. Without a cursor, the first page.
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 
-	// Q Words of the description (ignoring case and accents), or the start of a barcode. Every word must match.
+	// Q Words of the description (ignoring case and accents), or the start of a barcode or primary code. Every word must match.
 	Q *string `form:"q,omitempty" json:"q,omitempty"`
+
+	// Code Only products with this exact primary code.
+	Code *string `form:"code,omitempty" json:"code,omitempty"`
 
 	// Barcode Only the product for sale that carries exactly this barcode: the answer to a scan, one product or none.
 	Barcode *string `form:"barcode,omitempty" json:"barcode,omitempty"`
@@ -31848,6 +32103,12 @@ type StreamEventsParams struct {
 
 	// LastEventID The `id` of the last event received: the stream starts after it. It wins over `cursor`.
 	LastEventID *string `json:"Last-Event-ID,omitempty"`
+}
+
+// CreateSandboxParams defines parameters for CreateSandbox.
+type CreateSandboxParams struct {
+	// IdempotencyKey Required. Prevents duplicate side effects on retries: a repeat with the same key and request returns the first response; reusing the key with a different request answers `409 idempotency_key_reused`.
+	IdempotencyKey IdempotencyKeyRequired `json:"Idempotency-Key"`
 }
 
 // ListWebhookEndpointsParams defines parameters for ListWebhookEndpoints.
@@ -33364,6 +33625,12 @@ type EcPreviewWithholdingJSONRequestBody = CreateWithholding
 
 // EcResubmitWithholdingJSONRequestBody defines body for EcResubmitWithholding for application/json ContentType.
 type EcResubmitWithholdingJSONRequestBody = ResubmitWithholding
+
+// CreateSandboxJSONRequestBody defines body for CreateSandbox for application/json ContentType.
+type CreateSandboxJSONRequestBody = CreateSandbox
+
+// ClaimSandboxJSONRequestBody defines body for ClaimSandbox for application/json ContentType.
+type ClaimSandboxJSONRequestBody = ClaimSandbox
 
 // CreateWebhookEndpointJSONRequestBody defines body for CreateWebhookEndpoint for application/json ContentType.
 type CreateWebhookEndpointJSONRequestBody = CreateWebhookEndpoint
@@ -36991,6 +37258,10 @@ func (t Document) AsInvoice() (Invoice, error) {
 // FromInvoice overwrites any union data inside the Document as the provided Invoice
 func (t *Document) FromInvoice(v Invoice) error {
 	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"invoice"}`))
 	t.union = b
 	return err
 }
@@ -36998,6 +37269,10 @@ func (t *Document) FromInvoice(v Invoice) error {
 // MergeInvoice performs a merge with any union data inside the Document, using the provided Invoice
 func (t *Document) MergeInvoice(v Invoice) error {
 	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"invoice"}`))
 	if err != nil {
 		return err
 	}
@@ -37017,6 +37292,10 @@ func (t Document) AsCreditNote() (CreditNote, error) {
 // FromCreditNote overwrites any union data inside the Document as the provided CreditNote
 func (t *Document) FromCreditNote(v CreditNote) error {
 	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"credit_note"}`))
 	t.union = b
 	return err
 }
@@ -37024,6 +37303,10 @@ func (t *Document) FromCreditNote(v CreditNote) error {
 // MergeCreditNote performs a merge with any union data inside the Document, using the provided CreditNote
 func (t *Document) MergeCreditNote(v CreditNote) error {
 	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"credit_note"}`))
 	if err != nil {
 		return err
 	}
@@ -37043,6 +37326,10 @@ func (t Document) AsDebitNote() (DebitNote, error) {
 // FromDebitNote overwrites any union data inside the Document as the provided DebitNote
 func (t *Document) FromDebitNote(v DebitNote) error {
 	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"debit_note"}`))
 	t.union = b
 	return err
 }
@@ -37050,6 +37337,10 @@ func (t *Document) FromDebitNote(v DebitNote) error {
 // MergeDebitNote performs a merge with any union data inside the Document, using the provided DebitNote
 func (t *Document) MergeDebitNote(v DebitNote) error {
 	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"debit_note"}`))
 	if err != nil {
 		return err
 	}
@@ -37069,6 +37360,10 @@ func (t Document) AsWithholding() (Withholding, error) {
 // FromWithholding overwrites any union data inside the Document as the provided Withholding
 func (t *Document) FromWithholding(v Withholding) error {
 	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"withholding"}`))
 	t.union = b
 	return err
 }
@@ -37076,6 +37371,10 @@ func (t *Document) FromWithholding(v Withholding) error {
 // MergeWithholding performs a merge with any union data inside the Document, using the provided Withholding
 func (t *Document) MergeWithholding(v Withholding) error {
 	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"withholding"}`))
 	if err != nil {
 		return err
 	}
@@ -37095,6 +37394,10 @@ func (t Document) AsDeliveryNote() (DeliveryNote, error) {
 // FromDeliveryNote overwrites any union data inside the Document as the provided DeliveryNote
 func (t *Document) FromDeliveryNote(v DeliveryNote) error {
 	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"delivery_note"}`))
 	t.union = b
 	return err
 }
@@ -37102,6 +37405,10 @@ func (t *Document) FromDeliveryNote(v DeliveryNote) error {
 // MergeDeliveryNote performs a merge with any union data inside the Document, using the provided DeliveryNote
 func (t *Document) MergeDeliveryNote(v DeliveryNote) error {
 	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"delivery_note"}`))
 	if err != nil {
 		return err
 	}
@@ -37121,6 +37428,10 @@ func (t Document) AsPurchaseSettlement() (PurchaseSettlement, error) {
 // FromPurchaseSettlement overwrites any union data inside the Document as the provided PurchaseSettlement
 func (t *Document) FromPurchaseSettlement(v PurchaseSettlement) error {
 	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"purchase_settlement"}`))
 	t.union = b
 	return err
 }
@@ -37131,10 +37442,45 @@ func (t *Document) MergePurchaseSettlement(v PurchaseSettlement) error {
 	if err != nil {
 		return err
 	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"purchase_settlement"}`))
+	if err != nil {
+		return err
+	}
 
 	merged, err := runtime.JSONMerge(t.union, b)
 	t.union = merged
 	return err
+}
+
+func (t Document) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := runtime.JSONUnmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t Document) ValueByDiscriminator() (any, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "credit_note":
+		return t.AsCreditNote()
+	case "debit_note":
+		return t.AsDebitNote()
+	case "delivery_note":
+		return t.AsDeliveryNote()
+	case "invoice":
+		return t.AsInvoice()
+	case "purchase_settlement":
+		return t.AsPurchaseSettlement()
+	case "withholding":
+		return t.AsWithholding()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
 }
 
 func (t Document) MarshalJSON() ([]byte, error) {
@@ -43936,14 +44282,14 @@ type ClientInterface interface {
 	// Requires access to the whole business. The Anexo Transaccional Simplificado of a period, from what your business issued and received: each section's count and totals, and what the file leaves out and why, document by document. Fiscalbase never files it: download it from `GET /v1/ec/ats/{period}/file` and upload it in SRI en línea. It comes with Pro and A medida, and every Sandbox business may try it: another plan is refused with `403 ats_plan_required`.
 	//
 	// Corresponds with GET /v1/ec/ats/{period} (the `EcGetAts` operationId).
-	EcGetAts(ctx context.Context, period Period, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcGetAts(ctx context.Context, period Period, params *EcGetAtsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcDownloadAts Download an ATS
 	//
 	// Requires access to the whole business. The ZIP the SRI takes, `ATmmaaaa.zip`, holding the XML (declared ISO-8859-1, valid against the SRI's `ats.xsd`). The documents the preview names as blockers are left out of it. Pro and A medida, and every Sandbox business (`403 ats_plan_required` otherwise).
 	//
 	// Corresponds with GET /v1/ec/ats/{period}/file (the `EcDownloadAts` operationId).
-	EcDownloadAts(ctx context.Context, period Period, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcDownloadAts(ctx context.Context, period Period, params *EcDownloadAtsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcListCatalogEntries List an SRI table
 	//
@@ -43989,7 +44335,7 @@ type ClientInterface interface {
 	// One contact by its id. `GET /v1/ec/contacts?identification=` finds it by the RUC, `cedula`, passport or foreign identification its documents carry.
 	//
 	// Corresponds with GET /v1/ec/contacts/{id} (the `EcGetContact` operationId).
-	EcGetContact(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcGetContact(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcUpdateContactWithBody Change or archive a contact
 	//
@@ -43998,7 +44344,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /v1/ec/contacts/{id} (the `EcUpdateContact` operationId).
-	EcUpdateContactWithBody(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcUpdateContactWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcUpdateContact Change or archive a contact
 	//
@@ -44007,7 +44353,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /v1/ec/contacts/{id} (the `EcUpdateContact` operationId).
-	EcUpdateContact(ctx context.Context, id ID, body EcUpdateContactJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcUpdateContact(ctx context.Context, id string, body EcUpdateContactJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcCreateCreditNoteWithBody Issue credit note
 	//
@@ -44056,7 +44402,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v1/ec/credit-notes/{id}/resubmit (the `EcResubmitCreditNote` operationId).
-	EcResubmitCreditNoteWithBody(ctx context.Context, id ID, params *EcResubmitCreditNoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcResubmitCreditNoteWithBody(ctx context.Context, id string, params *EcResubmitCreditNoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcResubmitCreditNote Correct and resubmit credit note
 	//
@@ -44065,7 +44411,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /v1/ec/credit-notes/{id}/resubmit (the `EcResubmitCreditNote` operationId).
-	EcResubmitCreditNote(ctx context.Context, id ID, params *EcResubmitCreditNoteParams, body EcResubmitCreditNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcResubmitCreditNote(ctx context.Context, id string, params *EcResubmitCreditNoteParams, body EcResubmitCreditNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcCreateDebitNoteWithBody Issue debit note
 	//
@@ -44114,7 +44460,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v1/ec/debit-notes/{id}/resubmit (the `EcResubmitDebitNote` operationId).
-	EcResubmitDebitNoteWithBody(ctx context.Context, id ID, params *EcResubmitDebitNoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcResubmitDebitNoteWithBody(ctx context.Context, id string, params *EcResubmitDebitNoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcResubmitDebitNote Correct and resubmit debit note
 	//
@@ -44123,7 +44469,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /v1/ec/debit-notes/{id}/resubmit (the `EcResubmitDebitNote` operationId).
-	EcResubmitDebitNote(ctx context.Context, id ID, params *EcResubmitDebitNoteParams, body EcResubmitDebitNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcResubmitDebitNote(ctx context.Context, id string, params *EcResubmitDebitNoteParams, body EcResubmitDebitNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcCreateDeliveryNoteWithBody Issue delivery note
 	//
@@ -44172,7 +44518,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v1/ec/delivery-notes/{id}/resubmit (the `EcResubmitDeliveryNote` operationId).
-	EcResubmitDeliveryNoteWithBody(ctx context.Context, id ID, params *EcResubmitDeliveryNoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcResubmitDeliveryNoteWithBody(ctx context.Context, id string, params *EcResubmitDeliveryNoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcResubmitDeliveryNote Correct and resubmit delivery note
 	//
@@ -44181,7 +44527,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /v1/ec/delivery-notes/{id}/resubmit (the `EcResubmitDeliveryNote` operationId).
-	EcResubmitDeliveryNote(ctx context.Context, id ID, params *EcResubmitDeliveryNoteParams, body EcResubmitDeliveryNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcResubmitDeliveryNote(ctx context.Context, id string, params *EcResubmitDeliveryNoteParams, body EcResubmitDeliveryNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcListDocuments List documents of every type
 	//
@@ -44195,7 +44541,7 @@ type ClientInterface interface {
 	// The document with this id, whatever its type: its `type` says which. For whoever only has the id, such as a link to the console.
 	//
 	// Corresponds with GET /v1/ec/documents/{id} (the `EcGetDocument` operationId).
-	EcGetDocument(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcGetDocument(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcAnnulDocumentWithBody Record a document's annulment
 	//
@@ -44204,7 +44550,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v1/ec/documents/{id}/annul (the `EcAnnulDocument` operationId).
-	EcAnnulDocumentWithBody(ctx context.Context, id ID, params *EcAnnulDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcAnnulDocumentWithBody(ctx context.Context, id string, params *EcAnnulDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcAnnulDocument Record a document's annulment
 	//
@@ -44213,14 +44559,14 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /v1/ec/documents/{id}/annul (the `EcAnnulDocument` operationId).
-	EcAnnulDocument(ctx context.Context, id ID, params *EcAnnulDocumentParams, body EcAnnulDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcAnnulDocument(ctx context.Context, id string, params *EcAnnulDocumentParams, body EcAnnulDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcListAppliedWithholdings List the withholdings applied to an invoice
 	//
 	// The withholdings the buyer issued over one invoice that were applied to what it is owed, the removed ones among them, newest first, a list paged like every other. A withholding is a received document: it arrives through `POST /v1/ec/imports`, and is applied by itself when it names the invoice's number, comes from its buyer and carries its date.
 	//
 	// Corresponds with GET /v1/ec/documents/{id}/applied-withholdings (the `EcListAppliedWithholdings` operationId).
-	EcListAppliedWithholdings(ctx context.Context, id ID, params *EcListAppliedWithholdingsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcListAppliedWithholdings(ctx context.Context, id string, params *EcListAppliedWithholdingsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcApplyWithholdingWithBody Apply a received withholding to an invoice
 	//
@@ -44229,7 +44575,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v1/ec/documents/{id}/applied-withholdings (the `EcApplyWithholding` operationId).
-	EcApplyWithholdingWithBody(ctx context.Context, id ID, params *EcApplyWithholdingParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcApplyWithholdingWithBody(ctx context.Context, id string, params *EcApplyWithholdingParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcApplyWithholding Apply a received withholding to an invoice
 	//
@@ -44238,21 +44584,21 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /v1/ec/documents/{id}/applied-withholdings (the `EcApplyWithholding` operationId).
-	EcApplyWithholding(ctx context.Context, id ID, params *EcApplyWithholdingParams, body EcApplyWithholdingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcApplyWithholding(ctx context.Context, id string, params *EcApplyWithholdingParams, body EcApplyWithholdingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcRemoveAppliedWithholding Remove a withholding from an invoice
 	//
 	// Says a withholding does not belong to this invoice: the balance goes back up by what it withheld, it stays listed as `removed`, and it is not applied by itself again. `invoice.withholding_removed` is sent to your webhooks.
 	//
 	// Corresponds with DELETE /v1/ec/documents/{id}/applied-withholdings/{received_document_id} (the `EcRemoveAppliedWithholding` operationId).
-	EcRemoveAppliedWithholding(ctx context.Context, id ID, receivedDocumentID string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcRemoveAppliedWithholding(ctx context.Context, id string, receivedDocumentID string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcListDocumentCollections List an invoice's collections
 	//
 	// What was collected for one invoice, from newest to oldest, the voided ones among them with when and why.
 	//
 	// Corresponds with GET /v1/ec/documents/{id}/collections (the `EcListDocumentCollections` operationId).
-	EcListDocumentCollections(ctx context.Context, id ID, params *EcListDocumentCollectionsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcListDocumentCollections(ctx context.Context, id string, params *EcListDocumentCollectionsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcRecordCollectionWithBody Record a collection
 	//
@@ -44261,7 +44607,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v1/ec/documents/{id}/collections (the `EcRecordCollection` operationId).
-	EcRecordCollectionWithBody(ctx context.Context, id ID, params *EcRecordCollectionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcRecordCollectionWithBody(ctx context.Context, id string, params *EcRecordCollectionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcRecordCollection Record a collection
 	//
@@ -44270,7 +44616,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /v1/ec/documents/{id}/collections (the `EcRecordCollection` operationId).
-	EcRecordCollection(ctx context.Context, id ID, params *EcRecordCollectionParams, body EcRecordCollectionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcRecordCollection(ctx context.Context, id string, params *EcRecordCollectionParams, body EcRecordCollectionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcVoidCollectionWithBody Void a collection
 	//
@@ -44279,7 +44625,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v1/ec/documents/{id}/collections/{collection_id}/void (the `EcVoidCollection` operationId).
-	EcVoidCollectionWithBody(ctx context.Context, id ID, collectionID string, params *EcVoidCollectionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcVoidCollectionWithBody(ctx context.Context, id string, collectionID string, params *EcVoidCollectionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcVoidCollection Void a collection
 	//
@@ -44288,7 +44634,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /v1/ec/documents/{id}/collections/{collection_id}/void (the `EcVoidCollection` operationId).
-	EcVoidCollection(ctx context.Context, id ID, collectionID string, params *EcVoidCollectionParams, body EcVoidCollectionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcVoidCollection(ctx context.Context, id string, collectionID string, params *EcVoidCollectionParams, body EcVoidCollectionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcEmailDocumentWithBody Email a document
 	//
@@ -44297,7 +44643,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v1/ec/documents/{id}/email (the `EcEmailDocument` operationId).
-	EcEmailDocumentWithBody(ctx context.Context, id ID, params *EcEmailDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcEmailDocumentWithBody(ctx context.Context, id string, params *EcEmailDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcEmailDocument Email a document
 	//
@@ -44306,49 +44652,49 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /v1/ec/documents/{id}/email (the `EcEmailDocument` operationId).
-	EcEmailDocument(ctx context.Context, id ID, params *EcEmailDocumentParams, body EcEmailDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcEmailDocument(ctx context.Context, id string, params *EcEmailDocumentParams, body EcEmailDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcDownloadDocumentPDF Download the PDF
 	//
 	// The printed representation, on A4. In `sandbox` and `test` it carries a watermark: it has no tax validity.
 	//
 	// Corresponds with GET /v1/ec/documents/{id}/pdf (the `EcDownloadDocumentPDF` operationId).
-	EcDownloadDocumentPDF(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcDownloadDocumentPDF(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcRefreshDocumentStatus Check a document's status now
 	//
 	// Asks the SRI right now whether it has decided on a `submitted` document, without waiting for the next scheduled check; the answer arrives through the usual flow (the status changes and the webhook is sent). A `pending` document is already being signed or sent, and one the SRI has already decided has nothing to ask: both come back as they are, with nothing queued. Each document is checked at most once every 10 seconds: repeating it sooner answers `429` with `Retry-After`, and the SRI receives a single question however many times it is pressed.
 	//
 	// Corresponds with POST /v1/ec/documents/{id}/refresh-status (the `EcRefreshDocumentStatus` operationId).
-	EcRefreshDocumentStatus(ctx context.Context, id ID, params *EcRefreshDocumentStatusParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcRefreshDocumentStatus(ctx context.Context, id string, params *EcRefreshDocumentStatusParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcRenumberDocument Renumber a document
 	//
 	// Only for a `returned` document with error 45, SECUENCIAL REGISTRADO: another document of the RUC already has that number at the SRI. It takes the next number in its series with a new access key, keeps its content and its issue date, gains a revision and goes back to `pending`. In `sandbox` and `test` this happens on its own; in `live` never, because that number belongs to an authorized document that Fiscalbase does not know about. It requires an `Idempotency-Key`.
 	//
 	// Corresponds with POST /v1/ec/documents/{id}/renumber (the `EcRenumberDocument` operationId).
-	EcRenumberDocument(ctx context.Context, id ID, params *EcRenumberDocumentParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcRenumberDocument(ctx context.Context, id string, params *EcRenumberDocumentParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcPrintDocumentTicket Print a document as a shop receipt
 	//
 	// Thermal shop receipt for the document, laid out for the requested `width` and `columns` with pre-IVA line prices, the access key as authorization number and no barcode. Available as soon as the document is numbered; SRI authorization time appears once authorized (`409 document_not_authorized` if returned or not authorized). Purchase settlements print two copies; Sandbox receipts state they have no tax validity. Formats: `text` (plain receipt), `escpos` (CP850 thermal printer bytes with cut) and `pdf` (printable roll).
 	//
 	// Corresponds with GET /v1/ec/documents/{id}/ticket (the `EcPrintDocumentTicket` operationId).
-	EcPrintDocumentTicket(ctx context.Context, id ID, params *EcPrintDocumentTicketParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcPrintDocumentTicket(ctx context.Context, id string, params *EcPrintDocumentTicketParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcListDocumentTimeline List a document's timeline
 	//
 	// Every step it went through, from newest to oldest: accepted, signed, received, authorized or returned, the PDF generated, each email sent and each correction. These are the document's own steps, not the events webhooks deliver (`GET /v1/events`).
 	//
 	// Corresponds with GET /v1/ec/documents/{id}/timeline (the `EcListDocumentTimeline` operationId).
-	EcListDocumentTimeline(ctx context.Context, id ID, params *EcListDocumentTimelineParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcListDocumentTimeline(ctx context.Context, id string, params *EcListDocumentTimelineParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcDownloadDocumentXML Download the authorized XML
 	//
 	// The SRI `autorizacion` with the signed document inside, the same as the download from the SRI portal.
 	//
 	// Corresponds with GET /v1/ec/documents/{id}/xml (the `EcDownloadDocumentXML` operationId).
-	EcDownloadDocumentXML(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcDownloadDocumentXML(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcListDrafts List the drafts
 	//
@@ -44380,14 +44726,14 @@ type ClientInterface interface {
 	// Discards a draft. Nothing was numbered or sent for it, so nothing else changes.
 	//
 	// Corresponds with DELETE /v1/ec/drafts/{id} (the `EcDeleteDraft` operationId).
-	EcDeleteDraft(ctx context.Context, id ID, params *EcDeleteDraftParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcDeleteDraft(ctx context.Context, id string, params *EcDeleteDraftParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcGetDraft Get a draft
 	//
 	// One draft by its id, with the document as it was last saved.
 	//
 	// Corresponds with GET /v1/ec/drafts/{id} (the `EcGetDraft` operationId).
-	EcGetDraft(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcGetDraft(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcUpdateDraftWithBody Change a draft
 	//
@@ -44396,7 +44742,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /v1/ec/drafts/{id} (the `EcUpdateDraft` operationId).
-	EcUpdateDraftWithBody(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcUpdateDraftWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcUpdateDraft Change a draft
 	//
@@ -44405,14 +44751,14 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /v1/ec/drafts/{id} (the `EcUpdateDraft` operationId).
-	EcUpdateDraft(ctx context.Context, id ID, body EcUpdateDraftJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcUpdateDraft(ctx context.Context, id string, body EcUpdateDraftJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcIssueDraft Issue a draft
 	//
 	// Issues the draft's document exactly as `POST /v1/ec/{resource}` issues a body: the same validation (refused at `document.<path>`), the same plan, quota, the same `preview_id` (preview its document with `POST /v1/ec/{resource}/preview`), and a required `Idempotency-Key`. The draft is gone once it is a document, deleted in the transaction that numbers it; any refusal leaves it as it was. A draft another request already issued is `404 draft_not_found`, and nothing is numbered.
 	//
 	// Corresponds with POST /v1/ec/drafts/{id}/issue (the `EcIssueDraft` operationId).
-	EcIssueDraft(ctx context.Context, id ID, params *EcIssueDraftParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcIssueDraft(ctx context.Context, id string, params *EcIssueDraftParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcListEmissionPoints List the emission points
 	//
@@ -44426,7 +44772,7 @@ type ClientInterface interface {
 	// An emission point and every series it has in your key's environment, whoever issues on them.
 	//
 	// Corresponds with GET /v1/ec/emission-points/{id} (the `EcGetEmissionPoint` operationId).
-	EcGetEmissionPoint(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcGetEmissionPoint(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcListEstablishments List the establishments
 	//
@@ -44440,7 +44786,7 @@ type ClientInterface interface {
 	// One establishment by its id, with the trade name and the logo the documents issued there carry. `GET /v1/ec/establishments?code=001` finds it by the SRI's three digits.
 	//
 	// Corresponds with GET /v1/ec/establishments/{id} (the `EcGetEstablishment` operationId).
-	EcGetEstablishment(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcGetEstablishment(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcListImports List imports
 	//
@@ -44472,21 +44818,21 @@ type ClientInterface interface {
 	// The import with its status, the files you uploaded and how many documents were found, imported, repeated, skipped or failed. To see what happened to each one, use `GET /v1/ec/imports/{id}/items`.
 	//
 	// Corresponds with GET /v1/ec/imports/{id} (the `EcGetImport` operationId).
-	EcGetImport(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcGetImport(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcCancelImport Cancel an import
 	//
 	// Stops a `queued` or `processing` import: what is not yet decided becomes `skipped` with `canceled`, and what was already imported stays.
 	//
 	// Corresponds with POST /v1/ec/imports/{id}/cancel (the `EcCancelImport` operationId).
-	EcCancelImport(ctx context.Context, id ID, params *EcCancelImportParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcCancelImport(ctx context.Context, id string, params *EcCancelImportParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcListImportItems List an import's documents
 	//
 	// One per document found, from newest to oldest. Filter by `result=skipped` or `result=failed` to see those that need attention.
 	//
 	// Corresponds with GET /v1/ec/imports/{id}/items (the `EcListImportItems` operationId).
-	EcListImportItems(ctx context.Context, id ID, params *EcListImportItemsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcListImportItems(ctx context.Context, id string, params *EcListImportItemsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcCreateInvoiceWithBody Issue invoice
 	//
@@ -44535,7 +44881,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v1/ec/invoices/{id}/resubmit (the `EcResubmitInvoice` operationId).
-	EcResubmitInvoiceWithBody(ctx context.Context, id ID, params *EcResubmitInvoiceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcResubmitInvoiceWithBody(ctx context.Context, id string, params *EcResubmitInvoiceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcResubmitInvoice Correct and resubmit invoice
 	//
@@ -44544,7 +44890,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /v1/ec/invoices/{id}/resubmit (the `EcResubmitInvoice` operationId).
-	EcResubmitInvoice(ctx context.Context, id ID, params *EcResubmitInvoiceParams, body EcResubmitInvoiceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcResubmitInvoice(ctx context.Context, id string, params *EcResubmitInvoiceParams, body EcResubmitInvoiceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcListProducts List the products
 	//
@@ -44576,7 +44922,7 @@ type ClientInterface interface {
 	// One product of your business's catalog by its id, with what its establishments hold when it tracks its stock.
 	//
 	// Corresponds with GET /v1/ec/products/{id} (the `EcGetProduct` operationId).
-	EcGetProduct(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcGetProduct(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcUpdateProductWithBody Change a product
 	//
@@ -44585,7 +44931,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /v1/ec/products/{id} (the `EcUpdateProduct` operationId).
-	EcUpdateProductWithBody(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcUpdateProductWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcUpdateProduct Change a product
 	//
@@ -44594,13 +44940,13 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /v1/ec/products/{id} (the `EcUpdateProduct` operationId).
-	EcUpdateProduct(ctx context.Context, id ID, body EcUpdateProductJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcUpdateProduct(ctx context.Context, id string, body EcUpdateProductJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcCreatePurchaseSettlementWithBody Issue purchase settlement
 	//
-	// A purchase settlement ("liquidación de compra") is issued by the buyer when a seller cannot invoice, such as a person without a RUC. Send `supplier`, `lines` (IVA only) and `payments`. Record renta and IVA withholdings on a separate withholding receipt.
+	// A purchase settlement ("liquidación de compra") records a purchase from a seller who cannot invoice, including foreign digital services. Send `supplier`, `lines` (IVA only), `payments`, optional `iva_collected_by` (`card_issuer`, `supplier`, `none`; defaults to `card_issuer` for `exterior` card payments) and optional `issue_date` (up to 90 days back). Only `none` needs a 100% IVA withholding.
 	//
-	// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/purchase-settlements/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
+	// Issuing numbers, stores and queues it for signing and SRI submission using `issue_date` or today in Ecuador. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks. Preview first with `POST /v1/ec/purchase-settlements/preview`. Requires `Idempotency-Key`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -44609,9 +44955,9 @@ type ClientInterface interface {
 
 	// EcCreatePurchaseSettlement Issue purchase settlement
 	//
-	// A purchase settlement ("liquidación de compra") is issued by the buyer when a seller cannot invoice, such as a person without a RUC. Send `supplier`, `lines` (IVA only) and `payments`. Record renta and IVA withholdings on a separate withholding receipt.
+	// A purchase settlement ("liquidación de compra") records a purchase from a seller who cannot invoice, including foreign digital services. Send `supplier`, `lines` (IVA only), `payments`, optional `iva_collected_by` (`card_issuer`, `supplier`, `none`; defaults to `card_issuer` for `exterior` card payments) and optional `issue_date` (up to 90 days back). Only `none` needs a 100% IVA withholding.
 	//
-	// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/purchase-settlements/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
+	// Issuing numbers, stores and queues it for signing and SRI submission using `issue_date` or today in Ecuador. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks. Preview first with `POST /v1/ec/purchase-settlements/preview`. Requires `Idempotency-Key`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -44620,7 +44966,7 @@ type ClientInterface interface {
 
 	// EcPreviewPurchaseSettlementWithBody Preview purchase settlement
 	//
-	// Checks the body of `POST /v1/ec/purchase-settlements` and computes the document as it would be issued today, without numbering, storing or sending anything. What is wrong with the body is refused with `422`, as issuing would refuse it; what would stop issuing it right now (no plan, certificate or numbering, a business not live yet, the month's quota used up) comes back in `warnings`. Pass its `preview_id` to `POST /v1/ec/purchase-settlements?preview_id=…` to issue exactly this body.
+	// Checks the body of `POST /v1/ec/purchase-settlements` and computes the document as it would be issued (using `issue_date` or today in Ecuador), without numbering, storing or sending anything. What is wrong with the body is refused with `422`, as issuing would refuse it; what would stop issuing it right now (no plan, certificate or numbering, a business not live yet, the month's quota used up) comes back in `warnings`. Pass its `preview_id` to `POST /v1/ec/purchase-settlements?preview_id=…` to issue exactly this body.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -44629,7 +44975,7 @@ type ClientInterface interface {
 
 	// EcPreviewPurchaseSettlement Preview purchase settlement
 	//
-	// Checks the body of `POST /v1/ec/purchase-settlements` and computes the document as it would be issued today, without numbering, storing or sending anything. What is wrong with the body is refused with `422`, as issuing would refuse it; what would stop issuing it right now (no plan, certificate or numbering, a business not live yet, the month's quota used up) comes back in `warnings`. Pass its `preview_id` to `POST /v1/ec/purchase-settlements?preview_id=…` to issue exactly this body.
+	// Checks the body of `POST /v1/ec/purchase-settlements` and computes the document as it would be issued (using `issue_date` or today in Ecuador), without numbering, storing or sending anything. What is wrong with the body is refused with `422`, as issuing would refuse it; what would stop issuing it right now (no plan, certificate or numbering, a business not live yet, the month's quota used up) comes back in `warnings`. Pass its `preview_id` to `POST /v1/ec/purchase-settlements?preview_id=…` to issue exactly this body.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -44643,7 +44989,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v1/ec/purchase-settlements/{id}/resubmit (the `EcResubmitPurchaseSettlement` operationId).
-	EcResubmitPurchaseSettlementWithBody(ctx context.Context, id ID, params *EcResubmitPurchaseSettlementParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcResubmitPurchaseSettlementWithBody(ctx context.Context, id string, params *EcResubmitPurchaseSettlementParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcResubmitPurchaseSettlement Correct and resubmit purchase settlement
 	//
@@ -44652,7 +44998,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /v1/ec/purchase-settlements/{id}/resubmit (the `EcResubmitPurchaseSettlement` operationId).
-	EcResubmitPurchaseSettlement(ctx context.Context, id ID, params *EcResubmitPurchaseSettlementParams, body EcResubmitPurchaseSettlementJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcResubmitPurchaseSettlement(ctx context.Context, id string, params *EcResubmitPurchaseSettlementParams, body EcResubmitPurchaseSettlementJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcListQuotes List the quotes
 	//
@@ -44684,14 +45030,14 @@ type ClientInterface interface {
 	// Only a `draft`: one sent stays, since your customer has it. Its number is not given again. Tells `quote.deleted`, with the quote as it last stood.
 	//
 	// Corresponds with DELETE /v1/ec/quotes/{id} (the `EcDeleteQuote` operationId).
-	EcDeleteQuote(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcDeleteQuote(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcGetQuote Get a quote
 	//
 	// One quote by its id, with its lines, its totals and where it stands.
 	//
 	// Corresponds with GET /v1/ec/quotes/{id} (the `EcGetQuote` operationId).
-	EcGetQuote(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcGetQuote(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcUpdateQuoteWithBody Change a draft quote
 	//
@@ -44700,7 +45046,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /v1/ec/quotes/{id} (the `EcUpdateQuote` operationId).
-	EcUpdateQuoteWithBody(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcUpdateQuoteWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcUpdateQuote Change a draft quote
 	//
@@ -44709,14 +45055,14 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /v1/ec/quotes/{id} (the `EcUpdateQuote` operationId).
-	EcUpdateQuote(ctx context.Context, id ID, body EcUpdateQuoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcUpdateQuote(ctx context.Context, id string, body EcUpdateQuoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcAcceptQuote Mark a quote as accepted
 	//
 	// Records that your customer took it: only a `draft` or a `sent` one still valid. Tells `quote.accepted`.
 	//
 	// Corresponds with POST /v1/ec/quotes/{id}/accept (the `EcAcceptQuote` operationId).
-	EcAcceptQuote(ctx context.Context, id ID, params *EcAcceptQuoteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcAcceptQuote(ctx context.Context, id string, params *EcAcceptQuoteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcConvertQuoteWithBody Issue the factura a quote becomes
 	//
@@ -44725,7 +45071,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v1/ec/quotes/{id}/convert (the `EcConvertQuote` operationId).
-	EcConvertQuoteWithBody(ctx context.Context, id ID, params *EcConvertQuoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcConvertQuoteWithBody(ctx context.Context, id string, params *EcConvertQuoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcConvertQuote Issue the factura a quote becomes
 	//
@@ -44734,14 +45080,14 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /v1/ec/quotes/{id}/convert (the `EcConvertQuote` operationId).
-	EcConvertQuote(ctx context.Context, id ID, params *EcConvertQuoteParams, body EcConvertQuoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcConvertQuote(ctx context.Context, id string, params *EcConvertQuoteParams, body EcConvertQuoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcDownloadQuotePDF Download a quote's PDF
 	//
 	// Its current version on A4, in the PDF's layout, marked as a quote without tax validity: no access key, authorization or barcode.
 	//
 	// Corresponds with GET /v1/ec/quotes/{id}/pdf (the `EcDownloadQuotePDF` operationId).
-	EcDownloadQuotePDF(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcDownloadQuotePDF(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcSendQuoteWithBody Email a quote
 	//
@@ -44750,7 +45096,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v1/ec/quotes/{id}/send (the `EcSendQuote` operationId).
-	EcSendQuoteWithBody(ctx context.Context, id ID, params *EcSendQuoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcSendQuoteWithBody(ctx context.Context, id string, params *EcSendQuoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcSendQuote Email a quote
 	//
@@ -44759,7 +45105,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /v1/ec/quotes/{id}/send (the `EcSendQuote` operationId).
-	EcSendQuote(ctx context.Context, id ID, params *EcSendQuoteParams, body EcSendQuoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcSendQuote(ctx context.Context, id string, params *EcSendQuoteParams, body EcSendQuoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcListReceivedDocuments List received documents
 	//
@@ -44773,7 +45119,7 @@ type ClientInterface interface {
 	// One of your received documents, as stored. To read an invoice from the SRI without storing it, `GET /v1/ec/sri/invoices/{access_key}`.
 	//
 	// Corresponds with GET /v1/ec/received-documents/{id} (the `EcGetReceivedDocument` operationId).
-	EcGetReceivedDocument(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcGetReceivedDocument(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcUpdateReceivedDocumentWithBody State a received document's sustento or payment
 	//
@@ -44782,7 +45128,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /v1/ec/received-documents/{id} (the `EcUpdateReceivedDocument` operationId).
-	EcUpdateReceivedDocumentWithBody(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcUpdateReceivedDocumentWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcUpdateReceivedDocument State a received document's sustento or payment
 	//
@@ -44791,21 +45137,21 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /v1/ec/received-documents/{id} (the `EcUpdateReceivedDocument` operationId).
-	EcUpdateReceivedDocument(ctx context.Context, id ID, body EcUpdateReceivedDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcUpdateReceivedDocument(ctx context.Context, id string, body EcUpdateReceivedDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcDownloadReceivedDocumentPDF Download a received document's RIDE PDF
 	//
 	// The A4 RIDE PDF rendered on demand from the stored SRI XML and cached in storage. `409` when its XML never arrived; `503` when the renderer is unavailable.
 	//
 	// Corresponds with GET /v1/ec/received-documents/{id}/pdf (the `EcDownloadReceivedDocumentPDF` operationId).
-	EcDownloadReceivedDocumentPDF(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcDownloadReceivedDocumentPDF(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcDownloadReceivedDocumentXML Download a received document's XML
 	//
 	// The SRI `autorizacion` with the signed document inside, as stored. `409` when its XML never arrived (listed only by a report, or out of the SRI's window).
 	//
 	// Corresponds with GET /v1/ec/received-documents/{id}/xml (the `EcDownloadReceivedDocumentXML` operationId).
-	EcDownloadReceivedDocumentXML(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcDownloadReceivedDocumentXML(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcListSeries List the series
 	//
@@ -44837,7 +45183,7 @@ type ClientInterface interface {
 	// One series by its id: where it numbers, who issues on it, its next number and its gaps.
 	//
 	// Corresponds with GET /v1/ec/series/{id} (the `EcGetSeries` operationId).
-	EcGetSeries(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcGetSeries(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcUpdateSeriesWithBody Activate, deactivate or advance a series
 	//
@@ -44846,7 +45192,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /v1/ec/series/{id} (the `EcUpdateSeries` operationId).
-	EcUpdateSeriesWithBody(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcUpdateSeriesWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcUpdateSeries Activate, deactivate or advance a series
 	//
@@ -44855,14 +45201,14 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /v1/ec/series/{id} (the `EcUpdateSeries` operationId).
-	EcUpdateSeries(ctx context.Context, id ID, body EcUpdateSeriesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcUpdateSeries(ctx context.Context, id string, body EcUpdateSeriesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcListSeriesGaps List a series' gaps
 	//
 	// The runs of numbers missing from the series, the highest first: `open` ones, perhaps sales nobody imported, and the ones settled as `annulled`.
 	//
 	// Corresponds with GET /v1/ec/series/{id}/gaps (the `EcListSeriesGaps` operationId).
-	EcListSeriesGaps(ctx context.Context, id ID, params *EcListSeriesGapsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcListSeriesGaps(ctx context.Context, id string, params *EcListSeriesGapsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcGetSRIInvoice Read an invoice from the SRI
 	//
@@ -44908,7 +45254,7 @@ type ClientInterface interface {
 	// Returns the current status, date window and document counts of one SRI received-documents sync run.
 	//
 	// Corresponds with GET /v1/ec/sri/sync-runs/{id} (the `EcGetSRISyncRun` operationId).
-	EcGetSRISyncRun(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcGetSRISyncRun(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcCreateStockAdjustmentWithBody Adjust the stock
 	//
@@ -45050,7 +45396,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v1/ec/withholdings/{id}/resubmit (the `EcResubmitWithholding` operationId).
-	EcResubmitWithholdingWithBody(ctx context.Context, id ID, params *EcResubmitWithholdingParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcResubmitWithholdingWithBody(ctx context.Context, id string, params *EcResubmitWithholdingParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcResubmitWithholding Correct and resubmit withholding
 	//
@@ -45059,7 +45405,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /v1/ec/withholdings/{id}/resubmit (the `EcResubmitWithholding` operationId).
-	EcResubmitWithholding(ctx context.Context, id ID, params *EcResubmitWithholdingParams, body EcResubmitWithholdingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	EcResubmitWithholding(ctx context.Context, id string, params *EcResubmitWithholdingParams, body EcResubmitWithholdingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// StreamEvents Stream events
 	//
@@ -45075,7 +45421,7 @@ type ClientInterface interface {
 	// One event of your key's business in its environment, with the envelope fields its webhook delivery and the stream carried plus `object: "event"`: for a receiver that lost a delivery, or wants to check one it got against what was sent. The agent a person connected reads only an event whose `data` the person reads through that resource's own `GET`; any other is `404 event_not_found`. Events are kept 90 days.
 	//
 	// Corresponds with GET /v1/events/{id} (the `GetEvent` operationId).
-	GetEvent(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	GetEvent(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetMe Who is calling
 	//
@@ -45083,6 +45429,42 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /v1/me (the `GetMe` operationId).
 	GetMe(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateSandboxWithBody Provision an autonomous Sandbox account
+	//
+	// Creates an isolated Sandbox account, practice business (`1799999990001`), and one-time `fb_sandbox_…` API key without a browser sign-up. Available only on `api-sandbox.fiscalbase.io` (`403 sandbox_only` on Producción). Queues a six-digit code to `email` to claim ownership via `POST /v1/sandboxes/{id}/claim`; unclaimed Sandboxes and keys expire after 7 days. Safe retries with the same `Idempotency-Key` replay the `201` response with `api_key: null`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/sandboxes (the `CreateSandbox` operationId).
+	CreateSandboxWithBody(ctx context.Context, params *CreateSandboxParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateSandbox Provision an autonomous Sandbox account
+	//
+	// Creates an isolated Sandbox account, practice business (`1799999990001`), and one-time `fb_sandbox_…` API key without a browser sign-up. Available only on `api-sandbox.fiscalbase.io` (`403 sandbox_only` on Producción). Queues a six-digit code to `email` to claim ownership via `POST /v1/sandboxes/{id}/claim`; unclaimed Sandboxes and keys expire after 7 days. Safe retries with the same `Idempotency-Key` replay the `201` response with `api_key: null`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/sandboxes (the `CreateSandbox` operationId).
+	CreateSandbox(ctx context.Context, params *CreateSandboxParams, body CreateSandboxJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ClaimSandboxWithBody Claim a Sandbox with the emailed code
+	//
+	// Confirms ownership of an agent-provisioned Sandbox using the six-digit code sent to the owner's email. Marks the account as verified, removes the 7-day key expiry, and sends the Sandbox console welcome link. Codes lock after 5 failed attempts; call `POST /v1/sandboxes` again for a fresh code or sign in directly at `sandbox.fiscalbase.io`. Available only on `api-sandbox.fiscalbase.io`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/sandboxes/{id}/claim (the `ClaimSandbox` operationId).
+	ClaimSandboxWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ClaimSandbox Claim a Sandbox with the emailed code
+	//
+	// Confirms ownership of an agent-provisioned Sandbox using the six-digit code sent to the owner's email. Marks the account as verified, removes the 7-day key expiry, and sends the Sandbox console welcome link. Codes lock after 5 failed attempts; call `POST /v1/sandboxes` again for a fresh code or sign in directly at `sandbox.fiscalbase.io`. Available only on `api-sandbox.fiscalbase.io`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/sandboxes/{id}/claim (the `ClaimSandbox` operationId).
+	ClaimSandbox(ctx context.Context, id string, body ClaimSandboxJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetUsage Your business's plan and usage for the month
 	//
@@ -45121,14 +45503,14 @@ type ClientInterface interface {
 	// Pending deliveries are discarded.
 	//
 	// Corresponds with DELETE /v1/webhook-endpoints/{id} (the `DeleteWebhookEndpoint` operationId).
-	DeleteWebhookEndpoint(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DeleteWebhookEndpoint(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetWebhookEndpoint Retrieve a webhook endpoint
 	//
 	// The endpoint, with since when it has been failing, if it is. It never includes the signing secret: it is only shown when you create or rotate it.
 	//
 	// Corresponds with GET /v1/webhook-endpoints/{id} (the `GetWebhookEndpoint` operationId).
-	GetWebhookEndpoint(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	GetWebhookEndpoint(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateWebhookEndpointWithBody Update a webhook endpoint
 	//
@@ -45137,7 +45519,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /v1/webhook-endpoints/{id} (the `UpdateWebhookEndpoint` operationId).
-	UpdateWebhookEndpointWithBody(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateWebhookEndpointWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateWebhookEndpoint Update a webhook endpoint
 	//
@@ -45146,28 +45528,28 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /v1/webhook-endpoints/{id} (the `UpdateWebhookEndpoint` operationId).
-	UpdateWebhookEndpoint(ctx context.Context, id ID, body UpdateWebhookEndpointJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateWebhookEndpoint(ctx context.Context, id string, body UpdateWebhookEndpointJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListWebhookDeliveries List an endpoint's deliveries
 	//
 	// Each event sent to this endpoint, from newest to oldest, with each attempt.
 	//
 	// Corresponds with GET /v1/webhook-endpoints/{id}/deliveries (the `ListWebhookDeliveries` operationId).
-	ListWebhookDeliveries(ctx context.Context, id ID, params *ListWebhookDeliveriesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ListWebhookDeliveries(ctx context.Context, id string, params *ListWebhookDeliveriesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetWebhookDelivery Retrieve a delivery
 	//
 	// A delivery with the event it carried and each attempt, from first to last. It only reads: to send it again use `POST .../resend`.
 	//
 	// Corresponds with GET /v1/webhook-endpoints/{id}/deliveries/{delivery_id} (the `GetWebhookDelivery` operationId).
-	GetWebhookDelivery(ctx context.Context, id ID, deliveryID DeliveryID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	GetWebhookDelivery(ctx context.Context, id string, deliveryID DeliveryID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ResendWebhookDelivery Send a delivery again
 	//
 	// Sends the same event again, as a new delivery; the previous one stays in the log. It carries the same `webhook-id`, so if you already processed it you can discard it as a duplicate.
 	//
 	// Corresponds with POST /v1/webhook-endpoints/{id}/deliveries/{delivery_id}/resend (the `ResendWebhookDelivery` operationId).
-	ResendWebhookDelivery(ctx context.Context, id ID, deliveryID DeliveryID, params *ResendWebhookDeliveryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ResendWebhookDelivery(ctx context.Context, id string, deliveryID DeliveryID, params *ResendWebhookDeliveryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ReplayWebhookEndpointWithBody Replay events to an endpoint
 	//
@@ -45176,7 +45558,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v1/webhook-endpoints/{id}/replay (the `ReplayWebhookEndpoint` operationId).
-	ReplayWebhookEndpointWithBody(ctx context.Context, id ID, params *ReplayWebhookEndpointParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ReplayWebhookEndpointWithBody(ctx context.Context, id string, params *ReplayWebhookEndpointParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ReplayWebhookEndpoint Replay events to an endpoint
 	//
@@ -45185,7 +45567,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /v1/webhook-endpoints/{id}/replay (the `ReplayWebhookEndpoint` operationId).
-	ReplayWebhookEndpoint(ctx context.Context, id ID, params *ReplayWebhookEndpointParams, body ReplayWebhookEndpointJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ReplayWebhookEndpoint(ctx context.Context, id string, params *ReplayWebhookEndpointParams, body ReplayWebhookEndpointJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RotateWebhookSecretWithBody Rotate the signing secret
 	//
@@ -45194,7 +45576,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v1/webhook-endpoints/{id}/rotate-secret (the `RotateWebhookSecret` operationId).
-	RotateWebhookSecretWithBody(ctx context.Context, id ID, params *RotateWebhookSecretParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	RotateWebhookSecretWithBody(ctx context.Context, id string, params *RotateWebhookSecretParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RotateWebhookSecret Rotate the signing secret
 	//
@@ -45203,7 +45585,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /v1/webhook-endpoints/{id}/rotate-secret (the `RotateWebhookSecret` operationId).
-	RotateWebhookSecret(ctx context.Context, id ID, params *RotateWebhookSecretParams, body RotateWebhookSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	RotateWebhookSecret(ctx context.Context, id string, params *RotateWebhookSecretParams, body RotateWebhookSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
 // EcGetAts Preview an ATS
@@ -45211,8 +45593,8 @@ type ClientInterface interface {
 // Requires access to the whole business. The Anexo Transaccional Simplificado of a period, from what your business issued and received: each section's count and totals, and what the file leaves out and why, document by document. Fiscalbase never files it: download it from `GET /v1/ec/ats/{period}/file` and upload it in SRI en línea. It comes with Pro and A medida, and every Sandbox business may try it: another plan is refused with `403 ats_plan_required`.
 //
 // Corresponds with GET /v1/ec/ats/{period} (the `EcGetAts` operationId).
-func (c *Client) EcGetAts(ctx context.Context, period Period, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewEcGetAtsRequest(c.Server, period)
+func (c *Client) EcGetAts(ctx context.Context, period Period, params *EcGetAtsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcGetAtsRequest(c.Server, period, params)
 	if err != nil {
 		return nil, err
 	}
@@ -45228,8 +45610,8 @@ func (c *Client) EcGetAts(ctx context.Context, period Period, reqEditors ...Requ
 // Requires access to the whole business. The ZIP the SRI takes, `ATmmaaaa.zip`, holding the XML (declared ISO-8859-1, valid against the SRI's `ats.xsd`). The documents the preview names as blockers are left out of it. Pro and A medida, and every Sandbox business (`403 ats_plan_required` otherwise).
 //
 // Corresponds with GET /v1/ec/ats/{period}/file (the `EcDownloadAts` operationId).
-func (c *Client) EcDownloadAts(ctx context.Context, period Period, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewEcDownloadAtsRequest(c.Server, period)
+func (c *Client) EcDownloadAts(ctx context.Context, period Period, params *EcDownloadAtsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcDownloadAtsRequest(c.Server, period, params)
 	if err != nil {
 		return nil, err
 	}
@@ -45334,7 +45716,7 @@ func (c *Client) EcCreateContact(ctx context.Context, params *EcCreateContactPar
 // One contact by its id. `GET /v1/ec/contacts?identification=` finds it by the RUC, `cedula`, passport or foreign identification its documents carry.
 //
 // Corresponds with GET /v1/ec/contacts/{id} (the `EcGetContact` operationId).
-func (c *Client) EcGetContact(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcGetContact(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcGetContactRequest(c.Server, id)
 	if err != nil {
 		return nil, err
@@ -45353,7 +45735,7 @@ func (c *Client) EcGetContact(ctx context.Context, id ID, reqEditors ...RequestE
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PATCH /v1/ec/contacts/{id} (the `EcUpdateContact` operationId).
-func (c *Client) EcUpdateContactWithBody(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcUpdateContactWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcUpdateContactRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
 		return nil, err
@@ -45372,7 +45754,7 @@ func (c *Client) EcUpdateContactWithBody(ctx context.Context, id ID, contentType
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /v1/ec/contacts/{id} (the `EcUpdateContact` operationId).
-func (c *Client) EcUpdateContact(ctx context.Context, id ID, body EcUpdateContactJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcUpdateContact(ctx context.Context, id string, body EcUpdateContactJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcUpdateContactRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
@@ -45471,7 +45853,7 @@ func (c *Client) EcPreviewCreditNote(ctx context.Context, params *EcPreviewCredi
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /v1/ec/credit-notes/{id}/resubmit (the `EcResubmitCreditNote` operationId).
-func (c *Client) EcResubmitCreditNoteWithBody(ctx context.Context, id ID, params *EcResubmitCreditNoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcResubmitCreditNoteWithBody(ctx context.Context, id string, params *EcResubmitCreditNoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcResubmitCreditNoteRequestWithBody(c.Server, id, params, contentType, body)
 	if err != nil {
 		return nil, err
@@ -45490,7 +45872,7 @@ func (c *Client) EcResubmitCreditNoteWithBody(ctx context.Context, id ID, params
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /v1/ec/credit-notes/{id}/resubmit (the `EcResubmitCreditNote` operationId).
-func (c *Client) EcResubmitCreditNote(ctx context.Context, id ID, params *EcResubmitCreditNoteParams, body EcResubmitCreditNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcResubmitCreditNote(ctx context.Context, id string, params *EcResubmitCreditNoteParams, body EcResubmitCreditNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcResubmitCreditNoteRequest(c.Server, id, params, body)
 	if err != nil {
 		return nil, err
@@ -45589,7 +45971,7 @@ func (c *Client) EcPreviewDebitNote(ctx context.Context, params *EcPreviewDebitN
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /v1/ec/debit-notes/{id}/resubmit (the `EcResubmitDebitNote` operationId).
-func (c *Client) EcResubmitDebitNoteWithBody(ctx context.Context, id ID, params *EcResubmitDebitNoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcResubmitDebitNoteWithBody(ctx context.Context, id string, params *EcResubmitDebitNoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcResubmitDebitNoteRequestWithBody(c.Server, id, params, contentType, body)
 	if err != nil {
 		return nil, err
@@ -45608,7 +45990,7 @@ func (c *Client) EcResubmitDebitNoteWithBody(ctx context.Context, id ID, params 
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /v1/ec/debit-notes/{id}/resubmit (the `EcResubmitDebitNote` operationId).
-func (c *Client) EcResubmitDebitNote(ctx context.Context, id ID, params *EcResubmitDebitNoteParams, body EcResubmitDebitNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcResubmitDebitNote(ctx context.Context, id string, params *EcResubmitDebitNoteParams, body EcResubmitDebitNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcResubmitDebitNoteRequest(c.Server, id, params, body)
 	if err != nil {
 		return nil, err
@@ -45707,7 +46089,7 @@ func (c *Client) EcPreviewDeliveryNote(ctx context.Context, params *EcPreviewDel
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /v1/ec/delivery-notes/{id}/resubmit (the `EcResubmitDeliveryNote` operationId).
-func (c *Client) EcResubmitDeliveryNoteWithBody(ctx context.Context, id ID, params *EcResubmitDeliveryNoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcResubmitDeliveryNoteWithBody(ctx context.Context, id string, params *EcResubmitDeliveryNoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcResubmitDeliveryNoteRequestWithBody(c.Server, id, params, contentType, body)
 	if err != nil {
 		return nil, err
@@ -45726,7 +46108,7 @@ func (c *Client) EcResubmitDeliveryNoteWithBody(ctx context.Context, id ID, para
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /v1/ec/delivery-notes/{id}/resubmit (the `EcResubmitDeliveryNote` operationId).
-func (c *Client) EcResubmitDeliveryNote(ctx context.Context, id ID, params *EcResubmitDeliveryNoteParams, body EcResubmitDeliveryNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcResubmitDeliveryNote(ctx context.Context, id string, params *EcResubmitDeliveryNoteParams, body EcResubmitDeliveryNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcResubmitDeliveryNoteRequest(c.Server, id, params, body)
 	if err != nil {
 		return nil, err
@@ -45760,7 +46142,7 @@ func (c *Client) EcListDocuments(ctx context.Context, params *EcListDocumentsPar
 // The document with this id, whatever its type: its `type` says which. For whoever only has the id, such as a link to the console.
 //
 // Corresponds with GET /v1/ec/documents/{id} (the `EcGetDocument` operationId).
-func (c *Client) EcGetDocument(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcGetDocument(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcGetDocumentRequest(c.Server, id)
 	if err != nil {
 		return nil, err
@@ -45779,7 +46161,7 @@ func (c *Client) EcGetDocument(ctx context.Context, id ID, reqEditors ...Request
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /v1/ec/documents/{id}/annul (the `EcAnnulDocument` operationId).
-func (c *Client) EcAnnulDocumentWithBody(ctx context.Context, id ID, params *EcAnnulDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcAnnulDocumentWithBody(ctx context.Context, id string, params *EcAnnulDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcAnnulDocumentRequestWithBody(c.Server, id, params, contentType, body)
 	if err != nil {
 		return nil, err
@@ -45798,7 +46180,7 @@ func (c *Client) EcAnnulDocumentWithBody(ctx context.Context, id ID, params *EcA
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /v1/ec/documents/{id}/annul (the `EcAnnulDocument` operationId).
-func (c *Client) EcAnnulDocument(ctx context.Context, id ID, params *EcAnnulDocumentParams, body EcAnnulDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcAnnulDocument(ctx context.Context, id string, params *EcAnnulDocumentParams, body EcAnnulDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcAnnulDocumentRequest(c.Server, id, params, body)
 	if err != nil {
 		return nil, err
@@ -45815,7 +46197,7 @@ func (c *Client) EcAnnulDocument(ctx context.Context, id ID, params *EcAnnulDocu
 // The withholdings the buyer issued over one invoice that were applied to what it is owed, the removed ones among them, newest first, a list paged like every other. A withholding is a received document: it arrives through `POST /v1/ec/imports`, and is applied by itself when it names the invoice's number, comes from its buyer and carries its date.
 //
 // Corresponds with GET /v1/ec/documents/{id}/applied-withholdings (the `EcListAppliedWithholdings` operationId).
-func (c *Client) EcListAppliedWithholdings(ctx context.Context, id ID, params *EcListAppliedWithholdingsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcListAppliedWithholdings(ctx context.Context, id string, params *EcListAppliedWithholdingsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcListAppliedWithholdingsRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
@@ -45834,7 +46216,7 @@ func (c *Client) EcListAppliedWithholdings(ctx context.Context, id ID, params *E
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /v1/ec/documents/{id}/applied-withholdings (the `EcApplyWithholding` operationId).
-func (c *Client) EcApplyWithholdingWithBody(ctx context.Context, id ID, params *EcApplyWithholdingParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcApplyWithholdingWithBody(ctx context.Context, id string, params *EcApplyWithholdingParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcApplyWithholdingRequestWithBody(c.Server, id, params, contentType, body)
 	if err != nil {
 		return nil, err
@@ -45853,7 +46235,7 @@ func (c *Client) EcApplyWithholdingWithBody(ctx context.Context, id ID, params *
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /v1/ec/documents/{id}/applied-withholdings (the `EcApplyWithholding` operationId).
-func (c *Client) EcApplyWithholding(ctx context.Context, id ID, params *EcApplyWithholdingParams, body EcApplyWithholdingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcApplyWithholding(ctx context.Context, id string, params *EcApplyWithholdingParams, body EcApplyWithholdingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcApplyWithholdingRequest(c.Server, id, params, body)
 	if err != nil {
 		return nil, err
@@ -45870,7 +46252,7 @@ func (c *Client) EcApplyWithholding(ctx context.Context, id ID, params *EcApplyW
 // Says a withholding does not belong to this invoice: the balance goes back up by what it withheld, it stays listed as `removed`, and it is not applied by itself again. `invoice.withholding_removed` is sent to your webhooks.
 //
 // Corresponds with DELETE /v1/ec/documents/{id}/applied-withholdings/{received_document_id} (the `EcRemoveAppliedWithholding` operationId).
-func (c *Client) EcRemoveAppliedWithholding(ctx context.Context, id ID, receivedDocumentID string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcRemoveAppliedWithholding(ctx context.Context, id string, receivedDocumentID string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcRemoveAppliedWithholdingRequest(c.Server, id, receivedDocumentID)
 	if err != nil {
 		return nil, err
@@ -45887,7 +46269,7 @@ func (c *Client) EcRemoveAppliedWithholding(ctx context.Context, id ID, received
 // What was collected for one invoice, from newest to oldest, the voided ones among them with when and why.
 //
 // Corresponds with GET /v1/ec/documents/{id}/collections (the `EcListDocumentCollections` operationId).
-func (c *Client) EcListDocumentCollections(ctx context.Context, id ID, params *EcListDocumentCollectionsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcListDocumentCollections(ctx context.Context, id string, params *EcListDocumentCollectionsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcListDocumentCollectionsRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
@@ -45906,7 +46288,7 @@ func (c *Client) EcListDocumentCollections(ctx context.Context, id ID, params *E
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /v1/ec/documents/{id}/collections (the `EcRecordCollection` operationId).
-func (c *Client) EcRecordCollectionWithBody(ctx context.Context, id ID, params *EcRecordCollectionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcRecordCollectionWithBody(ctx context.Context, id string, params *EcRecordCollectionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcRecordCollectionRequestWithBody(c.Server, id, params, contentType, body)
 	if err != nil {
 		return nil, err
@@ -45925,7 +46307,7 @@ func (c *Client) EcRecordCollectionWithBody(ctx context.Context, id ID, params *
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /v1/ec/documents/{id}/collections (the `EcRecordCollection` operationId).
-func (c *Client) EcRecordCollection(ctx context.Context, id ID, params *EcRecordCollectionParams, body EcRecordCollectionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcRecordCollection(ctx context.Context, id string, params *EcRecordCollectionParams, body EcRecordCollectionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcRecordCollectionRequest(c.Server, id, params, body)
 	if err != nil {
 		return nil, err
@@ -45944,7 +46326,7 @@ func (c *Client) EcRecordCollection(ctx context.Context, id ID, params *EcRecord
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /v1/ec/documents/{id}/collections/{collection_id}/void (the `EcVoidCollection` operationId).
-func (c *Client) EcVoidCollectionWithBody(ctx context.Context, id ID, collectionID string, params *EcVoidCollectionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcVoidCollectionWithBody(ctx context.Context, id string, collectionID string, params *EcVoidCollectionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcVoidCollectionRequestWithBody(c.Server, id, collectionID, params, contentType, body)
 	if err != nil {
 		return nil, err
@@ -45963,7 +46345,7 @@ func (c *Client) EcVoidCollectionWithBody(ctx context.Context, id ID, collection
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /v1/ec/documents/{id}/collections/{collection_id}/void (the `EcVoidCollection` operationId).
-func (c *Client) EcVoidCollection(ctx context.Context, id ID, collectionID string, params *EcVoidCollectionParams, body EcVoidCollectionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcVoidCollection(ctx context.Context, id string, collectionID string, params *EcVoidCollectionParams, body EcVoidCollectionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcVoidCollectionRequest(c.Server, id, collectionID, params, body)
 	if err != nil {
 		return nil, err
@@ -45982,7 +46364,7 @@ func (c *Client) EcVoidCollection(ctx context.Context, id ID, collectionID strin
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /v1/ec/documents/{id}/email (the `EcEmailDocument` operationId).
-func (c *Client) EcEmailDocumentWithBody(ctx context.Context, id ID, params *EcEmailDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcEmailDocumentWithBody(ctx context.Context, id string, params *EcEmailDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcEmailDocumentRequestWithBody(c.Server, id, params, contentType, body)
 	if err != nil {
 		return nil, err
@@ -46001,7 +46383,7 @@ func (c *Client) EcEmailDocumentWithBody(ctx context.Context, id ID, params *EcE
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /v1/ec/documents/{id}/email (the `EcEmailDocument` operationId).
-func (c *Client) EcEmailDocument(ctx context.Context, id ID, params *EcEmailDocumentParams, body EcEmailDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcEmailDocument(ctx context.Context, id string, params *EcEmailDocumentParams, body EcEmailDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcEmailDocumentRequest(c.Server, id, params, body)
 	if err != nil {
 		return nil, err
@@ -46018,7 +46400,7 @@ func (c *Client) EcEmailDocument(ctx context.Context, id ID, params *EcEmailDocu
 // The printed representation, on A4. In `sandbox` and `test` it carries a watermark: it has no tax validity.
 //
 // Corresponds with GET /v1/ec/documents/{id}/pdf (the `EcDownloadDocumentPDF` operationId).
-func (c *Client) EcDownloadDocumentPDF(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcDownloadDocumentPDF(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcDownloadDocumentPDFRequest(c.Server, id)
 	if err != nil {
 		return nil, err
@@ -46035,7 +46417,7 @@ func (c *Client) EcDownloadDocumentPDF(ctx context.Context, id ID, reqEditors ..
 // Asks the SRI right now whether it has decided on a `submitted` document, without waiting for the next scheduled check; the answer arrives through the usual flow (the status changes and the webhook is sent). A `pending` document is already being signed or sent, and one the SRI has already decided has nothing to ask: both come back as they are, with nothing queued. Each document is checked at most once every 10 seconds: repeating it sooner answers `429` with `Retry-After`, and the SRI receives a single question however many times it is pressed.
 //
 // Corresponds with POST /v1/ec/documents/{id}/refresh-status (the `EcRefreshDocumentStatus` operationId).
-func (c *Client) EcRefreshDocumentStatus(ctx context.Context, id ID, params *EcRefreshDocumentStatusParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcRefreshDocumentStatus(ctx context.Context, id string, params *EcRefreshDocumentStatusParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcRefreshDocumentStatusRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
@@ -46052,7 +46434,7 @@ func (c *Client) EcRefreshDocumentStatus(ctx context.Context, id ID, params *EcR
 // Only for a `returned` document with error 45, SECUENCIAL REGISTRADO: another document of the RUC already has that number at the SRI. It takes the next number in its series with a new access key, keeps its content and its issue date, gains a revision and goes back to `pending`. In `sandbox` and `test` this happens on its own; in `live` never, because that number belongs to an authorized document that Fiscalbase does not know about. It requires an `Idempotency-Key`.
 //
 // Corresponds with POST /v1/ec/documents/{id}/renumber (the `EcRenumberDocument` operationId).
-func (c *Client) EcRenumberDocument(ctx context.Context, id ID, params *EcRenumberDocumentParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcRenumberDocument(ctx context.Context, id string, params *EcRenumberDocumentParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcRenumberDocumentRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
@@ -46069,7 +46451,7 @@ func (c *Client) EcRenumberDocument(ctx context.Context, id ID, params *EcRenumb
 // Thermal shop receipt for the document, laid out for the requested `width` and `columns` with pre-IVA line prices, the access key as authorization number and no barcode. Available as soon as the document is numbered; SRI authorization time appears once authorized (`409 document_not_authorized` if returned or not authorized). Purchase settlements print two copies; Sandbox receipts state they have no tax validity. Formats: `text` (plain receipt), `escpos` (CP850 thermal printer bytes with cut) and `pdf` (printable roll).
 //
 // Corresponds with GET /v1/ec/documents/{id}/ticket (the `EcPrintDocumentTicket` operationId).
-func (c *Client) EcPrintDocumentTicket(ctx context.Context, id ID, params *EcPrintDocumentTicketParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcPrintDocumentTicket(ctx context.Context, id string, params *EcPrintDocumentTicketParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcPrintDocumentTicketRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
@@ -46086,7 +46468,7 @@ func (c *Client) EcPrintDocumentTicket(ctx context.Context, id ID, params *EcPri
 // Every step it went through, from newest to oldest: accepted, signed, received, authorized or returned, the PDF generated, each email sent and each correction. These are the document's own steps, not the events webhooks deliver (`GET /v1/events`).
 //
 // Corresponds with GET /v1/ec/documents/{id}/timeline (the `EcListDocumentTimeline` operationId).
-func (c *Client) EcListDocumentTimeline(ctx context.Context, id ID, params *EcListDocumentTimelineParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcListDocumentTimeline(ctx context.Context, id string, params *EcListDocumentTimelineParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcListDocumentTimelineRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
@@ -46103,7 +46485,7 @@ func (c *Client) EcListDocumentTimeline(ctx context.Context, id ID, params *EcLi
 // The SRI `autorizacion` with the signed document inside, the same as the download from the SRI portal.
 //
 // Corresponds with GET /v1/ec/documents/{id}/xml (the `EcDownloadDocumentXML` operationId).
-func (c *Client) EcDownloadDocumentXML(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcDownloadDocumentXML(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcDownloadDocumentXMLRequest(c.Server, id)
 	if err != nil {
 		return nil, err
@@ -46175,7 +46557,7 @@ func (c *Client) EcCreateDraft(ctx context.Context, params *EcCreateDraftParams,
 // Discards a draft. Nothing was numbered or sent for it, so nothing else changes.
 //
 // Corresponds with DELETE /v1/ec/drafts/{id} (the `EcDeleteDraft` operationId).
-func (c *Client) EcDeleteDraft(ctx context.Context, id ID, params *EcDeleteDraftParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcDeleteDraft(ctx context.Context, id string, params *EcDeleteDraftParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcDeleteDraftRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
@@ -46192,7 +46574,7 @@ func (c *Client) EcDeleteDraft(ctx context.Context, id ID, params *EcDeleteDraft
 // One draft by its id, with the document as it was last saved.
 //
 // Corresponds with GET /v1/ec/drafts/{id} (the `EcGetDraft` operationId).
-func (c *Client) EcGetDraft(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcGetDraft(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcGetDraftRequest(c.Server, id)
 	if err != nil {
 		return nil, err
@@ -46211,7 +46593,7 @@ func (c *Client) EcGetDraft(ctx context.Context, id ID, reqEditors ...RequestEdi
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PATCH /v1/ec/drafts/{id} (the `EcUpdateDraft` operationId).
-func (c *Client) EcUpdateDraftWithBody(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcUpdateDraftWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcUpdateDraftRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
 		return nil, err
@@ -46230,7 +46612,7 @@ func (c *Client) EcUpdateDraftWithBody(ctx context.Context, id ID, contentType s
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /v1/ec/drafts/{id} (the `EcUpdateDraft` operationId).
-func (c *Client) EcUpdateDraft(ctx context.Context, id ID, body EcUpdateDraftJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcUpdateDraft(ctx context.Context, id string, body EcUpdateDraftJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcUpdateDraftRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
@@ -46247,7 +46629,7 @@ func (c *Client) EcUpdateDraft(ctx context.Context, id ID, body EcUpdateDraftJSO
 // Issues the draft's document exactly as `POST /v1/ec/{resource}` issues a body: the same validation (refused at `document.<path>`), the same plan, quota, the same `preview_id` (preview its document with `POST /v1/ec/{resource}/preview`), and a required `Idempotency-Key`. The draft is gone once it is a document, deleted in the transaction that numbers it; any refusal leaves it as it was. A draft another request already issued is `404 draft_not_found`, and nothing is numbered.
 //
 // Corresponds with POST /v1/ec/drafts/{id}/issue (the `EcIssueDraft` operationId).
-func (c *Client) EcIssueDraft(ctx context.Context, id ID, params *EcIssueDraftParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcIssueDraft(ctx context.Context, id string, params *EcIssueDraftParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcIssueDraftRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
@@ -46281,7 +46663,7 @@ func (c *Client) EcListEmissionPoints(ctx context.Context, params *EcListEmissio
 // An emission point and every series it has in your key's environment, whoever issues on them.
 //
 // Corresponds with GET /v1/ec/emission-points/{id} (the `EcGetEmissionPoint` operationId).
-func (c *Client) EcGetEmissionPoint(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcGetEmissionPoint(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcGetEmissionPointRequest(c.Server, id)
 	if err != nil {
 		return nil, err
@@ -46315,7 +46697,7 @@ func (c *Client) EcListEstablishments(ctx context.Context, params *EcListEstabli
 // One establishment by its id, with the trade name and the logo the documents issued there carry. `GET /v1/ec/establishments?code=001` finds it by the SRI's three digits.
 //
 // Corresponds with GET /v1/ec/establishments/{id} (the `EcGetEstablishment` operationId).
-func (c *Client) EcGetEstablishment(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcGetEstablishment(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcGetEstablishmentRequest(c.Server, id)
 	if err != nil {
 		return nil, err
@@ -46387,7 +46769,7 @@ func (c *Client) EcCreateImport(ctx context.Context, params *EcCreateImportParam
 // The import with its status, the files you uploaded and how many documents were found, imported, repeated, skipped or failed. To see what happened to each one, use `GET /v1/ec/imports/{id}/items`.
 //
 // Corresponds with GET /v1/ec/imports/{id} (the `EcGetImport` operationId).
-func (c *Client) EcGetImport(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcGetImport(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcGetImportRequest(c.Server, id)
 	if err != nil {
 		return nil, err
@@ -46404,7 +46786,7 @@ func (c *Client) EcGetImport(ctx context.Context, id ID, reqEditors ...RequestEd
 // Stops a `queued` or `processing` import: what is not yet decided becomes `skipped` with `canceled`, and what was already imported stays.
 //
 // Corresponds with POST /v1/ec/imports/{id}/cancel (the `EcCancelImport` operationId).
-func (c *Client) EcCancelImport(ctx context.Context, id ID, params *EcCancelImportParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcCancelImport(ctx context.Context, id string, params *EcCancelImportParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcCancelImportRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
@@ -46421,7 +46803,7 @@ func (c *Client) EcCancelImport(ctx context.Context, id ID, params *EcCancelImpo
 // One per document found, from newest to oldest. Filter by `result=skipped` or `result=failed` to see those that need attention.
 //
 // Corresponds with GET /v1/ec/imports/{id}/items (the `EcListImportItems` operationId).
-func (c *Client) EcListImportItems(ctx context.Context, id ID, params *EcListImportItemsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcListImportItems(ctx context.Context, id string, params *EcListImportItemsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcListImportItemsRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
@@ -46520,7 +46902,7 @@ func (c *Client) EcPreviewInvoice(ctx context.Context, params *EcPreviewInvoiceP
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /v1/ec/invoices/{id}/resubmit (the `EcResubmitInvoice` operationId).
-func (c *Client) EcResubmitInvoiceWithBody(ctx context.Context, id ID, params *EcResubmitInvoiceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcResubmitInvoiceWithBody(ctx context.Context, id string, params *EcResubmitInvoiceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcResubmitInvoiceRequestWithBody(c.Server, id, params, contentType, body)
 	if err != nil {
 		return nil, err
@@ -46539,7 +46921,7 @@ func (c *Client) EcResubmitInvoiceWithBody(ctx context.Context, id ID, params *E
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /v1/ec/invoices/{id}/resubmit (the `EcResubmitInvoice` operationId).
-func (c *Client) EcResubmitInvoice(ctx context.Context, id ID, params *EcResubmitInvoiceParams, body EcResubmitInvoiceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcResubmitInvoice(ctx context.Context, id string, params *EcResubmitInvoiceParams, body EcResubmitInvoiceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcResubmitInvoiceRequest(c.Server, id, params, body)
 	if err != nil {
 		return nil, err
@@ -46611,7 +46993,7 @@ func (c *Client) EcCreateProduct(ctx context.Context, params *EcCreateProductPar
 // One product of your business's catalog by its id, with what its establishments hold when it tracks its stock.
 //
 // Corresponds with GET /v1/ec/products/{id} (the `EcGetProduct` operationId).
-func (c *Client) EcGetProduct(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcGetProduct(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcGetProductRequest(c.Server, id)
 	if err != nil {
 		return nil, err
@@ -46630,7 +47012,7 @@ func (c *Client) EcGetProduct(ctx context.Context, id ID, reqEditors ...RequestE
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PATCH /v1/ec/products/{id} (the `EcUpdateProduct` operationId).
-func (c *Client) EcUpdateProductWithBody(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcUpdateProductWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcUpdateProductRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
 		return nil, err
@@ -46649,7 +47031,7 @@ func (c *Client) EcUpdateProductWithBody(ctx context.Context, id ID, contentType
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /v1/ec/products/{id} (the `EcUpdateProduct` operationId).
-func (c *Client) EcUpdateProduct(ctx context.Context, id ID, body EcUpdateProductJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcUpdateProduct(ctx context.Context, id string, body EcUpdateProductJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcUpdateProductRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
@@ -46663,9 +47045,9 @@ func (c *Client) EcUpdateProduct(ctx context.Context, id ID, body EcUpdateProduc
 
 // EcCreatePurchaseSettlementWithBody Issue purchase settlement
 //
-// A purchase settlement ("liquidación de compra") is issued by the buyer when a seller cannot invoice, such as a person without a RUC. Send `supplier`, `lines` (IVA only) and `payments`. Record renta and IVA withholdings on a separate withholding receipt.
+// A purchase settlement ("liquidación de compra") records a purchase from a seller who cannot invoice, including foreign digital services. Send `supplier`, `lines` (IVA only), `payments`, optional `iva_collected_by` (`card_issuer`, `supplier`, `none`; defaults to `card_issuer` for `exterior` card payments) and optional `issue_date` (up to 90 days back). Only `none` needs a 100% IVA withholding.
 //
-// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/purchase-settlements/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
+// Issuing numbers, stores and queues it for signing and SRI submission using `issue_date` or today in Ecuador. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks. Preview first with `POST /v1/ec/purchase-settlements/preview`. Requires `Idempotency-Key`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -46684,9 +47066,9 @@ func (c *Client) EcCreatePurchaseSettlementWithBody(ctx context.Context, params 
 
 // EcCreatePurchaseSettlement Issue purchase settlement
 //
-// A purchase settlement ("liquidación de compra") is issued by the buyer when a seller cannot invoice, such as a person without a RUC. Send `supplier`, `lines` (IVA only) and `payments`. Record renta and IVA withholdings on a separate withholding receipt.
+// A purchase settlement ("liquidación de compra") records a purchase from a seller who cannot invoice, including foreign digital services. Send `supplier`, `lines` (IVA only), `payments`, optional `iva_collected_by` (`card_issuer`, `supplier`, `none`; defaults to `card_issuer` for `exterior` card payments) and optional `issue_date` (up to 90 days back). Only `none` needs a 100% IVA withholding.
 //
-// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/purchase-settlements/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
+// Issuing numbers, stores and queues it for signing and SRI submission using `issue_date` or today in Ecuador. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks. Preview first with `POST /v1/ec/purchase-settlements/preview`. Requires `Idempotency-Key`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -46705,7 +47087,7 @@ func (c *Client) EcCreatePurchaseSettlement(ctx context.Context, params *EcCreat
 
 // EcPreviewPurchaseSettlementWithBody Preview purchase settlement
 //
-// Checks the body of `POST /v1/ec/purchase-settlements` and computes the document as it would be issued today, without numbering, storing or sending anything. What is wrong with the body is refused with `422`, as issuing would refuse it; what would stop issuing it right now (no plan, certificate or numbering, a business not live yet, the month's quota used up) comes back in `warnings`. Pass its `preview_id` to `POST /v1/ec/purchase-settlements?preview_id=…` to issue exactly this body.
+// Checks the body of `POST /v1/ec/purchase-settlements` and computes the document as it would be issued (using `issue_date` or today in Ecuador), without numbering, storing or sending anything. What is wrong with the body is refused with `422`, as issuing would refuse it; what would stop issuing it right now (no plan, certificate or numbering, a business not live yet, the month's quota used up) comes back in `warnings`. Pass its `preview_id` to `POST /v1/ec/purchase-settlements?preview_id=…` to issue exactly this body.
 //
 // Takes any type of body and a specified content type.
 //
@@ -46724,7 +47106,7 @@ func (c *Client) EcPreviewPurchaseSettlementWithBody(ctx context.Context, params
 
 // EcPreviewPurchaseSettlement Preview purchase settlement
 //
-// Checks the body of `POST /v1/ec/purchase-settlements` and computes the document as it would be issued today, without numbering, storing or sending anything. What is wrong with the body is refused with `422`, as issuing would refuse it; what would stop issuing it right now (no plan, certificate or numbering, a business not live yet, the month's quota used up) comes back in `warnings`. Pass its `preview_id` to `POST /v1/ec/purchase-settlements?preview_id=…` to issue exactly this body.
+// Checks the body of `POST /v1/ec/purchase-settlements` and computes the document as it would be issued (using `issue_date` or today in Ecuador), without numbering, storing or sending anything. What is wrong with the body is refused with `422`, as issuing would refuse it; what would stop issuing it right now (no plan, certificate or numbering, a business not live yet, the month's quota used up) comes back in `warnings`. Pass its `preview_id` to `POST /v1/ec/purchase-settlements?preview_id=…` to issue exactly this body.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -46748,7 +47130,7 @@ func (c *Client) EcPreviewPurchaseSettlement(ctx context.Context, params *EcPrev
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /v1/ec/purchase-settlements/{id}/resubmit (the `EcResubmitPurchaseSettlement` operationId).
-func (c *Client) EcResubmitPurchaseSettlementWithBody(ctx context.Context, id ID, params *EcResubmitPurchaseSettlementParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcResubmitPurchaseSettlementWithBody(ctx context.Context, id string, params *EcResubmitPurchaseSettlementParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcResubmitPurchaseSettlementRequestWithBody(c.Server, id, params, contentType, body)
 	if err != nil {
 		return nil, err
@@ -46767,7 +47149,7 @@ func (c *Client) EcResubmitPurchaseSettlementWithBody(ctx context.Context, id ID
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /v1/ec/purchase-settlements/{id}/resubmit (the `EcResubmitPurchaseSettlement` operationId).
-func (c *Client) EcResubmitPurchaseSettlement(ctx context.Context, id ID, params *EcResubmitPurchaseSettlementParams, body EcResubmitPurchaseSettlementJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcResubmitPurchaseSettlement(ctx context.Context, id string, params *EcResubmitPurchaseSettlementParams, body EcResubmitPurchaseSettlementJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcResubmitPurchaseSettlementRequest(c.Server, id, params, body)
 	if err != nil {
 		return nil, err
@@ -46839,7 +47221,7 @@ func (c *Client) EcCreateQuote(ctx context.Context, params *EcCreateQuoteParams,
 // Only a `draft`: one sent stays, since your customer has it. Its number is not given again. Tells `quote.deleted`, with the quote as it last stood.
 //
 // Corresponds with DELETE /v1/ec/quotes/{id} (the `EcDeleteQuote` operationId).
-func (c *Client) EcDeleteQuote(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcDeleteQuote(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcDeleteQuoteRequest(c.Server, id)
 	if err != nil {
 		return nil, err
@@ -46856,7 +47238,7 @@ func (c *Client) EcDeleteQuote(ctx context.Context, id ID, reqEditors ...Request
 // One quote by its id, with its lines, its totals and where it stands.
 //
 // Corresponds with GET /v1/ec/quotes/{id} (the `EcGetQuote` operationId).
-func (c *Client) EcGetQuote(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcGetQuote(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcGetQuoteRequest(c.Server, id)
 	if err != nil {
 		return nil, err
@@ -46875,7 +47257,7 @@ func (c *Client) EcGetQuote(ctx context.Context, id ID, reqEditors ...RequestEdi
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PATCH /v1/ec/quotes/{id} (the `EcUpdateQuote` operationId).
-func (c *Client) EcUpdateQuoteWithBody(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcUpdateQuoteWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcUpdateQuoteRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
 		return nil, err
@@ -46894,7 +47276,7 @@ func (c *Client) EcUpdateQuoteWithBody(ctx context.Context, id ID, contentType s
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /v1/ec/quotes/{id} (the `EcUpdateQuote` operationId).
-func (c *Client) EcUpdateQuote(ctx context.Context, id ID, body EcUpdateQuoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcUpdateQuote(ctx context.Context, id string, body EcUpdateQuoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcUpdateQuoteRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
@@ -46911,7 +47293,7 @@ func (c *Client) EcUpdateQuote(ctx context.Context, id ID, body EcUpdateQuoteJSO
 // Records that your customer took it: only a `draft` or a `sent` one still valid. Tells `quote.accepted`.
 //
 // Corresponds with POST /v1/ec/quotes/{id}/accept (the `EcAcceptQuote` operationId).
-func (c *Client) EcAcceptQuote(ctx context.Context, id ID, params *EcAcceptQuoteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcAcceptQuote(ctx context.Context, id string, params *EcAcceptQuoteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcAcceptQuoteRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
@@ -46930,7 +47312,7 @@ func (c *Client) EcAcceptQuote(ctx context.Context, id ID, params *EcAcceptQuote
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /v1/ec/quotes/{id}/convert (the `EcConvertQuote` operationId).
-func (c *Client) EcConvertQuoteWithBody(ctx context.Context, id ID, params *EcConvertQuoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcConvertQuoteWithBody(ctx context.Context, id string, params *EcConvertQuoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcConvertQuoteRequestWithBody(c.Server, id, params, contentType, body)
 	if err != nil {
 		return nil, err
@@ -46949,7 +47331,7 @@ func (c *Client) EcConvertQuoteWithBody(ctx context.Context, id ID, params *EcCo
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /v1/ec/quotes/{id}/convert (the `EcConvertQuote` operationId).
-func (c *Client) EcConvertQuote(ctx context.Context, id ID, params *EcConvertQuoteParams, body EcConvertQuoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcConvertQuote(ctx context.Context, id string, params *EcConvertQuoteParams, body EcConvertQuoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcConvertQuoteRequest(c.Server, id, params, body)
 	if err != nil {
 		return nil, err
@@ -46966,7 +47348,7 @@ func (c *Client) EcConvertQuote(ctx context.Context, id ID, params *EcConvertQuo
 // Its current version on A4, in the PDF's layout, marked as a quote without tax validity: no access key, authorization or barcode.
 //
 // Corresponds with GET /v1/ec/quotes/{id}/pdf (the `EcDownloadQuotePDF` operationId).
-func (c *Client) EcDownloadQuotePDF(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcDownloadQuotePDF(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcDownloadQuotePDFRequest(c.Server, id)
 	if err != nil {
 		return nil, err
@@ -46985,7 +47367,7 @@ func (c *Client) EcDownloadQuotePDF(ctx context.Context, id ID, reqEditors ...Re
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /v1/ec/quotes/{id}/send (the `EcSendQuote` operationId).
-func (c *Client) EcSendQuoteWithBody(ctx context.Context, id ID, params *EcSendQuoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcSendQuoteWithBody(ctx context.Context, id string, params *EcSendQuoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcSendQuoteRequestWithBody(c.Server, id, params, contentType, body)
 	if err != nil {
 		return nil, err
@@ -47004,7 +47386,7 @@ func (c *Client) EcSendQuoteWithBody(ctx context.Context, id ID, params *EcSendQ
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /v1/ec/quotes/{id}/send (the `EcSendQuote` operationId).
-func (c *Client) EcSendQuote(ctx context.Context, id ID, params *EcSendQuoteParams, body EcSendQuoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcSendQuote(ctx context.Context, id string, params *EcSendQuoteParams, body EcSendQuoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcSendQuoteRequest(c.Server, id, params, body)
 	if err != nil {
 		return nil, err
@@ -47038,7 +47420,7 @@ func (c *Client) EcListReceivedDocuments(ctx context.Context, params *EcListRece
 // One of your received documents, as stored. To read an invoice from the SRI without storing it, `GET /v1/ec/sri/invoices/{access_key}`.
 //
 // Corresponds with GET /v1/ec/received-documents/{id} (the `EcGetReceivedDocument` operationId).
-func (c *Client) EcGetReceivedDocument(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcGetReceivedDocument(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcGetReceivedDocumentRequest(c.Server, id)
 	if err != nil {
 		return nil, err
@@ -47057,7 +47439,7 @@ func (c *Client) EcGetReceivedDocument(ctx context.Context, id ID, reqEditors ..
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PATCH /v1/ec/received-documents/{id} (the `EcUpdateReceivedDocument` operationId).
-func (c *Client) EcUpdateReceivedDocumentWithBody(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcUpdateReceivedDocumentWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcUpdateReceivedDocumentRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
 		return nil, err
@@ -47076,7 +47458,7 @@ func (c *Client) EcUpdateReceivedDocumentWithBody(ctx context.Context, id ID, co
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /v1/ec/received-documents/{id} (the `EcUpdateReceivedDocument` operationId).
-func (c *Client) EcUpdateReceivedDocument(ctx context.Context, id ID, body EcUpdateReceivedDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcUpdateReceivedDocument(ctx context.Context, id string, body EcUpdateReceivedDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcUpdateReceivedDocumentRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
@@ -47093,7 +47475,7 @@ func (c *Client) EcUpdateReceivedDocument(ctx context.Context, id ID, body EcUpd
 // The A4 RIDE PDF rendered on demand from the stored SRI XML and cached in storage. `409` when its XML never arrived; `503` when the renderer is unavailable.
 //
 // Corresponds with GET /v1/ec/received-documents/{id}/pdf (the `EcDownloadReceivedDocumentPDF` operationId).
-func (c *Client) EcDownloadReceivedDocumentPDF(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcDownloadReceivedDocumentPDF(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcDownloadReceivedDocumentPDFRequest(c.Server, id)
 	if err != nil {
 		return nil, err
@@ -47110,7 +47492,7 @@ func (c *Client) EcDownloadReceivedDocumentPDF(ctx context.Context, id ID, reqEd
 // The SRI `autorizacion` with the signed document inside, as stored. `409` when its XML never arrived (listed only by a report, or out of the SRI's window).
 //
 // Corresponds with GET /v1/ec/received-documents/{id}/xml (the `EcDownloadReceivedDocumentXML` operationId).
-func (c *Client) EcDownloadReceivedDocumentXML(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcDownloadReceivedDocumentXML(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcDownloadReceivedDocumentXMLRequest(c.Server, id)
 	if err != nil {
 		return nil, err
@@ -47182,7 +47564,7 @@ func (c *Client) EcCreateSeries(ctx context.Context, params *EcCreateSeriesParam
 // One series by its id: where it numbers, who issues on it, its next number and its gaps.
 //
 // Corresponds with GET /v1/ec/series/{id} (the `EcGetSeries` operationId).
-func (c *Client) EcGetSeries(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcGetSeries(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcGetSeriesRequest(c.Server, id)
 	if err != nil {
 		return nil, err
@@ -47201,7 +47583,7 @@ func (c *Client) EcGetSeries(ctx context.Context, id ID, reqEditors ...RequestEd
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PATCH /v1/ec/series/{id} (the `EcUpdateSeries` operationId).
-func (c *Client) EcUpdateSeriesWithBody(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcUpdateSeriesWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcUpdateSeriesRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
 		return nil, err
@@ -47220,7 +47602,7 @@ func (c *Client) EcUpdateSeriesWithBody(ctx context.Context, id ID, contentType 
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /v1/ec/series/{id} (the `EcUpdateSeries` operationId).
-func (c *Client) EcUpdateSeries(ctx context.Context, id ID, body EcUpdateSeriesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcUpdateSeries(ctx context.Context, id string, body EcUpdateSeriesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcUpdateSeriesRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
@@ -47237,7 +47619,7 @@ func (c *Client) EcUpdateSeries(ctx context.Context, id ID, body EcUpdateSeriesJ
 // The runs of numbers missing from the series, the highest first: `open` ones, perhaps sales nobody imported, and the ones settled as `annulled`.
 //
 // Corresponds with GET /v1/ec/series/{id}/gaps (the `EcListSeriesGaps` operationId).
-func (c *Client) EcListSeriesGaps(ctx context.Context, id ID, params *EcListSeriesGapsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcListSeriesGaps(ctx context.Context, id string, params *EcListSeriesGapsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcListSeriesGapsRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
@@ -47343,7 +47725,7 @@ func (c *Client) EcCreateSRISync(ctx context.Context, params *EcCreateSRISyncPar
 // Returns the current status, date window and document counts of one SRI received-documents sync run.
 //
 // Corresponds with GET /v1/ec/sri/sync-runs/{id} (the `EcGetSRISyncRun` operationId).
-func (c *Client) EcGetSRISyncRun(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcGetSRISyncRun(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcGetSRISyncRunRequest(c.Server, id)
 	if err != nil {
 		return nil, err
@@ -47645,7 +48027,7 @@ func (c *Client) EcPreviewWithholding(ctx context.Context, params *EcPreviewWith
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /v1/ec/withholdings/{id}/resubmit (the `EcResubmitWithholding` operationId).
-func (c *Client) EcResubmitWithholdingWithBody(ctx context.Context, id ID, params *EcResubmitWithholdingParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcResubmitWithholdingWithBody(ctx context.Context, id string, params *EcResubmitWithholdingParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcResubmitWithholdingRequestWithBody(c.Server, id, params, contentType, body)
 	if err != nil {
 		return nil, err
@@ -47664,7 +48046,7 @@ func (c *Client) EcResubmitWithholdingWithBody(ctx context.Context, id ID, param
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /v1/ec/withholdings/{id}/resubmit (the `EcResubmitWithholding` operationId).
-func (c *Client) EcResubmitWithholding(ctx context.Context, id ID, params *EcResubmitWithholdingParams, body EcResubmitWithholdingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) EcResubmitWithholding(ctx context.Context, id string, params *EcResubmitWithholdingParams, body EcResubmitWithholdingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcResubmitWithholdingRequest(c.Server, id, params, body)
 	if err != nil {
 		return nil, err
@@ -47700,7 +48082,7 @@ func (c *Client) StreamEvents(ctx context.Context, params *StreamEventsParams, r
 // One event of your key's business in its environment, with the envelope fields its webhook delivery and the stream carried plus `object: "event"`: for a receiver that lost a delivery, or wants to check one it got against what was sent. The agent a person connected reads only an event whose `data` the person reads through that resource's own `GET`; any other is `404 event_not_found`. Events are kept 90 days.
 //
 // Corresponds with GET /v1/events/{id} (the `GetEvent` operationId).
-func (c *Client) GetEvent(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) GetEvent(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetEventRequest(c.Server, id)
 	if err != nil {
 		return nil, err
@@ -47719,6 +48101,82 @@ func (c *Client) GetEvent(ctx context.Context, id ID, reqEditors ...RequestEdito
 // Corresponds with GET /v1/me (the `GetMe` operationId).
 func (c *Client) GetMe(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetMeRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateSandboxWithBody Provision an autonomous Sandbox account
+//
+// Creates an isolated Sandbox account, practice business (`1799999990001`), and one-time `fb_sandbox_…` API key without a browser sign-up. Available only on `api-sandbox.fiscalbase.io` (`403 sandbox_only` on Producción). Queues a six-digit code to `email` to claim ownership via `POST /v1/sandboxes/{id}/claim`; unclaimed Sandboxes and keys expire after 7 days. Safe retries with the same `Idempotency-Key` replay the `201` response with `api_key: null`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/sandboxes (the `CreateSandbox` operationId).
+func (c *Client) CreateSandboxWithBody(ctx context.Context, params *CreateSandboxParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateSandboxRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateSandbox Provision an autonomous Sandbox account
+//
+// Creates an isolated Sandbox account, practice business (`1799999990001`), and one-time `fb_sandbox_…` API key without a browser sign-up. Available only on `api-sandbox.fiscalbase.io` (`403 sandbox_only` on Producción). Queues a six-digit code to `email` to claim ownership via `POST /v1/sandboxes/{id}/claim`; unclaimed Sandboxes and keys expire after 7 days. Safe retries with the same `Idempotency-Key` replay the `201` response with `api_key: null`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/sandboxes (the `CreateSandbox` operationId).
+func (c *Client) CreateSandbox(ctx context.Context, params *CreateSandboxParams, body CreateSandboxJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateSandboxRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ClaimSandboxWithBody Claim a Sandbox with the emailed code
+//
+// Confirms ownership of an agent-provisioned Sandbox using the six-digit code sent to the owner's email. Marks the account as verified, removes the 7-day key expiry, and sends the Sandbox console welcome link. Codes lock after 5 failed attempts; call `POST /v1/sandboxes` again for a fresh code or sign in directly at `sandbox.fiscalbase.io`. Available only on `api-sandbox.fiscalbase.io`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/sandboxes/{id}/claim (the `ClaimSandbox` operationId).
+func (c *Client) ClaimSandboxWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewClaimSandboxRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ClaimSandbox Claim a Sandbox with the emailed code
+//
+// Confirms ownership of an agent-provisioned Sandbox using the six-digit code sent to the owner's email. Marks the account as verified, removes the 7-day key expiry, and sends the Sandbox console welcome link. Codes lock after 5 failed attempts; call `POST /v1/sandboxes` again for a fresh code or sign in directly at `sandbox.fiscalbase.io`. Available only on `api-sandbox.fiscalbase.io`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/sandboxes/{id}/claim (the `ClaimSandbox` operationId).
+func (c *Client) ClaimSandbox(ctx context.Context, id string, body ClaimSandboxJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewClaimSandboxRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
 	}
@@ -47806,7 +48264,7 @@ func (c *Client) CreateWebhookEndpoint(ctx context.Context, params *CreateWebhoo
 // Pending deliveries are discarded.
 //
 // Corresponds with DELETE /v1/webhook-endpoints/{id} (the `DeleteWebhookEndpoint` operationId).
-func (c *Client) DeleteWebhookEndpoint(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) DeleteWebhookEndpoint(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteWebhookEndpointRequest(c.Server, id)
 	if err != nil {
 		return nil, err
@@ -47823,7 +48281,7 @@ func (c *Client) DeleteWebhookEndpoint(ctx context.Context, id ID, reqEditors ..
 // The endpoint, with since when it has been failing, if it is. It never includes the signing secret: it is only shown when you create or rotate it.
 //
 // Corresponds with GET /v1/webhook-endpoints/{id} (the `GetWebhookEndpoint` operationId).
-func (c *Client) GetWebhookEndpoint(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) GetWebhookEndpoint(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetWebhookEndpointRequest(c.Server, id)
 	if err != nil {
 		return nil, err
@@ -47842,7 +48300,7 @@ func (c *Client) GetWebhookEndpoint(ctx context.Context, id ID, reqEditors ...Re
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PATCH /v1/webhook-endpoints/{id} (the `UpdateWebhookEndpoint` operationId).
-func (c *Client) UpdateWebhookEndpointWithBody(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) UpdateWebhookEndpointWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateWebhookEndpointRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
 		return nil, err
@@ -47861,7 +48319,7 @@ func (c *Client) UpdateWebhookEndpointWithBody(ctx context.Context, id ID, conte
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /v1/webhook-endpoints/{id} (the `UpdateWebhookEndpoint` operationId).
-func (c *Client) UpdateWebhookEndpoint(ctx context.Context, id ID, body UpdateWebhookEndpointJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) UpdateWebhookEndpoint(ctx context.Context, id string, body UpdateWebhookEndpointJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateWebhookEndpointRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
@@ -47878,7 +48336,7 @@ func (c *Client) UpdateWebhookEndpoint(ctx context.Context, id ID, body UpdateWe
 // Each event sent to this endpoint, from newest to oldest, with each attempt.
 //
 // Corresponds with GET /v1/webhook-endpoints/{id}/deliveries (the `ListWebhookDeliveries` operationId).
-func (c *Client) ListWebhookDeliveries(ctx context.Context, id ID, params *ListWebhookDeliveriesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) ListWebhookDeliveries(ctx context.Context, id string, params *ListWebhookDeliveriesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListWebhookDeliveriesRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
@@ -47895,7 +48353,7 @@ func (c *Client) ListWebhookDeliveries(ctx context.Context, id ID, params *ListW
 // A delivery with the event it carried and each attempt, from first to last. It only reads: to send it again use `POST .../resend`.
 //
 // Corresponds with GET /v1/webhook-endpoints/{id}/deliveries/{delivery_id} (the `GetWebhookDelivery` operationId).
-func (c *Client) GetWebhookDelivery(ctx context.Context, id ID, deliveryID DeliveryID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) GetWebhookDelivery(ctx context.Context, id string, deliveryID DeliveryID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetWebhookDeliveryRequest(c.Server, id, deliveryID)
 	if err != nil {
 		return nil, err
@@ -47912,7 +48370,7 @@ func (c *Client) GetWebhookDelivery(ctx context.Context, id ID, deliveryID Deliv
 // Sends the same event again, as a new delivery; the previous one stays in the log. It carries the same `webhook-id`, so if you already processed it you can discard it as a duplicate.
 //
 // Corresponds with POST /v1/webhook-endpoints/{id}/deliveries/{delivery_id}/resend (the `ResendWebhookDelivery` operationId).
-func (c *Client) ResendWebhookDelivery(ctx context.Context, id ID, deliveryID DeliveryID, params *ResendWebhookDeliveryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) ResendWebhookDelivery(ctx context.Context, id string, deliveryID DeliveryID, params *ResendWebhookDeliveryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewResendWebhookDeliveryRequest(c.Server, id, deliveryID, params)
 	if err != nil {
 		return nil, err
@@ -47931,7 +48389,7 @@ func (c *Client) ResendWebhookDelivery(ctx context.Context, id ID, deliveryID De
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /v1/webhook-endpoints/{id}/replay (the `ReplayWebhookEndpoint` operationId).
-func (c *Client) ReplayWebhookEndpointWithBody(ctx context.Context, id ID, params *ReplayWebhookEndpointParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) ReplayWebhookEndpointWithBody(ctx context.Context, id string, params *ReplayWebhookEndpointParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewReplayWebhookEndpointRequestWithBody(c.Server, id, params, contentType, body)
 	if err != nil {
 		return nil, err
@@ -47950,7 +48408,7 @@ func (c *Client) ReplayWebhookEndpointWithBody(ctx context.Context, id ID, param
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /v1/webhook-endpoints/{id}/replay (the `ReplayWebhookEndpoint` operationId).
-func (c *Client) ReplayWebhookEndpoint(ctx context.Context, id ID, params *ReplayWebhookEndpointParams, body ReplayWebhookEndpointJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) ReplayWebhookEndpoint(ctx context.Context, id string, params *ReplayWebhookEndpointParams, body ReplayWebhookEndpointJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewReplayWebhookEndpointRequest(c.Server, id, params, body)
 	if err != nil {
 		return nil, err
@@ -47969,7 +48427,7 @@ func (c *Client) ReplayWebhookEndpoint(ctx context.Context, id ID, params *Repla
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /v1/webhook-endpoints/{id}/rotate-secret (the `RotateWebhookSecret` operationId).
-func (c *Client) RotateWebhookSecretWithBody(ctx context.Context, id ID, params *RotateWebhookSecretParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) RotateWebhookSecretWithBody(ctx context.Context, id string, params *RotateWebhookSecretParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRotateWebhookSecretRequestWithBody(c.Server, id, params, contentType, body)
 	if err != nil {
 		return nil, err
@@ -47988,7 +48446,7 @@ func (c *Client) RotateWebhookSecretWithBody(ctx context.Context, id ID, params 
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /v1/webhook-endpoints/{id}/rotate-secret (the `RotateWebhookSecret` operationId).
-func (c *Client) RotateWebhookSecret(ctx context.Context, id ID, params *RotateWebhookSecretParams, body RotateWebhookSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) RotateWebhookSecret(ctx context.Context, id string, params *RotateWebhookSecretParams, body RotateWebhookSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRotateWebhookSecretRequest(c.Server, id, params, body)
 	if err != nil {
 		return nil, err
@@ -48001,7 +48459,7 @@ func (c *Client) RotateWebhookSecret(ctx context.Context, id ID, params *RotateW
 }
 
 // NewEcGetAtsRequest constructs an http.Request for the EcGetAts method
-func NewEcGetAtsRequest(server string, period Period) (*http.Request, error) {
+func NewEcGetAtsRequest(server string, period Period, params *EcGetAtsParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -48026,6 +48484,33 @@ func NewEcGetAtsRequest(server string, period Period) (*http.Request, error) {
 		return nil, err
 	}
 
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Frequency != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "frequency", *params.Frequency, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
@@ -48035,7 +48520,7 @@ func NewEcGetAtsRequest(server string, period Period) (*http.Request, error) {
 }
 
 // NewEcDownloadAtsRequest constructs an http.Request for the EcDownloadAts method
-func NewEcDownloadAtsRequest(server string, period Period) (*http.Request, error) {
+func NewEcDownloadAtsRequest(server string, period Period, params *EcDownloadAtsParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -48058,6 +48543,33 @@ func NewEcDownloadAtsRequest(server string, period Period) (*http.Request, error
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Frequency != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "frequency", *params.Frequency, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -48521,7 +49033,7 @@ func NewEcCreateContactRequestWithBody(server string, params *EcCreateContactPar
 }
 
 // NewEcGetContactRequest constructs an http.Request for the EcGetContact method
-func NewEcGetContactRequest(server string, id ID) (*http.Request, error) {
+func NewEcGetContactRequest(server string, id string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -48555,7 +49067,7 @@ func NewEcGetContactRequest(server string, id ID) (*http.Request, error) {
 }
 
 // NewEcUpdateContactRequest calls the generic EcUpdateContact builder with application/json body
-func NewEcUpdateContactRequest(server string, id ID, body EcUpdateContactJSONRequestBody) (*http.Request, error) {
+func NewEcUpdateContactRequest(server string, id string, body EcUpdateContactJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -48566,7 +49078,7 @@ func NewEcUpdateContactRequest(server string, id ID, body EcUpdateContactJSONReq
 }
 
 // NewEcUpdateContactRequestWithBody constructs an http.Request for the EcUpdateContact method, with any body, and a specified content type
-func NewEcUpdateContactRequestWithBody(server string, id ID, contentType string, body io.Reader) (*http.Request, error) {
+func NewEcUpdateContactRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -48748,7 +49260,7 @@ func NewEcPreviewCreditNoteRequestWithBody(server string, params *EcPreviewCredi
 }
 
 // NewEcResubmitCreditNoteRequest calls the generic EcResubmitCreditNote builder with application/json body
-func NewEcResubmitCreditNoteRequest(server string, id ID, params *EcResubmitCreditNoteParams, body EcResubmitCreditNoteJSONRequestBody) (*http.Request, error) {
+func NewEcResubmitCreditNoteRequest(server string, id string, params *EcResubmitCreditNoteParams, body EcResubmitCreditNoteJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -48759,7 +49271,7 @@ func NewEcResubmitCreditNoteRequest(server string, id ID, params *EcResubmitCred
 }
 
 // NewEcResubmitCreditNoteRequestWithBody constructs an http.Request for the EcResubmitCreditNote method, with any body, and a specified content type
-func NewEcResubmitCreditNoteRequestWithBody(server string, id ID, params *EcResubmitCreditNoteParams, contentType string, body io.Reader) (*http.Request, error) {
+func NewEcResubmitCreditNoteRequestWithBody(server string, id string, params *EcResubmitCreditNoteParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -48954,7 +49466,7 @@ func NewEcPreviewDebitNoteRequestWithBody(server string, params *EcPreviewDebitN
 }
 
 // NewEcResubmitDebitNoteRequest calls the generic EcResubmitDebitNote builder with application/json body
-func NewEcResubmitDebitNoteRequest(server string, id ID, params *EcResubmitDebitNoteParams, body EcResubmitDebitNoteJSONRequestBody) (*http.Request, error) {
+func NewEcResubmitDebitNoteRequest(server string, id string, params *EcResubmitDebitNoteParams, body EcResubmitDebitNoteJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -48965,7 +49477,7 @@ func NewEcResubmitDebitNoteRequest(server string, id ID, params *EcResubmitDebit
 }
 
 // NewEcResubmitDebitNoteRequestWithBody constructs an http.Request for the EcResubmitDebitNote method, with any body, and a specified content type
-func NewEcResubmitDebitNoteRequestWithBody(server string, id ID, params *EcResubmitDebitNoteParams, contentType string, body io.Reader) (*http.Request, error) {
+func NewEcResubmitDebitNoteRequestWithBody(server string, id string, params *EcResubmitDebitNoteParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -49160,7 +49672,7 @@ func NewEcPreviewDeliveryNoteRequestWithBody(server string, params *EcPreviewDel
 }
 
 // NewEcResubmitDeliveryNoteRequest calls the generic EcResubmitDeliveryNote builder with application/json body
-func NewEcResubmitDeliveryNoteRequest(server string, id ID, params *EcResubmitDeliveryNoteParams, body EcResubmitDeliveryNoteJSONRequestBody) (*http.Request, error) {
+func NewEcResubmitDeliveryNoteRequest(server string, id string, params *EcResubmitDeliveryNoteParams, body EcResubmitDeliveryNoteJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -49171,7 +49683,7 @@ func NewEcResubmitDeliveryNoteRequest(server string, id ID, params *EcResubmitDe
 }
 
 // NewEcResubmitDeliveryNoteRequestWithBody constructs an http.Request for the EcResubmitDeliveryNote method, with any body, and a specified content type
-func NewEcResubmitDeliveryNoteRequestWithBody(server string, id ID, params *EcResubmitDeliveryNoteParams, contentType string, body io.Reader) (*http.Request, error) {
+func NewEcResubmitDeliveryNoteRequestWithBody(server string, id string, params *EcResubmitDeliveryNoteParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -49514,7 +50026,7 @@ func NewEcListDocumentsRequest(server string, params *EcListDocumentsParams) (*h
 }
 
 // NewEcGetDocumentRequest constructs an http.Request for the EcGetDocument method
-func NewEcGetDocumentRequest(server string, id ID) (*http.Request, error) {
+func NewEcGetDocumentRequest(server string, id string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -49548,7 +50060,7 @@ func NewEcGetDocumentRequest(server string, id ID) (*http.Request, error) {
 }
 
 // NewEcAnnulDocumentRequest calls the generic EcAnnulDocument builder with application/json body
-func NewEcAnnulDocumentRequest(server string, id ID, params *EcAnnulDocumentParams, body EcAnnulDocumentJSONRequestBody) (*http.Request, error) {
+func NewEcAnnulDocumentRequest(server string, id string, params *EcAnnulDocumentParams, body EcAnnulDocumentJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -49559,7 +50071,7 @@ func NewEcAnnulDocumentRequest(server string, id ID, params *EcAnnulDocumentPara
 }
 
 // NewEcAnnulDocumentRequestWithBody constructs an http.Request for the EcAnnulDocument method, with any body, and a specified content type
-func NewEcAnnulDocumentRequestWithBody(server string, id ID, params *EcAnnulDocumentParams, contentType string, body io.Reader) (*http.Request, error) {
+func NewEcAnnulDocumentRequestWithBody(server string, id string, params *EcAnnulDocumentParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -49610,7 +50122,7 @@ func NewEcAnnulDocumentRequestWithBody(server string, id ID, params *EcAnnulDocu
 }
 
 // NewEcListAppliedWithholdingsRequest constructs an http.Request for the EcListAppliedWithholdings method
-func NewEcListAppliedWithholdingsRequest(server string, id ID, params *EcListAppliedWithholdingsParams) (*http.Request, error) {
+func NewEcListAppliedWithholdingsRequest(server string, id string, params *EcListAppliedWithholdingsParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -49731,7 +50243,7 @@ func NewEcListAppliedWithholdingsRequest(server string, id ID, params *EcListApp
 }
 
 // NewEcApplyWithholdingRequest calls the generic EcApplyWithholding builder with application/json body
-func NewEcApplyWithholdingRequest(server string, id ID, params *EcApplyWithholdingParams, body EcApplyWithholdingJSONRequestBody) (*http.Request, error) {
+func NewEcApplyWithholdingRequest(server string, id string, params *EcApplyWithholdingParams, body EcApplyWithholdingJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -49742,7 +50254,7 @@ func NewEcApplyWithholdingRequest(server string, id ID, params *EcApplyWithholdi
 }
 
 // NewEcApplyWithholdingRequestWithBody constructs an http.Request for the EcApplyWithholding method, with any body, and a specified content type
-func NewEcApplyWithholdingRequestWithBody(server string, id ID, params *EcApplyWithholdingParams, contentType string, body io.Reader) (*http.Request, error) {
+func NewEcApplyWithholdingRequestWithBody(server string, id string, params *EcApplyWithholdingParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -49793,7 +50305,7 @@ func NewEcApplyWithholdingRequestWithBody(server string, id ID, params *EcApplyW
 }
 
 // NewEcRemoveAppliedWithholdingRequest constructs an http.Request for the EcRemoveAppliedWithholding method
-func NewEcRemoveAppliedWithholdingRequest(server string, id ID, receivedDocumentID string) (*http.Request, error) {
+func NewEcRemoveAppliedWithholdingRequest(server string, id string, receivedDocumentID string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -49834,7 +50346,7 @@ func NewEcRemoveAppliedWithholdingRequest(server string, id ID, receivedDocument
 }
 
 // NewEcListDocumentCollectionsRequest constructs an http.Request for the EcListDocumentCollections method
-func NewEcListDocumentCollectionsRequest(server string, id ID, params *EcListDocumentCollectionsParams) (*http.Request, error) {
+func NewEcListDocumentCollectionsRequest(server string, id string, params *EcListDocumentCollectionsParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -49955,7 +50467,7 @@ func NewEcListDocumentCollectionsRequest(server string, id ID, params *EcListDoc
 }
 
 // NewEcRecordCollectionRequest calls the generic EcRecordCollection builder with application/json body
-func NewEcRecordCollectionRequest(server string, id ID, params *EcRecordCollectionParams, body EcRecordCollectionJSONRequestBody) (*http.Request, error) {
+func NewEcRecordCollectionRequest(server string, id string, params *EcRecordCollectionParams, body EcRecordCollectionJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -49966,7 +50478,7 @@ func NewEcRecordCollectionRequest(server string, id ID, params *EcRecordCollecti
 }
 
 // NewEcRecordCollectionRequestWithBody constructs an http.Request for the EcRecordCollection method, with any body, and a specified content type
-func NewEcRecordCollectionRequestWithBody(server string, id ID, params *EcRecordCollectionParams, contentType string, body io.Reader) (*http.Request, error) {
+func NewEcRecordCollectionRequestWithBody(server string, id string, params *EcRecordCollectionParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -50015,7 +50527,7 @@ func NewEcRecordCollectionRequestWithBody(server string, id ID, params *EcRecord
 }
 
 // NewEcVoidCollectionRequest calls the generic EcVoidCollection builder with application/json body
-func NewEcVoidCollectionRequest(server string, id ID, collectionID string, params *EcVoidCollectionParams, body EcVoidCollectionJSONRequestBody) (*http.Request, error) {
+func NewEcVoidCollectionRequest(server string, id string, collectionID string, params *EcVoidCollectionParams, body EcVoidCollectionJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -50026,7 +50538,7 @@ func NewEcVoidCollectionRequest(server string, id ID, collectionID string, param
 }
 
 // NewEcVoidCollectionRequestWithBody constructs an http.Request for the EcVoidCollection method, with any body, and a specified content type
-func NewEcVoidCollectionRequestWithBody(server string, id ID, collectionID string, params *EcVoidCollectionParams, contentType string, body io.Reader) (*http.Request, error) {
+func NewEcVoidCollectionRequestWithBody(server string, id string, collectionID string, params *EcVoidCollectionParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -50084,7 +50596,7 @@ func NewEcVoidCollectionRequestWithBody(server string, id ID, collectionID strin
 }
 
 // NewEcEmailDocumentRequest calls the generic EcEmailDocument builder with application/json body
-func NewEcEmailDocumentRequest(server string, id ID, params *EcEmailDocumentParams, body EcEmailDocumentJSONRequestBody) (*http.Request, error) {
+func NewEcEmailDocumentRequest(server string, id string, params *EcEmailDocumentParams, body EcEmailDocumentJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -50095,7 +50607,7 @@ func NewEcEmailDocumentRequest(server string, id ID, params *EcEmailDocumentPara
 }
 
 // NewEcEmailDocumentRequestWithBody constructs an http.Request for the EcEmailDocument method, with any body, and a specified content type
-func NewEcEmailDocumentRequestWithBody(server string, id ID, params *EcEmailDocumentParams, contentType string, body io.Reader) (*http.Request, error) {
+func NewEcEmailDocumentRequestWithBody(server string, id string, params *EcEmailDocumentParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -50146,7 +50658,7 @@ func NewEcEmailDocumentRequestWithBody(server string, id ID, params *EcEmailDocu
 }
 
 // NewEcDownloadDocumentPDFRequest constructs an http.Request for the EcDownloadDocumentPDF method
-func NewEcDownloadDocumentPDFRequest(server string, id ID) (*http.Request, error) {
+func NewEcDownloadDocumentPDFRequest(server string, id string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -50180,7 +50692,7 @@ func NewEcDownloadDocumentPDFRequest(server string, id ID) (*http.Request, error
 }
 
 // NewEcRefreshDocumentStatusRequest constructs an http.Request for the EcRefreshDocumentStatus method
-func NewEcRefreshDocumentStatusRequest(server string, id ID, params *EcRefreshDocumentStatusParams) (*http.Request, error) {
+func NewEcRefreshDocumentStatusRequest(server string, id string, params *EcRefreshDocumentStatusParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -50229,7 +50741,7 @@ func NewEcRefreshDocumentStatusRequest(server string, id ID, params *EcRefreshDo
 }
 
 // NewEcRenumberDocumentRequest constructs an http.Request for the EcRenumberDocument method
-func NewEcRenumberDocumentRequest(server string, id ID, params *EcRenumberDocumentParams) (*http.Request, error) {
+func NewEcRenumberDocumentRequest(server string, id string, params *EcRenumberDocumentParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -50276,7 +50788,7 @@ func NewEcRenumberDocumentRequest(server string, id ID, params *EcRenumberDocume
 }
 
 // NewEcPrintDocumentTicketRequest constructs an http.Request for the EcPrintDocumentTicket method
-func NewEcPrintDocumentTicketRequest(server string, id ID, params *EcPrintDocumentTicketParams) (*http.Request, error) {
+func NewEcPrintDocumentTicketRequest(server string, id string, params *EcPrintDocumentTicketParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -50385,7 +50897,7 @@ func NewEcPrintDocumentTicketRequest(server string, id ID, params *EcPrintDocume
 }
 
 // NewEcListDocumentTimelineRequest constructs an http.Request for the EcListDocumentTimeline method
-func NewEcListDocumentTimelineRequest(server string, id ID, params *EcListDocumentTimelineParams) (*http.Request, error) {
+func NewEcListDocumentTimelineRequest(server string, id string, params *EcListDocumentTimelineParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -50506,7 +51018,7 @@ func NewEcListDocumentTimelineRequest(server string, id ID, params *EcListDocume
 }
 
 // NewEcDownloadDocumentXMLRequest constructs an http.Request for the EcDownloadDocumentXML method
-func NewEcDownloadDocumentXMLRequest(server string, id ID) (*http.Request, error) {
+func NewEcDownloadDocumentXMLRequest(server string, id string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -50721,7 +51233,7 @@ func NewEcCreateDraftRequestWithBody(server string, params *EcCreateDraftParams,
 }
 
 // NewEcDeleteDraftRequest constructs an http.Request for the EcDeleteDraft method
-func NewEcDeleteDraftRequest(server string, id ID, params *EcDeleteDraftParams) (*http.Request, error) {
+func NewEcDeleteDraftRequest(server string, id string, params *EcDeleteDraftParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -50782,7 +51294,7 @@ func NewEcDeleteDraftRequest(server string, id ID, params *EcDeleteDraftParams) 
 }
 
 // NewEcGetDraftRequest constructs an http.Request for the EcGetDraft method
-func NewEcGetDraftRequest(server string, id ID) (*http.Request, error) {
+func NewEcGetDraftRequest(server string, id string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -50816,7 +51328,7 @@ func NewEcGetDraftRequest(server string, id ID) (*http.Request, error) {
 }
 
 // NewEcUpdateDraftRequest calls the generic EcUpdateDraft builder with application/json body
-func NewEcUpdateDraftRequest(server string, id ID, body EcUpdateDraftJSONRequestBody) (*http.Request, error) {
+func NewEcUpdateDraftRequest(server string, id string, body EcUpdateDraftJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -50827,7 +51339,7 @@ func NewEcUpdateDraftRequest(server string, id ID, body EcUpdateDraftJSONRequest
 }
 
 // NewEcUpdateDraftRequestWithBody constructs an http.Request for the EcUpdateDraft method, with any body, and a specified content type
-func NewEcUpdateDraftRequestWithBody(server string, id ID, contentType string, body io.Reader) (*http.Request, error) {
+func NewEcUpdateDraftRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -50863,7 +51375,7 @@ func NewEcUpdateDraftRequestWithBody(server string, id ID, contentType string, b
 }
 
 // NewEcIssueDraftRequest constructs an http.Request for the EcIssueDraft method
-func NewEcIssueDraftRequest(server string, id ID, params *EcIssueDraftParams) (*http.Request, error) {
+func NewEcIssueDraftRequest(server string, id string, params *EcIssueDraftParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -51086,7 +51598,7 @@ func NewEcListEmissionPointsRequest(server string, params *EcListEmissionPointsP
 }
 
 // NewEcGetEmissionPointRequest constructs an http.Request for the EcGetEmissionPoint method
-func NewEcGetEmissionPointRequest(server string, id ID) (*http.Request, error) {
+func NewEcGetEmissionPointRequest(server string, id string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -51246,7 +51758,7 @@ func NewEcListEstablishmentsRequest(server string, params *EcListEstablishmentsP
 }
 
 // NewEcGetEstablishmentRequest constructs an http.Request for the EcGetEstablishment method
-func NewEcGetEstablishmentRequest(server string, id ID) (*http.Request, error) {
+func NewEcGetEstablishmentRequest(server string, id string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -51461,7 +51973,7 @@ func NewEcCreateImportRequestWithBody(server string, params *EcCreateImportParam
 }
 
 // NewEcGetImportRequest constructs an http.Request for the EcGetImport method
-func NewEcGetImportRequest(server string, id ID) (*http.Request, error) {
+func NewEcGetImportRequest(server string, id string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -51495,7 +52007,7 @@ func NewEcGetImportRequest(server string, id ID) (*http.Request, error) {
 }
 
 // NewEcCancelImportRequest constructs an http.Request for the EcCancelImport method
-func NewEcCancelImportRequest(server string, id ID, params *EcCancelImportParams) (*http.Request, error) {
+func NewEcCancelImportRequest(server string, id string, params *EcCancelImportParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -51544,7 +52056,7 @@ func NewEcCancelImportRequest(server string, id ID, params *EcCancelImportParams
 }
 
 // NewEcListImportItemsRequest constructs an http.Request for the EcListImportItems method
-func NewEcListImportItemsRequest(server string, id ID, params *EcListImportItemsParams) (*http.Request, error) {
+func NewEcListImportItemsRequest(server string, id string, params *EcListImportItemsParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -51835,7 +52347,7 @@ func NewEcPreviewInvoiceRequestWithBody(server string, params *EcPreviewInvoiceP
 }
 
 // NewEcResubmitInvoiceRequest calls the generic EcResubmitInvoice builder with application/json body
-func NewEcResubmitInvoiceRequest(server string, id ID, params *EcResubmitInvoiceParams, body EcResubmitInvoiceJSONRequestBody) (*http.Request, error) {
+func NewEcResubmitInvoiceRequest(server string, id string, params *EcResubmitInvoiceParams, body EcResubmitInvoiceJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -51846,7 +52358,7 @@ func NewEcResubmitInvoiceRequest(server string, id ID, params *EcResubmitInvoice
 }
 
 // NewEcResubmitInvoiceRequestWithBody constructs an http.Request for the EcResubmitInvoice method, with any body, and a specified content type
-func NewEcResubmitInvoiceRequestWithBody(server string, id ID, params *EcResubmitInvoiceParams, contentType string, body io.Reader) (*http.Request, error) {
+func NewEcResubmitInvoiceRequestWithBody(server string, id string, params *EcResubmitInvoiceParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -51949,6 +52461,18 @@ func NewEcListProductsRequest(server string, params *EcListProductsParams) (*htt
 		if params.Q != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "q", *params.Q, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Code != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "code", *params.Code, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -52112,7 +52636,7 @@ func NewEcCreateProductRequestWithBody(server string, params *EcCreateProductPar
 }
 
 // NewEcGetProductRequest constructs an http.Request for the EcGetProduct method
-func NewEcGetProductRequest(server string, id ID) (*http.Request, error) {
+func NewEcGetProductRequest(server string, id string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -52146,7 +52670,7 @@ func NewEcGetProductRequest(server string, id ID) (*http.Request, error) {
 }
 
 // NewEcUpdateProductRequest calls the generic EcUpdateProduct builder with application/json body
-func NewEcUpdateProductRequest(server string, id ID, body EcUpdateProductJSONRequestBody) (*http.Request, error) {
+func NewEcUpdateProductRequest(server string, id string, body EcUpdateProductJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -52157,7 +52681,7 @@ func NewEcUpdateProductRequest(server string, id ID, body EcUpdateProductJSONReq
 }
 
 // NewEcUpdateProductRequestWithBody constructs an http.Request for the EcUpdateProduct method, with any body, and a specified content type
-func NewEcUpdateProductRequestWithBody(server string, id ID, contentType string, body io.Reader) (*http.Request, error) {
+func NewEcUpdateProductRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -52339,7 +52863,7 @@ func NewEcPreviewPurchaseSettlementRequestWithBody(server string, params *EcPrev
 }
 
 // NewEcResubmitPurchaseSettlementRequest calls the generic EcResubmitPurchaseSettlement builder with application/json body
-func NewEcResubmitPurchaseSettlementRequest(server string, id ID, params *EcResubmitPurchaseSettlementParams, body EcResubmitPurchaseSettlementJSONRequestBody) (*http.Request, error) {
+func NewEcResubmitPurchaseSettlementRequest(server string, id string, params *EcResubmitPurchaseSettlementParams, body EcResubmitPurchaseSettlementJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -52350,7 +52874,7 @@ func NewEcResubmitPurchaseSettlementRequest(server string, id ID, params *EcResu
 }
 
 // NewEcResubmitPurchaseSettlementRequestWithBody constructs an http.Request for the EcResubmitPurchaseSettlement method, with any body, and a specified content type
-func NewEcResubmitPurchaseSettlementRequestWithBody(server string, id ID, params *EcResubmitPurchaseSettlementParams, contentType string, body io.Reader) (*http.Request, error) {
+func NewEcResubmitPurchaseSettlementRequestWithBody(server string, id string, params *EcResubmitPurchaseSettlementParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -52616,7 +53140,7 @@ func NewEcCreateQuoteRequestWithBody(server string, params *EcCreateQuoteParams,
 }
 
 // NewEcDeleteQuoteRequest constructs an http.Request for the EcDeleteQuote method
-func NewEcDeleteQuoteRequest(server string, id ID) (*http.Request, error) {
+func NewEcDeleteQuoteRequest(server string, id string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -52650,7 +53174,7 @@ func NewEcDeleteQuoteRequest(server string, id ID) (*http.Request, error) {
 }
 
 // NewEcGetQuoteRequest constructs an http.Request for the EcGetQuote method
-func NewEcGetQuoteRequest(server string, id ID) (*http.Request, error) {
+func NewEcGetQuoteRequest(server string, id string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -52684,7 +53208,7 @@ func NewEcGetQuoteRequest(server string, id ID) (*http.Request, error) {
 }
 
 // NewEcUpdateQuoteRequest calls the generic EcUpdateQuote builder with application/json body
-func NewEcUpdateQuoteRequest(server string, id ID, body EcUpdateQuoteJSONRequestBody) (*http.Request, error) {
+func NewEcUpdateQuoteRequest(server string, id string, body EcUpdateQuoteJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -52695,7 +53219,7 @@ func NewEcUpdateQuoteRequest(server string, id ID, body EcUpdateQuoteJSONRequest
 }
 
 // NewEcUpdateQuoteRequestWithBody constructs an http.Request for the EcUpdateQuote method, with any body, and a specified content type
-func NewEcUpdateQuoteRequestWithBody(server string, id ID, contentType string, body io.Reader) (*http.Request, error) {
+func NewEcUpdateQuoteRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -52731,7 +53255,7 @@ func NewEcUpdateQuoteRequestWithBody(server string, id ID, contentType string, b
 }
 
 // NewEcAcceptQuoteRequest constructs an http.Request for the EcAcceptQuote method
-func NewEcAcceptQuoteRequest(server string, id ID, params *EcAcceptQuoteParams) (*http.Request, error) {
+func NewEcAcceptQuoteRequest(server string, id string, params *EcAcceptQuoteParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -52780,7 +53304,7 @@ func NewEcAcceptQuoteRequest(server string, id ID, params *EcAcceptQuoteParams) 
 }
 
 // NewEcConvertQuoteRequest calls the generic EcConvertQuote builder with application/json body
-func NewEcConvertQuoteRequest(server string, id ID, params *EcConvertQuoteParams, body EcConvertQuoteJSONRequestBody) (*http.Request, error) {
+func NewEcConvertQuoteRequest(server string, id string, params *EcConvertQuoteParams, body EcConvertQuoteJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -52791,7 +53315,7 @@ func NewEcConvertQuoteRequest(server string, id ID, params *EcConvertQuoteParams
 }
 
 // NewEcConvertQuoteRequestWithBody constructs an http.Request for the EcConvertQuote method, with any body, and a specified content type
-func NewEcConvertQuoteRequestWithBody(server string, id ID, params *EcConvertQuoteParams, contentType string, body io.Reader) (*http.Request, error) {
+func NewEcConvertQuoteRequestWithBody(server string, id string, params *EcConvertQuoteParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -52851,7 +53375,7 @@ func NewEcConvertQuoteRequestWithBody(server string, id ID, params *EcConvertQuo
 }
 
 // NewEcDownloadQuotePDFRequest constructs an http.Request for the EcDownloadQuotePDF method
-func NewEcDownloadQuotePDFRequest(server string, id ID) (*http.Request, error) {
+func NewEcDownloadQuotePDFRequest(server string, id string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -52885,7 +53409,7 @@ func NewEcDownloadQuotePDFRequest(server string, id ID) (*http.Request, error) {
 }
 
 // NewEcSendQuoteRequest calls the generic EcSendQuote builder with application/json body
-func NewEcSendQuoteRequest(server string, id ID, params *EcSendQuoteParams, body EcSendQuoteJSONRequestBody) (*http.Request, error) {
+func NewEcSendQuoteRequest(server string, id string, params *EcSendQuoteParams, body EcSendQuoteJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -52896,7 +53420,7 @@ func NewEcSendQuoteRequest(server string, id ID, params *EcSendQuoteParams, body
 }
 
 // NewEcSendQuoteRequestWithBody constructs an http.Request for the EcSendQuote method, with any body, and a specified content type
-func NewEcSendQuoteRequestWithBody(server string, id ID, params *EcSendQuoteParams, contentType string, body io.Reader) (*http.Request, error) {
+func NewEcSendQuoteRequestWithBody(server string, id string, params *EcSendQuoteParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -53169,7 +53693,7 @@ func NewEcListReceivedDocumentsRequest(server string, params *EcListReceivedDocu
 }
 
 // NewEcGetReceivedDocumentRequest constructs an http.Request for the EcGetReceivedDocument method
-func NewEcGetReceivedDocumentRequest(server string, id ID) (*http.Request, error) {
+func NewEcGetReceivedDocumentRequest(server string, id string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -53203,7 +53727,7 @@ func NewEcGetReceivedDocumentRequest(server string, id ID) (*http.Request, error
 }
 
 // NewEcUpdateReceivedDocumentRequest calls the generic EcUpdateReceivedDocument builder with application/json body
-func NewEcUpdateReceivedDocumentRequest(server string, id ID, body EcUpdateReceivedDocumentJSONRequestBody) (*http.Request, error) {
+func NewEcUpdateReceivedDocumentRequest(server string, id string, body EcUpdateReceivedDocumentJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -53214,7 +53738,7 @@ func NewEcUpdateReceivedDocumentRequest(server string, id ID, body EcUpdateRecei
 }
 
 // NewEcUpdateReceivedDocumentRequestWithBody constructs an http.Request for the EcUpdateReceivedDocument method, with any body, and a specified content type
-func NewEcUpdateReceivedDocumentRequestWithBody(server string, id ID, contentType string, body io.Reader) (*http.Request, error) {
+func NewEcUpdateReceivedDocumentRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -53250,7 +53774,7 @@ func NewEcUpdateReceivedDocumentRequestWithBody(server string, id ID, contentTyp
 }
 
 // NewEcDownloadReceivedDocumentPDFRequest constructs an http.Request for the EcDownloadReceivedDocumentPDF method
-func NewEcDownloadReceivedDocumentPDFRequest(server string, id ID) (*http.Request, error) {
+func NewEcDownloadReceivedDocumentPDFRequest(server string, id string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -53284,7 +53808,7 @@ func NewEcDownloadReceivedDocumentPDFRequest(server string, id ID) (*http.Reques
 }
 
 // NewEcDownloadReceivedDocumentXMLRequest constructs an http.Request for the EcDownloadReceivedDocumentXML method
-func NewEcDownloadReceivedDocumentXMLRequest(server string, id ID) (*http.Request, error) {
+func NewEcDownloadReceivedDocumentXMLRequest(server string, id string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -53547,7 +54071,7 @@ func NewEcCreateSeriesRequestWithBody(server string, params *EcCreateSeriesParam
 }
 
 // NewEcGetSeriesRequest constructs an http.Request for the EcGetSeries method
-func NewEcGetSeriesRequest(server string, id ID) (*http.Request, error) {
+func NewEcGetSeriesRequest(server string, id string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -53581,7 +54105,7 @@ func NewEcGetSeriesRequest(server string, id ID) (*http.Request, error) {
 }
 
 // NewEcUpdateSeriesRequest calls the generic EcUpdateSeries builder with application/json body
-func NewEcUpdateSeriesRequest(server string, id ID, body EcUpdateSeriesJSONRequestBody) (*http.Request, error) {
+func NewEcUpdateSeriesRequest(server string, id string, body EcUpdateSeriesJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -53592,7 +54116,7 @@ func NewEcUpdateSeriesRequest(server string, id ID, body EcUpdateSeriesJSONReque
 }
 
 // NewEcUpdateSeriesRequestWithBody constructs an http.Request for the EcUpdateSeries method, with any body, and a specified content type
-func NewEcUpdateSeriesRequestWithBody(server string, id ID, contentType string, body io.Reader) (*http.Request, error) {
+func NewEcUpdateSeriesRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -53628,7 +54152,7 @@ func NewEcUpdateSeriesRequestWithBody(server string, id ID, contentType string, 
 }
 
 // NewEcListSeriesGapsRequest constructs an http.Request for the EcListSeriesGaps method
-func NewEcListSeriesGapsRequest(server string, id ID, params *EcListSeriesGapsParams) (*http.Request, error) {
+func NewEcListSeriesGapsRequest(server string, id string, params *EcListSeriesGapsParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -53979,7 +54503,7 @@ func NewEcCreateSRISyncRequestWithBody(server string, params *EcCreateSRISyncPar
 }
 
 // NewEcGetSRISyncRunRequest constructs an http.Request for the EcGetSRISyncRun method
-func NewEcGetSRISyncRunRequest(server string, id ID) (*http.Request, error) {
+func NewEcGetSRISyncRunRequest(server string, id string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -54693,7 +55217,7 @@ func NewEcPreviewWithholdingRequestWithBody(server string, params *EcPreviewWith
 }
 
 // NewEcResubmitWithholdingRequest calls the generic EcResubmitWithholding builder with application/json body
-func NewEcResubmitWithholdingRequest(server string, id ID, params *EcResubmitWithholdingParams, body EcResubmitWithholdingJSONRequestBody) (*http.Request, error) {
+func NewEcResubmitWithholdingRequest(server string, id string, params *EcResubmitWithholdingParams, body EcResubmitWithholdingJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -54704,7 +55228,7 @@ func NewEcResubmitWithholdingRequest(server string, id ID, params *EcResubmitWit
 }
 
 // NewEcResubmitWithholdingRequestWithBody constructs an http.Request for the EcResubmitWithholding method, with any body, and a specified content type
-func NewEcResubmitWithholdingRequestWithBody(server string, id ID, params *EcResubmitWithholdingParams, contentType string, body io.Reader) (*http.Request, error) {
+func NewEcResubmitWithholdingRequestWithBody(server string, id string, params *EcResubmitWithholdingParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -54834,7 +55358,7 @@ func NewStreamEventsRequest(server string, params *StreamEventsParams) (*http.Re
 }
 
 // NewGetEventRequest constructs an http.Request for the GetEvent method
-func NewGetEventRequest(server string, id ID) (*http.Request, error) {
+func NewGetEventRequest(server string, id string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -54890,6 +55414,106 @@ func NewGetMeRequest(server string) (*http.Request, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewCreateSandboxRequest calls the generic CreateSandbox builder with application/json body
+func NewCreateSandboxRequest(server string, params *CreateSandboxParams, body CreateSandboxJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateSandboxRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewCreateSandboxRequestWithBody constructs an http.Request for the CreateSandbox method, with any body, and a specified content type
+func NewCreateSandboxRequestWithBody(server string, params *CreateSandboxParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/sandboxes"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		var headerParam0 string
+
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		if err != nil {
+			return nil, err
+		}
+
+		req.Header.Set("Idempotency-Key", headerParam0)
+
+	}
+
+	return req, nil
+}
+
+// NewClaimSandboxRequest calls the generic ClaimSandbox builder with application/json body
+func NewClaimSandboxRequest(server string, id string, body ClaimSandboxJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewClaimSandboxRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewClaimSandboxRequestWithBody constructs an http.Request for the ClaimSandbox method, with any body, and a specified content type
+func NewClaimSandboxRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/sandboxes/" + pathParam0 + "/claim"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -55091,7 +55715,7 @@ func NewCreateWebhookEndpointRequestWithBody(server string, params *CreateWebhoo
 }
 
 // NewDeleteWebhookEndpointRequest constructs an http.Request for the DeleteWebhookEndpoint method
-func NewDeleteWebhookEndpointRequest(server string, id ID) (*http.Request, error) {
+func NewDeleteWebhookEndpointRequest(server string, id string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -55125,7 +55749,7 @@ func NewDeleteWebhookEndpointRequest(server string, id ID) (*http.Request, error
 }
 
 // NewGetWebhookEndpointRequest constructs an http.Request for the GetWebhookEndpoint method
-func NewGetWebhookEndpointRequest(server string, id ID) (*http.Request, error) {
+func NewGetWebhookEndpointRequest(server string, id string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -55159,7 +55783,7 @@ func NewGetWebhookEndpointRequest(server string, id ID) (*http.Request, error) {
 }
 
 // NewUpdateWebhookEndpointRequest calls the generic UpdateWebhookEndpoint builder with application/json body
-func NewUpdateWebhookEndpointRequest(server string, id ID, body UpdateWebhookEndpointJSONRequestBody) (*http.Request, error) {
+func NewUpdateWebhookEndpointRequest(server string, id string, body UpdateWebhookEndpointJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -55170,7 +55794,7 @@ func NewUpdateWebhookEndpointRequest(server string, id ID, body UpdateWebhookEnd
 }
 
 // NewUpdateWebhookEndpointRequestWithBody constructs an http.Request for the UpdateWebhookEndpoint method, with any body, and a specified content type
-func NewUpdateWebhookEndpointRequestWithBody(server string, id ID, contentType string, body io.Reader) (*http.Request, error) {
+func NewUpdateWebhookEndpointRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -55206,7 +55830,7 @@ func NewUpdateWebhookEndpointRequestWithBody(server string, id ID, contentType s
 }
 
 // NewListWebhookDeliveriesRequest constructs an http.Request for the ListWebhookDeliveries method
-func NewListWebhookDeliveriesRequest(server string, id ID, params *ListWebhookDeliveriesParams) (*http.Request, error) {
+func NewListWebhookDeliveriesRequest(server string, id string, params *ListWebhookDeliveriesParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -55363,7 +55987,7 @@ func NewListWebhookDeliveriesRequest(server string, id ID, params *ListWebhookDe
 }
 
 // NewGetWebhookDeliveryRequest constructs an http.Request for the GetWebhookDelivery method
-func NewGetWebhookDeliveryRequest(server string, id ID, deliveryID DeliveryID) (*http.Request, error) {
+func NewGetWebhookDeliveryRequest(server string, id string, deliveryID DeliveryID) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -55404,7 +56028,7 @@ func NewGetWebhookDeliveryRequest(server string, id ID, deliveryID DeliveryID) (
 }
 
 // NewResendWebhookDeliveryRequest constructs an http.Request for the ResendWebhookDelivery method
-func NewResendWebhookDeliveryRequest(server string, id ID, deliveryID DeliveryID, params *ResendWebhookDeliveryParams) (*http.Request, error) {
+func NewResendWebhookDeliveryRequest(server string, id string, deliveryID DeliveryID, params *ResendWebhookDeliveryParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -55460,7 +56084,7 @@ func NewResendWebhookDeliveryRequest(server string, id ID, deliveryID DeliveryID
 }
 
 // NewReplayWebhookEndpointRequest calls the generic ReplayWebhookEndpoint builder with application/json body
-func NewReplayWebhookEndpointRequest(server string, id ID, params *ReplayWebhookEndpointParams, body ReplayWebhookEndpointJSONRequestBody) (*http.Request, error) {
+func NewReplayWebhookEndpointRequest(server string, id string, params *ReplayWebhookEndpointParams, body ReplayWebhookEndpointJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -55471,7 +56095,7 @@ func NewReplayWebhookEndpointRequest(server string, id ID, params *ReplayWebhook
 }
 
 // NewReplayWebhookEndpointRequestWithBody constructs an http.Request for the ReplayWebhookEndpoint method, with any body, and a specified content type
-func NewReplayWebhookEndpointRequestWithBody(server string, id ID, params *ReplayWebhookEndpointParams, contentType string, body io.Reader) (*http.Request, error) {
+func NewReplayWebhookEndpointRequestWithBody(server string, id string, params *ReplayWebhookEndpointParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -55522,7 +56146,7 @@ func NewReplayWebhookEndpointRequestWithBody(server string, id ID, params *Repla
 }
 
 // NewRotateWebhookSecretRequest calls the generic RotateWebhookSecret builder with application/json body
-func NewRotateWebhookSecretRequest(server string, id ID, params *RotateWebhookSecretParams, body RotateWebhookSecretJSONRequestBody) (*http.Request, error) {
+func NewRotateWebhookSecretRequest(server string, id string, params *RotateWebhookSecretParams, body RotateWebhookSecretJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -55533,7 +56157,7 @@ func NewRotateWebhookSecretRequest(server string, id ID, params *RotateWebhookSe
 }
 
 // NewRotateWebhookSecretRequestWithBody constructs an http.Request for the RotateWebhookSecret method, with any body, and a specified content type
-func NewRotateWebhookSecretRequestWithBody(server string, id ID, params *RotateWebhookSecretParams, contentType string, body io.Reader) (*http.Request, error) {
+func NewRotateWebhookSecretRequestWithBody(server string, id string, params *RotateWebhookSecretParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -55634,7 +56258,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/ec/ats/{period} (the `EcGetAts` operationId).
-	EcGetAtsWithResponse(ctx context.Context, period Period, reqEditors ...RequestEditorFn) (*EcGetAtsResponse, error)
+	EcGetAtsWithResponse(ctx context.Context, period Period, params *EcGetAtsParams, reqEditors ...RequestEditorFn) (*EcGetAtsResponse, error)
 
 	// EcDownloadAtsWithResponse Download an ATS
 	//
@@ -55643,7 +56267,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/ec/ats/{period}/file (the `EcDownloadAts` operationId).
-	EcDownloadAtsWithResponse(ctx context.Context, period Period, reqEditors ...RequestEditorFn) (*EcDownloadAtsResponse, error)
+	EcDownloadAtsWithResponse(ctx context.Context, period Period, params *EcDownloadAtsParams, reqEditors ...RequestEditorFn) (*EcDownloadAtsResponse, error)
 
 	// EcListCatalogEntriesWithResponse List an SRI table
 	//
@@ -55697,7 +56321,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/ec/contacts/{id} (the `EcGetContact` operationId).
-	EcGetContactWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetContactResponse, error)
+	EcGetContactWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcGetContactResponse, error)
 
 	// EcUpdateContactWithBodyWithResponse Change or archive a contact
 	//
@@ -55706,7 +56330,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /v1/ec/contacts/{id} (the `EcUpdateContact` operationId).
-	EcUpdateContactWithBodyWithResponse(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcUpdateContactResponse, error)
+	EcUpdateContactWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcUpdateContactResponse, error)
 
 	// EcUpdateContactWithResponse Change or archive a contact
 	//
@@ -55715,7 +56339,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /v1/ec/contacts/{id} (the `EcUpdateContact` operationId).
-	EcUpdateContactWithResponse(ctx context.Context, id ID, body EcUpdateContactJSONRequestBody, reqEditors ...RequestEditorFn) (*EcUpdateContactResponse, error)
+	EcUpdateContactWithResponse(ctx context.Context, id string, body EcUpdateContactJSONRequestBody, reqEditors ...RequestEditorFn) (*EcUpdateContactResponse, error)
 
 	// EcCreateCreditNoteWithBodyWithResponse Issue credit note
 	//
@@ -55764,7 +56388,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ec/credit-notes/{id}/resubmit (the `EcResubmitCreditNote` operationId).
-	EcResubmitCreditNoteWithBodyWithResponse(ctx context.Context, id ID, params *EcResubmitCreditNoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcResubmitCreditNoteResponse, error)
+	EcResubmitCreditNoteWithBodyWithResponse(ctx context.Context, id string, params *EcResubmitCreditNoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcResubmitCreditNoteResponse, error)
 
 	// EcResubmitCreditNoteWithResponse Correct and resubmit credit note
 	//
@@ -55773,7 +56397,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ec/credit-notes/{id}/resubmit (the `EcResubmitCreditNote` operationId).
-	EcResubmitCreditNoteWithResponse(ctx context.Context, id ID, params *EcResubmitCreditNoteParams, body EcResubmitCreditNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*EcResubmitCreditNoteResponse, error)
+	EcResubmitCreditNoteWithResponse(ctx context.Context, id string, params *EcResubmitCreditNoteParams, body EcResubmitCreditNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*EcResubmitCreditNoteResponse, error)
 
 	// EcCreateDebitNoteWithBodyWithResponse Issue debit note
 	//
@@ -55822,7 +56446,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ec/debit-notes/{id}/resubmit (the `EcResubmitDebitNote` operationId).
-	EcResubmitDebitNoteWithBodyWithResponse(ctx context.Context, id ID, params *EcResubmitDebitNoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcResubmitDebitNoteResponse, error)
+	EcResubmitDebitNoteWithBodyWithResponse(ctx context.Context, id string, params *EcResubmitDebitNoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcResubmitDebitNoteResponse, error)
 
 	// EcResubmitDebitNoteWithResponse Correct and resubmit debit note
 	//
@@ -55831,7 +56455,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ec/debit-notes/{id}/resubmit (the `EcResubmitDebitNote` operationId).
-	EcResubmitDebitNoteWithResponse(ctx context.Context, id ID, params *EcResubmitDebitNoteParams, body EcResubmitDebitNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*EcResubmitDebitNoteResponse, error)
+	EcResubmitDebitNoteWithResponse(ctx context.Context, id string, params *EcResubmitDebitNoteParams, body EcResubmitDebitNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*EcResubmitDebitNoteResponse, error)
 
 	// EcCreateDeliveryNoteWithBodyWithResponse Issue delivery note
 	//
@@ -55880,7 +56504,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ec/delivery-notes/{id}/resubmit (the `EcResubmitDeliveryNote` operationId).
-	EcResubmitDeliveryNoteWithBodyWithResponse(ctx context.Context, id ID, params *EcResubmitDeliveryNoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcResubmitDeliveryNoteResponse, error)
+	EcResubmitDeliveryNoteWithBodyWithResponse(ctx context.Context, id string, params *EcResubmitDeliveryNoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcResubmitDeliveryNoteResponse, error)
 
 	// EcResubmitDeliveryNoteWithResponse Correct and resubmit delivery note
 	//
@@ -55889,7 +56513,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ec/delivery-notes/{id}/resubmit (the `EcResubmitDeliveryNote` operationId).
-	EcResubmitDeliveryNoteWithResponse(ctx context.Context, id ID, params *EcResubmitDeliveryNoteParams, body EcResubmitDeliveryNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*EcResubmitDeliveryNoteResponse, error)
+	EcResubmitDeliveryNoteWithResponse(ctx context.Context, id string, params *EcResubmitDeliveryNoteParams, body EcResubmitDeliveryNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*EcResubmitDeliveryNoteResponse, error)
 
 	// EcListDocumentsWithResponse List documents of every type
 	//
@@ -55907,7 +56531,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/ec/documents/{id} (the `EcGetDocument` operationId).
-	EcGetDocumentWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetDocumentResponse, error)
+	EcGetDocumentWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcGetDocumentResponse, error)
 
 	// EcAnnulDocumentWithBodyWithResponse Record a document's annulment
 	//
@@ -55916,7 +56540,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ec/documents/{id}/annul (the `EcAnnulDocument` operationId).
-	EcAnnulDocumentWithBodyWithResponse(ctx context.Context, id ID, params *EcAnnulDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcAnnulDocumentResponse, error)
+	EcAnnulDocumentWithBodyWithResponse(ctx context.Context, id string, params *EcAnnulDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcAnnulDocumentResponse, error)
 
 	// EcAnnulDocumentWithResponse Record a document's annulment
 	//
@@ -55925,7 +56549,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ec/documents/{id}/annul (the `EcAnnulDocument` operationId).
-	EcAnnulDocumentWithResponse(ctx context.Context, id ID, params *EcAnnulDocumentParams, body EcAnnulDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*EcAnnulDocumentResponse, error)
+	EcAnnulDocumentWithResponse(ctx context.Context, id string, params *EcAnnulDocumentParams, body EcAnnulDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*EcAnnulDocumentResponse, error)
 
 	// EcListAppliedWithholdingsWithResponse List the withholdings applied to an invoice
 	//
@@ -55934,7 +56558,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/ec/documents/{id}/applied-withholdings (the `EcListAppliedWithholdings` operationId).
-	EcListAppliedWithholdingsWithResponse(ctx context.Context, id ID, params *EcListAppliedWithholdingsParams, reqEditors ...RequestEditorFn) (*EcListAppliedWithholdingsResponse, error)
+	EcListAppliedWithholdingsWithResponse(ctx context.Context, id string, params *EcListAppliedWithholdingsParams, reqEditors ...RequestEditorFn) (*EcListAppliedWithholdingsResponse, error)
 
 	// EcApplyWithholdingWithBodyWithResponse Apply a received withholding to an invoice
 	//
@@ -55943,7 +56567,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ec/documents/{id}/applied-withholdings (the `EcApplyWithholding` operationId).
-	EcApplyWithholdingWithBodyWithResponse(ctx context.Context, id ID, params *EcApplyWithholdingParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcApplyWithholdingResponse, error)
+	EcApplyWithholdingWithBodyWithResponse(ctx context.Context, id string, params *EcApplyWithholdingParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcApplyWithholdingResponse, error)
 
 	// EcApplyWithholdingWithResponse Apply a received withholding to an invoice
 	//
@@ -55952,7 +56576,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ec/documents/{id}/applied-withholdings (the `EcApplyWithholding` operationId).
-	EcApplyWithholdingWithResponse(ctx context.Context, id ID, params *EcApplyWithholdingParams, body EcApplyWithholdingJSONRequestBody, reqEditors ...RequestEditorFn) (*EcApplyWithholdingResponse, error)
+	EcApplyWithholdingWithResponse(ctx context.Context, id string, params *EcApplyWithholdingParams, body EcApplyWithholdingJSONRequestBody, reqEditors ...RequestEditorFn) (*EcApplyWithholdingResponse, error)
 
 	// EcRemoveAppliedWithholdingWithResponse Remove a withholding from an invoice
 	//
@@ -55961,7 +56585,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /v1/ec/documents/{id}/applied-withholdings/{received_document_id} (the `EcRemoveAppliedWithholding` operationId).
-	EcRemoveAppliedWithholdingWithResponse(ctx context.Context, id ID, receivedDocumentID string, reqEditors ...RequestEditorFn) (*EcRemoveAppliedWithholdingResponse, error)
+	EcRemoveAppliedWithholdingWithResponse(ctx context.Context, id string, receivedDocumentID string, reqEditors ...RequestEditorFn) (*EcRemoveAppliedWithholdingResponse, error)
 
 	// EcListDocumentCollectionsWithResponse List an invoice's collections
 	//
@@ -55970,7 +56594,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/ec/documents/{id}/collections (the `EcListDocumentCollections` operationId).
-	EcListDocumentCollectionsWithResponse(ctx context.Context, id ID, params *EcListDocumentCollectionsParams, reqEditors ...RequestEditorFn) (*EcListDocumentCollectionsResponse, error)
+	EcListDocumentCollectionsWithResponse(ctx context.Context, id string, params *EcListDocumentCollectionsParams, reqEditors ...RequestEditorFn) (*EcListDocumentCollectionsResponse, error)
 
 	// EcRecordCollectionWithBodyWithResponse Record a collection
 	//
@@ -55979,7 +56603,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ec/documents/{id}/collections (the `EcRecordCollection` operationId).
-	EcRecordCollectionWithBodyWithResponse(ctx context.Context, id ID, params *EcRecordCollectionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcRecordCollectionResponse, error)
+	EcRecordCollectionWithBodyWithResponse(ctx context.Context, id string, params *EcRecordCollectionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcRecordCollectionResponse, error)
 
 	// EcRecordCollectionWithResponse Record a collection
 	//
@@ -55988,7 +56612,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ec/documents/{id}/collections (the `EcRecordCollection` operationId).
-	EcRecordCollectionWithResponse(ctx context.Context, id ID, params *EcRecordCollectionParams, body EcRecordCollectionJSONRequestBody, reqEditors ...RequestEditorFn) (*EcRecordCollectionResponse, error)
+	EcRecordCollectionWithResponse(ctx context.Context, id string, params *EcRecordCollectionParams, body EcRecordCollectionJSONRequestBody, reqEditors ...RequestEditorFn) (*EcRecordCollectionResponse, error)
 
 	// EcVoidCollectionWithBodyWithResponse Void a collection
 	//
@@ -55997,7 +56621,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ec/documents/{id}/collections/{collection_id}/void (the `EcVoidCollection` operationId).
-	EcVoidCollectionWithBodyWithResponse(ctx context.Context, id ID, collectionID string, params *EcVoidCollectionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcVoidCollectionResponse, error)
+	EcVoidCollectionWithBodyWithResponse(ctx context.Context, id string, collectionID string, params *EcVoidCollectionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcVoidCollectionResponse, error)
 
 	// EcVoidCollectionWithResponse Void a collection
 	//
@@ -56006,7 +56630,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ec/documents/{id}/collections/{collection_id}/void (the `EcVoidCollection` operationId).
-	EcVoidCollectionWithResponse(ctx context.Context, id ID, collectionID string, params *EcVoidCollectionParams, body EcVoidCollectionJSONRequestBody, reqEditors ...RequestEditorFn) (*EcVoidCollectionResponse, error)
+	EcVoidCollectionWithResponse(ctx context.Context, id string, collectionID string, params *EcVoidCollectionParams, body EcVoidCollectionJSONRequestBody, reqEditors ...RequestEditorFn) (*EcVoidCollectionResponse, error)
 
 	// EcEmailDocumentWithBodyWithResponse Email a document
 	//
@@ -56015,7 +56639,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ec/documents/{id}/email (the `EcEmailDocument` operationId).
-	EcEmailDocumentWithBodyWithResponse(ctx context.Context, id ID, params *EcEmailDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcEmailDocumentResponse, error)
+	EcEmailDocumentWithBodyWithResponse(ctx context.Context, id string, params *EcEmailDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcEmailDocumentResponse, error)
 
 	// EcEmailDocumentWithResponse Email a document
 	//
@@ -56024,7 +56648,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ec/documents/{id}/email (the `EcEmailDocument` operationId).
-	EcEmailDocumentWithResponse(ctx context.Context, id ID, params *EcEmailDocumentParams, body EcEmailDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*EcEmailDocumentResponse, error)
+	EcEmailDocumentWithResponse(ctx context.Context, id string, params *EcEmailDocumentParams, body EcEmailDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*EcEmailDocumentResponse, error)
 
 	// EcDownloadDocumentPDFWithResponse Download the PDF
 	//
@@ -56033,7 +56657,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/ec/documents/{id}/pdf (the `EcDownloadDocumentPDF` operationId).
-	EcDownloadDocumentPDFWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcDownloadDocumentPDFResponse, error)
+	EcDownloadDocumentPDFWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcDownloadDocumentPDFResponse, error)
 
 	// EcRefreshDocumentStatusWithResponse Check a document's status now
 	//
@@ -56042,7 +56666,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ec/documents/{id}/refresh-status (the `EcRefreshDocumentStatus` operationId).
-	EcRefreshDocumentStatusWithResponse(ctx context.Context, id ID, params *EcRefreshDocumentStatusParams, reqEditors ...RequestEditorFn) (*EcRefreshDocumentStatusResponse, error)
+	EcRefreshDocumentStatusWithResponse(ctx context.Context, id string, params *EcRefreshDocumentStatusParams, reqEditors ...RequestEditorFn) (*EcRefreshDocumentStatusResponse, error)
 
 	// EcRenumberDocumentWithResponse Renumber a document
 	//
@@ -56051,7 +56675,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ec/documents/{id}/renumber (the `EcRenumberDocument` operationId).
-	EcRenumberDocumentWithResponse(ctx context.Context, id ID, params *EcRenumberDocumentParams, reqEditors ...RequestEditorFn) (*EcRenumberDocumentResponse, error)
+	EcRenumberDocumentWithResponse(ctx context.Context, id string, params *EcRenumberDocumentParams, reqEditors ...RequestEditorFn) (*EcRenumberDocumentResponse, error)
 
 	// EcPrintDocumentTicketWithResponse Print a document as a shop receipt
 	//
@@ -56060,7 +56684,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/ec/documents/{id}/ticket (the `EcPrintDocumentTicket` operationId).
-	EcPrintDocumentTicketWithResponse(ctx context.Context, id ID, params *EcPrintDocumentTicketParams, reqEditors ...RequestEditorFn) (*EcPrintDocumentTicketResponse, error)
+	EcPrintDocumentTicketWithResponse(ctx context.Context, id string, params *EcPrintDocumentTicketParams, reqEditors ...RequestEditorFn) (*EcPrintDocumentTicketResponse, error)
 
 	// EcListDocumentTimelineWithResponse List a document's timeline
 	//
@@ -56069,7 +56693,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/ec/documents/{id}/timeline (the `EcListDocumentTimeline` operationId).
-	EcListDocumentTimelineWithResponse(ctx context.Context, id ID, params *EcListDocumentTimelineParams, reqEditors ...RequestEditorFn) (*EcListDocumentTimelineResponse, error)
+	EcListDocumentTimelineWithResponse(ctx context.Context, id string, params *EcListDocumentTimelineParams, reqEditors ...RequestEditorFn) (*EcListDocumentTimelineResponse, error)
 
 	// EcDownloadDocumentXMLWithResponse Download the authorized XML
 	//
@@ -56078,7 +56702,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/ec/documents/{id}/xml (the `EcDownloadDocumentXML` operationId).
-	EcDownloadDocumentXMLWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcDownloadDocumentXMLResponse, error)
+	EcDownloadDocumentXMLWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcDownloadDocumentXMLResponse, error)
 
 	// EcListDraftsWithResponse List the drafts
 	//
@@ -56114,7 +56738,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /v1/ec/drafts/{id} (the `EcDeleteDraft` operationId).
-	EcDeleteDraftWithResponse(ctx context.Context, id ID, params *EcDeleteDraftParams, reqEditors ...RequestEditorFn) (*EcDeleteDraftResponse, error)
+	EcDeleteDraftWithResponse(ctx context.Context, id string, params *EcDeleteDraftParams, reqEditors ...RequestEditorFn) (*EcDeleteDraftResponse, error)
 
 	// EcGetDraftWithResponse Get a draft
 	//
@@ -56123,7 +56747,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/ec/drafts/{id} (the `EcGetDraft` operationId).
-	EcGetDraftWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetDraftResponse, error)
+	EcGetDraftWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcGetDraftResponse, error)
 
 	// EcUpdateDraftWithBodyWithResponse Change a draft
 	//
@@ -56132,7 +56756,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /v1/ec/drafts/{id} (the `EcUpdateDraft` operationId).
-	EcUpdateDraftWithBodyWithResponse(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcUpdateDraftResponse, error)
+	EcUpdateDraftWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcUpdateDraftResponse, error)
 
 	// EcUpdateDraftWithResponse Change a draft
 	//
@@ -56141,7 +56765,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /v1/ec/drafts/{id} (the `EcUpdateDraft` operationId).
-	EcUpdateDraftWithResponse(ctx context.Context, id ID, body EcUpdateDraftJSONRequestBody, reqEditors ...RequestEditorFn) (*EcUpdateDraftResponse, error)
+	EcUpdateDraftWithResponse(ctx context.Context, id string, body EcUpdateDraftJSONRequestBody, reqEditors ...RequestEditorFn) (*EcUpdateDraftResponse, error)
 
 	// EcIssueDraftWithResponse Issue a draft
 	//
@@ -56150,7 +56774,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ec/drafts/{id}/issue (the `EcIssueDraft` operationId).
-	EcIssueDraftWithResponse(ctx context.Context, id ID, params *EcIssueDraftParams, reqEditors ...RequestEditorFn) (*EcIssueDraftResponse, error)
+	EcIssueDraftWithResponse(ctx context.Context, id string, params *EcIssueDraftParams, reqEditors ...RequestEditorFn) (*EcIssueDraftResponse, error)
 
 	// EcListEmissionPointsWithResponse List the emission points
 	//
@@ -56168,7 +56792,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/ec/emission-points/{id} (the `EcGetEmissionPoint` operationId).
-	EcGetEmissionPointWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetEmissionPointResponse, error)
+	EcGetEmissionPointWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcGetEmissionPointResponse, error)
 
 	// EcListEstablishmentsWithResponse List the establishments
 	//
@@ -56186,7 +56810,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/ec/establishments/{id} (the `EcGetEstablishment` operationId).
-	EcGetEstablishmentWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetEstablishmentResponse, error)
+	EcGetEstablishmentWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcGetEstablishmentResponse, error)
 
 	// EcListImportsWithResponse List imports
 	//
@@ -56222,7 +56846,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/ec/imports/{id} (the `EcGetImport` operationId).
-	EcGetImportWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetImportResponse, error)
+	EcGetImportWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcGetImportResponse, error)
 
 	// EcCancelImportWithResponse Cancel an import
 	//
@@ -56231,7 +56855,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ec/imports/{id}/cancel (the `EcCancelImport` operationId).
-	EcCancelImportWithResponse(ctx context.Context, id ID, params *EcCancelImportParams, reqEditors ...RequestEditorFn) (*EcCancelImportResponse, error)
+	EcCancelImportWithResponse(ctx context.Context, id string, params *EcCancelImportParams, reqEditors ...RequestEditorFn) (*EcCancelImportResponse, error)
 
 	// EcListImportItemsWithResponse List an import's documents
 	//
@@ -56240,7 +56864,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/ec/imports/{id}/items (the `EcListImportItems` operationId).
-	EcListImportItemsWithResponse(ctx context.Context, id ID, params *EcListImportItemsParams, reqEditors ...RequestEditorFn) (*EcListImportItemsResponse, error)
+	EcListImportItemsWithResponse(ctx context.Context, id string, params *EcListImportItemsParams, reqEditors ...RequestEditorFn) (*EcListImportItemsResponse, error)
 
 	// EcCreateInvoiceWithBodyWithResponse Issue invoice
 	//
@@ -56289,7 +56913,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ec/invoices/{id}/resubmit (the `EcResubmitInvoice` operationId).
-	EcResubmitInvoiceWithBodyWithResponse(ctx context.Context, id ID, params *EcResubmitInvoiceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcResubmitInvoiceResponse, error)
+	EcResubmitInvoiceWithBodyWithResponse(ctx context.Context, id string, params *EcResubmitInvoiceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcResubmitInvoiceResponse, error)
 
 	// EcResubmitInvoiceWithResponse Correct and resubmit invoice
 	//
@@ -56298,7 +56922,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ec/invoices/{id}/resubmit (the `EcResubmitInvoice` operationId).
-	EcResubmitInvoiceWithResponse(ctx context.Context, id ID, params *EcResubmitInvoiceParams, body EcResubmitInvoiceJSONRequestBody, reqEditors ...RequestEditorFn) (*EcResubmitInvoiceResponse, error)
+	EcResubmitInvoiceWithResponse(ctx context.Context, id string, params *EcResubmitInvoiceParams, body EcResubmitInvoiceJSONRequestBody, reqEditors ...RequestEditorFn) (*EcResubmitInvoiceResponse, error)
 
 	// EcListProductsWithResponse List the products
 	//
@@ -56334,7 +56958,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/ec/products/{id} (the `EcGetProduct` operationId).
-	EcGetProductWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetProductResponse, error)
+	EcGetProductWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcGetProductResponse, error)
 
 	// EcUpdateProductWithBodyWithResponse Change a product
 	//
@@ -56343,7 +56967,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /v1/ec/products/{id} (the `EcUpdateProduct` operationId).
-	EcUpdateProductWithBodyWithResponse(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcUpdateProductResponse, error)
+	EcUpdateProductWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcUpdateProductResponse, error)
 
 	// EcUpdateProductWithResponse Change a product
 	//
@@ -56352,13 +56976,13 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /v1/ec/products/{id} (the `EcUpdateProduct` operationId).
-	EcUpdateProductWithResponse(ctx context.Context, id ID, body EcUpdateProductJSONRequestBody, reqEditors ...RequestEditorFn) (*EcUpdateProductResponse, error)
+	EcUpdateProductWithResponse(ctx context.Context, id string, body EcUpdateProductJSONRequestBody, reqEditors ...RequestEditorFn) (*EcUpdateProductResponse, error)
 
 	// EcCreatePurchaseSettlementWithBodyWithResponse Issue purchase settlement
 	//
-	// A purchase settlement ("liquidación de compra") is issued by the buyer when a seller cannot invoice, such as a person without a RUC. Send `supplier`, `lines` (IVA only) and `payments`. Record renta and IVA withholdings on a separate withholding receipt.
+	// A purchase settlement ("liquidación de compra") records a purchase from a seller who cannot invoice, including foreign digital services. Send `supplier`, `lines` (IVA only), `payments`, optional `iva_collected_by` (`card_issuer`, `supplier`, `none`; defaults to `card_issuer` for `exterior` card payments) and optional `issue_date` (up to 90 days back). Only `none` needs a 100% IVA withholding.
 	//
-	// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/purchase-settlements/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
+	// Issuing numbers, stores and queues it for signing and SRI submission using `issue_date` or today in Ecuador. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks. Preview first with `POST /v1/ec/purchase-settlements/preview`. Requires `Idempotency-Key`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -56367,9 +56991,9 @@ type ClientWithResponsesInterface interface {
 
 	// EcCreatePurchaseSettlementWithResponse Issue purchase settlement
 	//
-	// A purchase settlement ("liquidación de compra") is issued by the buyer when a seller cannot invoice, such as a person without a RUC. Send `supplier`, `lines` (IVA only) and `payments`. Record renta and IVA withholdings on a separate withholding receipt.
+	// A purchase settlement ("liquidación de compra") records a purchase from a seller who cannot invoice, including foreign digital services. Send `supplier`, `lines` (IVA only), `payments`, optional `iva_collected_by` (`card_issuer`, `supplier`, `none`; defaults to `card_issuer` for `exterior` card payments) and optional `issue_date` (up to 90 days back). Only `none` needs a 100% IVA withholding.
 	//
-	// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/purchase-settlements/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
+	// Issuing numbers, stores and queues it for signing and SRI submission using `issue_date` or today in Ecuador. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks. Preview first with `POST /v1/ec/purchase-settlements/preview`. Requires `Idempotency-Key`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -56378,7 +57002,7 @@ type ClientWithResponsesInterface interface {
 
 	// EcPreviewPurchaseSettlementWithBodyWithResponse Preview purchase settlement
 	//
-	// Checks the body of `POST /v1/ec/purchase-settlements` and computes the document as it would be issued today, without numbering, storing or sending anything. What is wrong with the body is refused with `422`, as issuing would refuse it; what would stop issuing it right now (no plan, certificate or numbering, a business not live yet, the month's quota used up) comes back in `warnings`. Pass its `preview_id` to `POST /v1/ec/purchase-settlements?preview_id=…` to issue exactly this body.
+	// Checks the body of `POST /v1/ec/purchase-settlements` and computes the document as it would be issued (using `issue_date` or today in Ecuador), without numbering, storing or sending anything. What is wrong with the body is refused with `422`, as issuing would refuse it; what would stop issuing it right now (no plan, certificate or numbering, a business not live yet, the month's quota used up) comes back in `warnings`. Pass its `preview_id` to `POST /v1/ec/purchase-settlements?preview_id=…` to issue exactly this body.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -56387,7 +57011,7 @@ type ClientWithResponsesInterface interface {
 
 	// EcPreviewPurchaseSettlementWithResponse Preview purchase settlement
 	//
-	// Checks the body of `POST /v1/ec/purchase-settlements` and computes the document as it would be issued today, without numbering, storing or sending anything. What is wrong with the body is refused with `422`, as issuing would refuse it; what would stop issuing it right now (no plan, certificate or numbering, a business not live yet, the month's quota used up) comes back in `warnings`. Pass its `preview_id` to `POST /v1/ec/purchase-settlements?preview_id=…` to issue exactly this body.
+	// Checks the body of `POST /v1/ec/purchase-settlements` and computes the document as it would be issued (using `issue_date` or today in Ecuador), without numbering, storing or sending anything. What is wrong with the body is refused with `422`, as issuing would refuse it; what would stop issuing it right now (no plan, certificate or numbering, a business not live yet, the month's quota used up) comes back in `warnings`. Pass its `preview_id` to `POST /v1/ec/purchase-settlements?preview_id=…` to issue exactly this body.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -56401,7 +57025,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ec/purchase-settlements/{id}/resubmit (the `EcResubmitPurchaseSettlement` operationId).
-	EcResubmitPurchaseSettlementWithBodyWithResponse(ctx context.Context, id ID, params *EcResubmitPurchaseSettlementParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcResubmitPurchaseSettlementResponse, error)
+	EcResubmitPurchaseSettlementWithBodyWithResponse(ctx context.Context, id string, params *EcResubmitPurchaseSettlementParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcResubmitPurchaseSettlementResponse, error)
 
 	// EcResubmitPurchaseSettlementWithResponse Correct and resubmit purchase settlement
 	//
@@ -56410,7 +57034,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ec/purchase-settlements/{id}/resubmit (the `EcResubmitPurchaseSettlement` operationId).
-	EcResubmitPurchaseSettlementWithResponse(ctx context.Context, id ID, params *EcResubmitPurchaseSettlementParams, body EcResubmitPurchaseSettlementJSONRequestBody, reqEditors ...RequestEditorFn) (*EcResubmitPurchaseSettlementResponse, error)
+	EcResubmitPurchaseSettlementWithResponse(ctx context.Context, id string, params *EcResubmitPurchaseSettlementParams, body EcResubmitPurchaseSettlementJSONRequestBody, reqEditors ...RequestEditorFn) (*EcResubmitPurchaseSettlementResponse, error)
 
 	// EcListQuotesWithResponse List the quotes
 	//
@@ -56446,7 +57070,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /v1/ec/quotes/{id} (the `EcDeleteQuote` operationId).
-	EcDeleteQuoteWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcDeleteQuoteResponse, error)
+	EcDeleteQuoteWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcDeleteQuoteResponse, error)
 
 	// EcGetQuoteWithResponse Get a quote
 	//
@@ -56455,7 +57079,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/ec/quotes/{id} (the `EcGetQuote` operationId).
-	EcGetQuoteWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetQuoteResponse, error)
+	EcGetQuoteWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcGetQuoteResponse, error)
 
 	// EcUpdateQuoteWithBodyWithResponse Change a draft quote
 	//
@@ -56464,7 +57088,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /v1/ec/quotes/{id} (the `EcUpdateQuote` operationId).
-	EcUpdateQuoteWithBodyWithResponse(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcUpdateQuoteResponse, error)
+	EcUpdateQuoteWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcUpdateQuoteResponse, error)
 
 	// EcUpdateQuoteWithResponse Change a draft quote
 	//
@@ -56473,7 +57097,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /v1/ec/quotes/{id} (the `EcUpdateQuote` operationId).
-	EcUpdateQuoteWithResponse(ctx context.Context, id ID, body EcUpdateQuoteJSONRequestBody, reqEditors ...RequestEditorFn) (*EcUpdateQuoteResponse, error)
+	EcUpdateQuoteWithResponse(ctx context.Context, id string, body EcUpdateQuoteJSONRequestBody, reqEditors ...RequestEditorFn) (*EcUpdateQuoteResponse, error)
 
 	// EcAcceptQuoteWithResponse Mark a quote as accepted
 	//
@@ -56482,7 +57106,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ec/quotes/{id}/accept (the `EcAcceptQuote` operationId).
-	EcAcceptQuoteWithResponse(ctx context.Context, id ID, params *EcAcceptQuoteParams, reqEditors ...RequestEditorFn) (*EcAcceptQuoteResponse, error)
+	EcAcceptQuoteWithResponse(ctx context.Context, id string, params *EcAcceptQuoteParams, reqEditors ...RequestEditorFn) (*EcAcceptQuoteResponse, error)
 
 	// EcConvertQuoteWithBodyWithResponse Issue the factura a quote becomes
 	//
@@ -56491,7 +57115,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ec/quotes/{id}/convert (the `EcConvertQuote` operationId).
-	EcConvertQuoteWithBodyWithResponse(ctx context.Context, id ID, params *EcConvertQuoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcConvertQuoteResponse, error)
+	EcConvertQuoteWithBodyWithResponse(ctx context.Context, id string, params *EcConvertQuoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcConvertQuoteResponse, error)
 
 	// EcConvertQuoteWithResponse Issue the factura a quote becomes
 	//
@@ -56500,7 +57124,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ec/quotes/{id}/convert (the `EcConvertQuote` operationId).
-	EcConvertQuoteWithResponse(ctx context.Context, id ID, params *EcConvertQuoteParams, body EcConvertQuoteJSONRequestBody, reqEditors ...RequestEditorFn) (*EcConvertQuoteResponse, error)
+	EcConvertQuoteWithResponse(ctx context.Context, id string, params *EcConvertQuoteParams, body EcConvertQuoteJSONRequestBody, reqEditors ...RequestEditorFn) (*EcConvertQuoteResponse, error)
 
 	// EcDownloadQuotePDFWithResponse Download a quote's PDF
 	//
@@ -56509,7 +57133,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/ec/quotes/{id}/pdf (the `EcDownloadQuotePDF` operationId).
-	EcDownloadQuotePDFWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcDownloadQuotePDFResponse, error)
+	EcDownloadQuotePDFWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcDownloadQuotePDFResponse, error)
 
 	// EcSendQuoteWithBodyWithResponse Email a quote
 	//
@@ -56518,7 +57142,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ec/quotes/{id}/send (the `EcSendQuote` operationId).
-	EcSendQuoteWithBodyWithResponse(ctx context.Context, id ID, params *EcSendQuoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcSendQuoteResponse, error)
+	EcSendQuoteWithBodyWithResponse(ctx context.Context, id string, params *EcSendQuoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcSendQuoteResponse, error)
 
 	// EcSendQuoteWithResponse Email a quote
 	//
@@ -56527,7 +57151,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ec/quotes/{id}/send (the `EcSendQuote` operationId).
-	EcSendQuoteWithResponse(ctx context.Context, id ID, params *EcSendQuoteParams, body EcSendQuoteJSONRequestBody, reqEditors ...RequestEditorFn) (*EcSendQuoteResponse, error)
+	EcSendQuoteWithResponse(ctx context.Context, id string, params *EcSendQuoteParams, body EcSendQuoteJSONRequestBody, reqEditors ...RequestEditorFn) (*EcSendQuoteResponse, error)
 
 	// EcListReceivedDocumentsWithResponse List received documents
 	//
@@ -56545,7 +57169,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/ec/received-documents/{id} (the `EcGetReceivedDocument` operationId).
-	EcGetReceivedDocumentWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetReceivedDocumentResponse, error)
+	EcGetReceivedDocumentWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcGetReceivedDocumentResponse, error)
 
 	// EcUpdateReceivedDocumentWithBodyWithResponse State a received document's sustento or payment
 	//
@@ -56554,7 +57178,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /v1/ec/received-documents/{id} (the `EcUpdateReceivedDocument` operationId).
-	EcUpdateReceivedDocumentWithBodyWithResponse(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcUpdateReceivedDocumentResponse, error)
+	EcUpdateReceivedDocumentWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcUpdateReceivedDocumentResponse, error)
 
 	// EcUpdateReceivedDocumentWithResponse State a received document's sustento or payment
 	//
@@ -56563,7 +57187,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /v1/ec/received-documents/{id} (the `EcUpdateReceivedDocument` operationId).
-	EcUpdateReceivedDocumentWithResponse(ctx context.Context, id ID, body EcUpdateReceivedDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*EcUpdateReceivedDocumentResponse, error)
+	EcUpdateReceivedDocumentWithResponse(ctx context.Context, id string, body EcUpdateReceivedDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*EcUpdateReceivedDocumentResponse, error)
 
 	// EcDownloadReceivedDocumentPDFWithResponse Download a received document's RIDE PDF
 	//
@@ -56572,7 +57196,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/ec/received-documents/{id}/pdf (the `EcDownloadReceivedDocumentPDF` operationId).
-	EcDownloadReceivedDocumentPDFWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcDownloadReceivedDocumentPDFResponse, error)
+	EcDownloadReceivedDocumentPDFWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcDownloadReceivedDocumentPDFResponse, error)
 
 	// EcDownloadReceivedDocumentXMLWithResponse Download a received document's XML
 	//
@@ -56581,7 +57205,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/ec/received-documents/{id}/xml (the `EcDownloadReceivedDocumentXML` operationId).
-	EcDownloadReceivedDocumentXMLWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcDownloadReceivedDocumentXMLResponse, error)
+	EcDownloadReceivedDocumentXMLWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcDownloadReceivedDocumentXMLResponse, error)
 
 	// EcListSeriesWithResponse List the series
 	//
@@ -56617,7 +57241,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/ec/series/{id} (the `EcGetSeries` operationId).
-	EcGetSeriesWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetSeriesResponse, error)
+	EcGetSeriesWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcGetSeriesResponse, error)
 
 	// EcUpdateSeriesWithBodyWithResponse Activate, deactivate or advance a series
 	//
@@ -56626,7 +57250,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /v1/ec/series/{id} (the `EcUpdateSeries` operationId).
-	EcUpdateSeriesWithBodyWithResponse(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcUpdateSeriesResponse, error)
+	EcUpdateSeriesWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcUpdateSeriesResponse, error)
 
 	// EcUpdateSeriesWithResponse Activate, deactivate or advance a series
 	//
@@ -56635,7 +57259,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /v1/ec/series/{id} (the `EcUpdateSeries` operationId).
-	EcUpdateSeriesWithResponse(ctx context.Context, id ID, body EcUpdateSeriesJSONRequestBody, reqEditors ...RequestEditorFn) (*EcUpdateSeriesResponse, error)
+	EcUpdateSeriesWithResponse(ctx context.Context, id string, body EcUpdateSeriesJSONRequestBody, reqEditors ...RequestEditorFn) (*EcUpdateSeriesResponse, error)
 
 	// EcListSeriesGapsWithResponse List a series' gaps
 	//
@@ -56644,7 +57268,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/ec/series/{id}/gaps (the `EcListSeriesGaps` operationId).
-	EcListSeriesGapsWithResponse(ctx context.Context, id ID, params *EcListSeriesGapsParams, reqEditors ...RequestEditorFn) (*EcListSeriesGapsResponse, error)
+	EcListSeriesGapsWithResponse(ctx context.Context, id string, params *EcListSeriesGapsParams, reqEditors ...RequestEditorFn) (*EcListSeriesGapsResponse, error)
 
 	// EcGetSRIInvoiceWithResponse Read an invoice from the SRI
 	//
@@ -56698,7 +57322,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/ec/sri/sync-runs/{id} (the `EcGetSRISyncRun` operationId).
-	EcGetSRISyncRunWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetSRISyncRunResponse, error)
+	EcGetSRISyncRunWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcGetSRISyncRunResponse, error)
 
 	// EcCreateStockAdjustmentWithBodyWithResponse Adjust the stock
 	//
@@ -56846,7 +57470,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ec/withholdings/{id}/resubmit (the `EcResubmitWithholding` operationId).
-	EcResubmitWithholdingWithBodyWithResponse(ctx context.Context, id ID, params *EcResubmitWithholdingParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcResubmitWithholdingResponse, error)
+	EcResubmitWithholdingWithBodyWithResponse(ctx context.Context, id string, params *EcResubmitWithholdingParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcResubmitWithholdingResponse, error)
 
 	// EcResubmitWithholdingWithResponse Correct and resubmit withholding
 	//
@@ -56855,7 +57479,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ec/withholdings/{id}/resubmit (the `EcResubmitWithholding` operationId).
-	EcResubmitWithholdingWithResponse(ctx context.Context, id ID, params *EcResubmitWithholdingParams, body EcResubmitWithholdingJSONRequestBody, reqEditors ...RequestEditorFn) (*EcResubmitWithholdingResponse, error)
+	EcResubmitWithholdingWithResponse(ctx context.Context, id string, params *EcResubmitWithholdingParams, body EcResubmitWithholdingJSONRequestBody, reqEditors ...RequestEditorFn) (*EcResubmitWithholdingResponse, error)
 
 	// StreamEventsWithResponse Stream events
 	//
@@ -56875,7 +57499,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/events/{id} (the `GetEvent` operationId).
-	GetEventWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*GetEventResponse, error)
+	GetEventWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetEventResponse, error)
 
 	// GetMeWithResponse Who is calling
 	//
@@ -56885,6 +57509,42 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /v1/me (the `GetMe` operationId).
 	GetMeWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetMeResponse, error)
+
+	// CreateSandboxWithBodyWithResponse Provision an autonomous Sandbox account
+	//
+	// Creates an isolated Sandbox account, practice business (`1799999990001`), and one-time `fb_sandbox_…` API key without a browser sign-up. Available only on `api-sandbox.fiscalbase.io` (`403 sandbox_only` on Producción). Queues a six-digit code to `email` to claim ownership via `POST /v1/sandboxes/{id}/claim`; unclaimed Sandboxes and keys expire after 7 days. Safe retries with the same `Idempotency-Key` replay the `201` response with `api_key: null`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/sandboxes (the `CreateSandbox` operationId).
+	CreateSandboxWithBodyWithResponse(ctx context.Context, params *CreateSandboxParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSandboxResponse, error)
+
+	// CreateSandboxWithResponse Provision an autonomous Sandbox account
+	//
+	// Creates an isolated Sandbox account, practice business (`1799999990001`), and one-time `fb_sandbox_…` API key without a browser sign-up. Available only on `api-sandbox.fiscalbase.io` (`403 sandbox_only` on Producción). Queues a six-digit code to `email` to claim ownership via `POST /v1/sandboxes/{id}/claim`; unclaimed Sandboxes and keys expire after 7 days. Safe retries with the same `Idempotency-Key` replay the `201` response with `api_key: null`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/sandboxes (the `CreateSandbox` operationId).
+	CreateSandboxWithResponse(ctx context.Context, params *CreateSandboxParams, body CreateSandboxJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSandboxResponse, error)
+
+	// ClaimSandboxWithBodyWithResponse Claim a Sandbox with the emailed code
+	//
+	// Confirms ownership of an agent-provisioned Sandbox using the six-digit code sent to the owner's email. Marks the account as verified, removes the 7-day key expiry, and sends the Sandbox console welcome link. Codes lock after 5 failed attempts; call `POST /v1/sandboxes` again for a fresh code or sign in directly at `sandbox.fiscalbase.io`. Available only on `api-sandbox.fiscalbase.io`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/sandboxes/{id}/claim (the `ClaimSandbox` operationId).
+	ClaimSandboxWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ClaimSandboxResponse, error)
+
+	// ClaimSandboxWithResponse Claim a Sandbox with the emailed code
+	//
+	// Confirms ownership of an agent-provisioned Sandbox using the six-digit code sent to the owner's email. Marks the account as verified, removes the 7-day key expiry, and sends the Sandbox console welcome link. Codes lock after 5 failed attempts; call `POST /v1/sandboxes` again for a fresh code or sign in directly at `sandbox.fiscalbase.io`. Available only on `api-sandbox.fiscalbase.io`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/sandboxes/{id}/claim (the `ClaimSandbox` operationId).
+	ClaimSandboxWithResponse(ctx context.Context, id string, body ClaimSandboxJSONRequestBody, reqEditors ...RequestEditorFn) (*ClaimSandboxResponse, error)
 
 	// GetUsageWithResponse Your business's plan and usage for the month
 	//
@@ -56929,7 +57589,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /v1/webhook-endpoints/{id} (the `DeleteWebhookEndpoint` operationId).
-	DeleteWebhookEndpointWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*DeleteWebhookEndpointResponse, error)
+	DeleteWebhookEndpointWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*DeleteWebhookEndpointResponse, error)
 
 	// GetWebhookEndpointWithResponse Retrieve a webhook endpoint
 	//
@@ -56938,7 +57598,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/webhook-endpoints/{id} (the `GetWebhookEndpoint` operationId).
-	GetWebhookEndpointWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*GetWebhookEndpointResponse, error)
+	GetWebhookEndpointWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetWebhookEndpointResponse, error)
 
 	// UpdateWebhookEndpointWithBodyWithResponse Update a webhook endpoint
 	//
@@ -56947,7 +57607,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /v1/webhook-endpoints/{id} (the `UpdateWebhookEndpoint` operationId).
-	UpdateWebhookEndpointWithBodyWithResponse(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateWebhookEndpointResponse, error)
+	UpdateWebhookEndpointWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateWebhookEndpointResponse, error)
 
 	// UpdateWebhookEndpointWithResponse Update a webhook endpoint
 	//
@@ -56956,7 +57616,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /v1/webhook-endpoints/{id} (the `UpdateWebhookEndpoint` operationId).
-	UpdateWebhookEndpointWithResponse(ctx context.Context, id ID, body UpdateWebhookEndpointJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateWebhookEndpointResponse, error)
+	UpdateWebhookEndpointWithResponse(ctx context.Context, id string, body UpdateWebhookEndpointJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateWebhookEndpointResponse, error)
 
 	// ListWebhookDeliveriesWithResponse List an endpoint's deliveries
 	//
@@ -56965,7 +57625,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/webhook-endpoints/{id}/deliveries (the `ListWebhookDeliveries` operationId).
-	ListWebhookDeliveriesWithResponse(ctx context.Context, id ID, params *ListWebhookDeliveriesParams, reqEditors ...RequestEditorFn) (*ListWebhookDeliveriesResponse, error)
+	ListWebhookDeliveriesWithResponse(ctx context.Context, id string, params *ListWebhookDeliveriesParams, reqEditors ...RequestEditorFn) (*ListWebhookDeliveriesResponse, error)
 
 	// GetWebhookDeliveryWithResponse Retrieve a delivery
 	//
@@ -56974,7 +57634,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/webhook-endpoints/{id}/deliveries/{delivery_id} (the `GetWebhookDelivery` operationId).
-	GetWebhookDeliveryWithResponse(ctx context.Context, id ID, deliveryID DeliveryID, reqEditors ...RequestEditorFn) (*GetWebhookDeliveryResponse, error)
+	GetWebhookDeliveryWithResponse(ctx context.Context, id string, deliveryID DeliveryID, reqEditors ...RequestEditorFn) (*GetWebhookDeliveryResponse, error)
 
 	// ResendWebhookDeliveryWithResponse Send a delivery again
 	//
@@ -56983,7 +57643,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/webhook-endpoints/{id}/deliveries/{delivery_id}/resend (the `ResendWebhookDelivery` operationId).
-	ResendWebhookDeliveryWithResponse(ctx context.Context, id ID, deliveryID DeliveryID, params *ResendWebhookDeliveryParams, reqEditors ...RequestEditorFn) (*ResendWebhookDeliveryResponse, error)
+	ResendWebhookDeliveryWithResponse(ctx context.Context, id string, deliveryID DeliveryID, params *ResendWebhookDeliveryParams, reqEditors ...RequestEditorFn) (*ResendWebhookDeliveryResponse, error)
 
 	// ReplayWebhookEndpointWithBodyWithResponse Replay events to an endpoint
 	//
@@ -56992,7 +57652,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/webhook-endpoints/{id}/replay (the `ReplayWebhookEndpoint` operationId).
-	ReplayWebhookEndpointWithBodyWithResponse(ctx context.Context, id ID, params *ReplayWebhookEndpointParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReplayWebhookEndpointResponse, error)
+	ReplayWebhookEndpointWithBodyWithResponse(ctx context.Context, id string, params *ReplayWebhookEndpointParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReplayWebhookEndpointResponse, error)
 
 	// ReplayWebhookEndpointWithResponse Replay events to an endpoint
 	//
@@ -57001,7 +57661,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/webhook-endpoints/{id}/replay (the `ReplayWebhookEndpoint` operationId).
-	ReplayWebhookEndpointWithResponse(ctx context.Context, id ID, params *ReplayWebhookEndpointParams, body ReplayWebhookEndpointJSONRequestBody, reqEditors ...RequestEditorFn) (*ReplayWebhookEndpointResponse, error)
+	ReplayWebhookEndpointWithResponse(ctx context.Context, id string, params *ReplayWebhookEndpointParams, body ReplayWebhookEndpointJSONRequestBody, reqEditors ...RequestEditorFn) (*ReplayWebhookEndpointResponse, error)
 
 	// RotateWebhookSecretWithBodyWithResponse Rotate the signing secret
 	//
@@ -57010,7 +57670,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/webhook-endpoints/{id}/rotate-secret (the `RotateWebhookSecret` operationId).
-	RotateWebhookSecretWithBodyWithResponse(ctx context.Context, id ID, params *RotateWebhookSecretParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RotateWebhookSecretResponse, error)
+	RotateWebhookSecretWithBodyWithResponse(ctx context.Context, id string, params *RotateWebhookSecretParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RotateWebhookSecretResponse, error)
 
 	// RotateWebhookSecretWithResponse Rotate the signing secret
 	//
@@ -57019,7 +57679,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/webhook-endpoints/{id}/rotate-secret (the `RotateWebhookSecret` operationId).
-	RotateWebhookSecretWithResponse(ctx context.Context, id ID, params *RotateWebhookSecretParams, body RotateWebhookSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*RotateWebhookSecretResponse, error)
+	RotateWebhookSecretWithResponse(ctx context.Context, id string, params *RotateWebhookSecretParams, body RotateWebhookSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*RotateWebhookSecretResponse, error)
 }
 
 // EcGetAtsResponse200Headers the declared response headers of an HTTP 200 response for EcGetAts
@@ -57060,6 +57720,8 @@ type EcGetAtsResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcGetAtsResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -57130,6 +57792,8 @@ type EcDownloadAtsResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcDownloadAtsResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -57202,6 +57866,8 @@ type EcListCatalogEntriesResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcListCatalogEntriesResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -57274,6 +57940,8 @@ type EcListCollectionsResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcListCollectionsResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -57346,6 +58014,8 @@ type EcListContactsResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcListContactsResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -57431,6 +58101,8 @@ type EcCreateContactResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers201 the parsed response headers for an HTTP 201 response
 	Headers201 *EcCreateContactResponse201Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -57513,6 +58185,8 @@ type EcGetContactResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcGetContactResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -57599,6 +58273,8 @@ type EcUpdateContactResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcUpdateContactResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -57694,6 +58370,8 @@ type EcCreateCreditNoteResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers201 the parsed response headers for an HTTP 201 response
 	Headers201 *EcCreateCreditNoteResponse201Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -57782,6 +58460,8 @@ type EcPreviewCreditNoteResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcPreviewCreditNoteResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -57884,6 +58564,8 @@ type EcResubmitCreditNoteResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcResubmitCreditNoteResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -57983,6 +58665,8 @@ type EcCreateDebitNoteResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers201 the parsed response headers for an HTTP 201 response
 	Headers201 *EcCreateDebitNoteResponse201Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -58071,6 +58755,8 @@ type EcPreviewDebitNoteResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcPreviewDebitNoteResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -58173,6 +58859,8 @@ type EcResubmitDebitNoteResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcResubmitDebitNoteResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -58272,6 +58960,8 @@ type EcCreateDeliveryNoteResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers201 the parsed response headers for an HTTP 201 response
 	Headers201 *EcCreateDeliveryNoteResponse201Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -58360,6 +59050,8 @@ type EcPreviewDeliveryNoteResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcPreviewDeliveryNoteResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -58462,6 +59154,8 @@ type EcResubmitDeliveryNoteResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcResubmitDeliveryNoteResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -58540,6 +59234,8 @@ type EcListDocumentsResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcListDocumentsResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -58620,6 +59316,8 @@ type EcGetDocumentResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcGetDocumentResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -58714,6 +59412,8 @@ type EcAnnulDocumentResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcAnnulDocumentResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -58798,6 +59498,8 @@ type EcListAppliedWithholdingsResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcListAppliedWithholdingsResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -58892,6 +59594,8 @@ type EcApplyWithholdingResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers201 the parsed response headers for an HTTP 201 response
 	Headers201 *EcApplyWithholdingResponse201Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -58974,6 +59678,8 @@ type EcRemoveAppliedWithholdingResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers204 the parsed response headers for an HTTP 204 response
 	Headers204 *EcRemoveAppliedWithholdingResponse204Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -59056,6 +59762,8 @@ type EcListDocumentCollectionsResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcListDocumentCollectionsResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -59150,6 +59858,8 @@ type EcRecordCollectionResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers201 the parsed response headers for an HTTP 201 response
 	Headers201 *EcRecordCollectionResponse201Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -59246,6 +59956,8 @@ type EcVoidCollectionResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcVoidCollectionResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -59342,6 +60054,8 @@ type EcEmailDocumentResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers202 the parsed response headers for an HTTP 202 response
 	Headers202 *EcEmailDocumentResponse202Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -59432,6 +60146,8 @@ type EcDownloadDocumentPDFResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcDownloadDocumentPDFResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -59524,6 +60240,8 @@ type EcRefreshDocumentStatusResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *Problem
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcRefreshDocumentStatusResponse200Headers
 	// Headers202 the parsed response headers for an HTTP 202 response
@@ -59624,6 +60342,8 @@ type EcRenumberDocumentResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcRenumberDocumentResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -59716,6 +60436,8 @@ type EcPrintDocumentTicketResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcPrintDocumentTicketResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -59800,6 +60522,8 @@ type EcListDocumentTimelineResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcListDocumentTimelineResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -59890,6 +60614,8 @@ type EcDownloadDocumentXMLResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcDownloadDocumentXMLResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -59966,6 +60692,8 @@ type EcListDraftsResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcListDraftsResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -60045,6 +60773,8 @@ type EcCreateDraftResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers201 the parsed response headers for an HTTP 201 response
 	Headers201 *EcCreateDraftResponse201Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -60131,6 +60861,8 @@ type EcDeleteDraftResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers204 the parsed response headers for an HTTP 204 response
 	Headers204 *EcDeleteDraftResponse204Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -60215,6 +60947,8 @@ type EcGetDraftResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcGetDraftResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -60309,6 +61043,8 @@ type EcUpdateDraftResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcUpdateDraftResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -60410,6 +61146,8 @@ type EcIssueDraftResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers201 the parsed response headers for an HTTP 201 response
 	Headers201 *EcIssueDraftResponse201Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -60488,6 +61226,8 @@ type EcListEmissionPointsResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcListEmissionPointsResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -60568,6 +61308,8 @@ type EcGetEmissionPointResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcGetEmissionPointResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -60642,6 +61384,8 @@ type EcListEstablishmentsResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcListEstablishmentsResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -60722,6 +61466,8 @@ type EcGetEstablishmentResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcGetEstablishmentResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -60796,6 +61542,8 @@ type EcListImportsResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcListImportsResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -60895,6 +61643,8 @@ type EcCreateImportResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcCreateImportResponse200Headers
 	// Headers201 the parsed response headers for an HTTP 201 response
@@ -60981,6 +61731,8 @@ type EcGetImportResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcGetImportResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -61071,6 +61823,8 @@ type EcCancelImportResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcCancelImportResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -61155,6 +61909,8 @@ type EcListImportItemsResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcListImportItemsResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -61250,6 +62006,8 @@ type EcCreateInvoiceResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers201 the parsed response headers for an HTTP 201 response
 	Headers201 *EcCreateInvoiceResponse201Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -61338,6 +62096,8 @@ type EcPreviewInvoiceResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcPreviewInvoiceResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -61440,6 +62200,8 @@ type EcResubmitInvoiceResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcResubmitInvoiceResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -61518,6 +62280,8 @@ type EcListProductsResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcListProductsResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -61603,6 +62367,8 @@ type EcCreateProductResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers201 the parsed response headers for an HTTP 201 response
 	Headers201 *EcCreateProductResponse201Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -61685,6 +62451,8 @@ type EcGetProductResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcGetProductResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -61779,6 +62547,8 @@ type EcUpdateProductResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcUpdateProductResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -61876,6 +62646,8 @@ type EcCreatePurchaseSettlementResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers201 the parsed response headers for an HTTP 201 response
 	Headers201 *EcCreatePurchaseSettlementResponse201Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -61964,6 +62736,8 @@ type EcPreviewPurchaseSettlementResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcPreviewPurchaseSettlementResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -62066,6 +62840,8 @@ type EcResubmitPurchaseSettlementResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcResubmitPurchaseSettlementResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -62144,6 +62920,8 @@ type EcListQuotesResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcListQuotesResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -62223,6 +63001,8 @@ type EcCreateQuoteResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers201 the parsed response headers for an HTTP 201 response
 	Headers201 *EcCreateQuoteResponse201Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -62309,6 +63089,8 @@ type EcDeleteQuoteResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers204 the parsed response headers for an HTTP 204 response
 	Headers204 *EcDeleteQuoteResponse204Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -62393,6 +63175,8 @@ type EcGetQuoteResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcGetQuoteResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -62487,6 +63271,8 @@ type EcUpdateQuoteResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcUpdateQuoteResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -62579,6 +63365,8 @@ type EcAcceptQuoteResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcAcceptQuoteResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -62684,6 +63472,8 @@ type EcConvertQuoteResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers201 the parsed response headers for an HTTP 201 response
 	Headers201 *EcConvertQuoteResponse201Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -62776,6 +63566,8 @@ type EcDownloadQuotePDFResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcDownloadQuotePDFResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -62872,6 +63664,8 @@ type EcSendQuoteResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers202 the parsed response headers for an HTTP 202 response
 	Headers202 *EcSendQuoteResponse202Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -62956,6 +63750,8 @@ type EcListReceivedDocumentsResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcListReceivedDocumentsResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -63046,6 +63842,8 @@ type EcGetReceivedDocumentResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcGetReceivedDocumentResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -63142,6 +63940,8 @@ type EcUpdateReceivedDocumentResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcUpdateReceivedDocumentResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -63238,6 +64038,8 @@ type EcDownloadReceivedDocumentPDFResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// ApplicationProblemJSON503 the response for an HTTP 503 `application/problem+json` response
 	ApplicationProblemJSON503 *Problem
 	// Headers200 the parsed response headers for an HTTP 200 response
@@ -63334,6 +64136,8 @@ type EcDownloadReceivedDocumentXMLResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcDownloadReceivedDocumentXMLResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -63410,6 +64214,8 @@ type EcListSeriesResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcListSeriesResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -63509,6 +64315,8 @@ type EcCreateSeriesResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// ApplicationProblemJSON503 the response for an HTTP 503 `application/problem+json` response
 	ApplicationProblemJSON503 *Problem
 	// Headers201 the parsed response headers for an HTTP 201 response
@@ -63597,6 +64405,8 @@ type EcGetSeriesResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcGetSeriesResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -63705,6 +64515,8 @@ type EcUpdateSeriesResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// ApplicationProblemJSON503 the response for an HTTP 503 `application/problem+json` response
 	ApplicationProblemJSON503 *Problem
 	// Headers200 the parsed response headers for an HTTP 200 response
@@ -63795,6 +64607,8 @@ type EcListSeriesGapsResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcListSeriesGapsResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -63891,6 +64705,8 @@ type EcGetSRIInvoiceResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// ApplicationProblemJSON503 the response for an HTTP 503 `application/problem+json` response
 	ApplicationProblemJSON503 *Problem
 	// Headers200 the parsed response headers for an HTTP 200 response
@@ -63971,6 +64787,8 @@ type EcGetSRIStatusResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcGetSRIStatusResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -64051,6 +64869,8 @@ type EcListSRISyncRunsResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcListSRISyncRunsResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -64143,6 +64963,8 @@ type EcCreateSRISyncResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers202 the parsed response headers for an HTTP 202 response
 	Headers202 *EcCreateSRISyncResponse202Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -64235,6 +65057,8 @@ type EcGetSRISyncRunResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcGetSRISyncRunResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -64331,6 +65155,8 @@ type EcCreateStockAdjustmentResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers201 the parsed response headers for an HTTP 201 response
 	Headers201 *EcCreateStockAdjustmentResponse201Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -64427,6 +65253,8 @@ type EcCreateStockCountResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers201 the parsed response headers for an HTTP 201 response
 	Headers201 *EcCreateStockCountResponse201Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -64503,6 +65331,8 @@ type EcListStockLevelsResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcListStockLevelsResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -64595,6 +65425,8 @@ type EcUpdateStockLevelResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcUpdateStockLevelResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -64671,6 +65503,8 @@ type EcListStockMovementsResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcListStockMovementsResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -64757,6 +65591,8 @@ type EcGetTaxpayerResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// ApplicationProblemJSON503 the response for an HTTP 503 `application/problem+json` response
 	ApplicationProblemJSON503 *Problem
 	// Headers200 the parsed response headers for an HTTP 200 response
@@ -64861,6 +65697,8 @@ type EcSuggestWithholdingsResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// ApplicationProblemJSON503 the response for an HTTP 503 `application/problem+json` response
 	ApplicationProblemJSON503 *Problem
 	// Headers200 the parsed response headers for an HTTP 200 response
@@ -64962,6 +65800,8 @@ type EcCreateWithholdingResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers201 the parsed response headers for an HTTP 201 response
 	Headers201 *EcCreateWithholdingResponse201Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -65050,6 +65890,8 @@ type EcPreviewWithholdingResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcPreviewWithholdingResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -65152,6 +65994,8 @@ type EcResubmitWithholdingResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *EcResubmitWithholdingResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -65221,6 +66065,8 @@ type StreamEventsResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *Problem
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *StreamEventsResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -65299,6 +66145,8 @@ type GetEventResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *GetEventResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -65367,6 +66215,8 @@ type GetMeResponse struct {
 	ApplicationProblemJSON422 *HeaderNotValid
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *GetMeResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -65393,6 +66243,171 @@ func (r GetMeResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetMeResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// CreateSandboxResponse201Headers the declared response headers of an HTTP 201 response for CreateSandbox
+type CreateSandboxResponse201Headers struct {
+	Location        string
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// CreateSandboxResponse403Headers the declared response headers of an HTTP 403 response for CreateSandbox
+type CreateSandboxResponse403Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// CreateSandboxResponse409Headers the declared response headers of an HTTP 409 response for CreateSandbox
+type CreateSandboxResponse409Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// CreateSandboxResponse422Headers the declared response headers of an HTTP 422 response for CreateSandbox
+type CreateSandboxResponse422Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+type CreateSandboxResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *Sandbox
+	// ApplicationProblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationProblemJSON400 *BodyNotJSON
+	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationProblemJSON403 *Problem
+	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationProblemJSON409 *Problem
+	// ApplicationProblemJSON413 the response for an HTTP 413 `application/problem+json` response
+	ApplicationProblemJSON413 *BodyTooLarge
+	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationProblemJSON422 *Problem
+	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationProblemJSON429 *Problem
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
+	// Headers201 the parsed response headers for an HTTP 201 response
+	Headers201 *CreateSandboxResponse201Headers
+	// Headers403 the parsed response headers for an HTTP 403 response
+	Headers403 *CreateSandboxResponse403Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *CreateSandboxResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *CreateSandboxResponse422Headers
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateSandboxResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateSandboxResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateSandboxResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// ClaimSandboxResponse200Headers the declared response headers of an HTTP 200 response for ClaimSandbox
+type ClaimSandboxResponse200Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// ClaimSandboxResponse403Headers the declared response headers of an HTTP 403 response for ClaimSandbox
+type ClaimSandboxResponse403Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// ClaimSandboxResponse404Headers the declared response headers of an HTTP 404 response for ClaimSandbox
+type ClaimSandboxResponse404Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// ClaimSandboxResponse409Headers the declared response headers of an HTTP 409 response for ClaimSandbox
+type ClaimSandboxResponse409Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+// ClaimSandboxResponse422Headers the declared response headers of an HTTP 422 response for ClaimSandbox
+type ClaimSandboxResponse422Headers struct {
+	RateLimit       *string
+	RateLimitPolicy *string
+}
+
+type ClaimSandboxResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SandboxClaim
+	// ApplicationProblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationProblemJSON400 *BodyNotJSON
+	// ApplicationProblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationProblemJSON403 *Problem
+	// ApplicationProblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationProblemJSON404 *Problem
+	// ApplicationProblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationProblemJSON409 *Problem
+	// ApplicationProblemJSON413 the response for an HTTP 413 `application/problem+json` response
+	ApplicationProblemJSON413 *BodyTooLarge
+	// ApplicationProblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationProblemJSON422 *Problem
+	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationProblemJSON429 *Problem
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *ClaimSandboxResponse200Headers
+	// Headers403 the parsed response headers for an HTTP 403 response
+	Headers403 *ClaimSandboxResponse403Headers
+	// Headers404 the parsed response headers for an HTTP 404 response
+	Headers404 *ClaimSandboxResponse404Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *ClaimSandboxResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *ClaimSandboxResponse422Headers
+}
+
+// Status returns HTTPResponse.Status
+func (r ClaimSandboxResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ClaimSandboxResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ClaimSandboxResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -65431,6 +66446,8 @@ type GetUsageResponse struct {
 	ApplicationProblemJSON422 *HeaderNotValid
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *GetUsageResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -65501,6 +66518,8 @@ type ListWebhookEndpointsResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *ListWebhookEndpointsResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -65580,6 +66599,8 @@ type CreateWebhookEndpointResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers201 the parsed response headers for an HTTP 201 response
 	Headers201 *CreateWebhookEndpointResponse201Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -65658,6 +66679,8 @@ type DeleteWebhookEndpointResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers204 the parsed response headers for an HTTP 204 response
 	Headers204 *DeleteWebhookEndpointResponse204Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -65740,6 +66763,8 @@ type GetWebhookEndpointResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *GetWebhookEndpointResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -65826,6 +66851,8 @@ type UpdateWebhookEndpointResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *UpdateWebhookEndpointResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -65908,6 +66935,8 @@ type ListWebhookDeliveriesResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *ListWebhookDeliveriesResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -65990,6 +67019,8 @@ type GetWebhookDeliveryResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *GetWebhookDeliveryResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -66075,6 +67106,8 @@ type ResendWebhookDeliveryResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers201 the parsed response headers for an HTTP 201 response
 	Headers201 *ResendWebhookDeliveryResponse201Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -66169,6 +67202,8 @@ type ReplayWebhookEndpointResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers202 the parsed response headers for an HTTP 202 response
 	Headers202 *ReplayWebhookEndpointResponse202Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -66259,6 +67294,8 @@ type RotateWebhookSecretResponse struct {
 	ApplicationProblemJSON422 *Problem
 	// ApplicationProblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationProblemJSON429 *RateLimited
+	// ApplicationProblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationProblemJSON500 *InternalError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *RotateWebhookSecretResponse200Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
@@ -66302,8 +67339,8 @@ func (r RotateWebhookSecretResponse) ContentType() string {
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/ec/ats/{period} (the `EcGetAts` operationId).
-func (c *ClientWithResponses) EcGetAtsWithResponse(ctx context.Context, period Period, reqEditors ...RequestEditorFn) (*EcGetAtsResponse, error) {
-	rsp, err := c.EcGetAts(ctx, period, reqEditors...)
+func (c *ClientWithResponses) EcGetAtsWithResponse(ctx context.Context, period Period, params *EcGetAtsParams, reqEditors ...RequestEditorFn) (*EcGetAtsResponse, error) {
+	rsp, err := c.EcGetAts(ctx, period, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -66317,8 +67354,8 @@ func (c *ClientWithResponses) EcGetAtsWithResponse(ctx context.Context, period P
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/ec/ats/{period}/file (the `EcDownloadAts` operationId).
-func (c *ClientWithResponses) EcDownloadAtsWithResponse(ctx context.Context, period Period, reqEditors ...RequestEditorFn) (*EcDownloadAtsResponse, error) {
-	rsp, err := c.EcDownloadAts(ctx, period, reqEditors...)
+func (c *ClientWithResponses) EcDownloadAtsWithResponse(ctx context.Context, period Period, params *EcDownloadAtsParams, reqEditors ...RequestEditorFn) (*EcDownloadAtsResponse, error) {
+	rsp, err := c.EcDownloadAts(ctx, period, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -66407,7 +67444,7 @@ func (c *ClientWithResponses) EcCreateContactWithResponse(ctx context.Context, p
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/ec/contacts/{id} (the `EcGetContact` operationId).
-func (c *ClientWithResponses) EcGetContactWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetContactResponse, error) {
+func (c *ClientWithResponses) EcGetContactWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcGetContactResponse, error) {
 	rsp, err := c.EcGetContact(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -66422,7 +67459,7 @@ func (c *ClientWithResponses) EcGetContactWithResponse(ctx context.Context, id I
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /v1/ec/contacts/{id} (the `EcUpdateContact` operationId).
-func (c *ClientWithResponses) EcUpdateContactWithBodyWithResponse(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcUpdateContactResponse, error) {
+func (c *ClientWithResponses) EcUpdateContactWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcUpdateContactResponse, error) {
 	rsp, err := c.EcUpdateContactWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -66437,7 +67474,7 @@ func (c *ClientWithResponses) EcUpdateContactWithBodyWithResponse(ctx context.Co
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /v1/ec/contacts/{id} (the `EcUpdateContact` operationId).
-func (c *ClientWithResponses) EcUpdateContactWithResponse(ctx context.Context, id ID, body EcUpdateContactJSONRequestBody, reqEditors ...RequestEditorFn) (*EcUpdateContactResponse, error) {
+func (c *ClientWithResponses) EcUpdateContactWithResponse(ctx context.Context, id string, body EcUpdateContactJSONRequestBody, reqEditors ...RequestEditorFn) (*EcUpdateContactResponse, error) {
 	rsp, err := c.EcUpdateContact(ctx, id, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -66516,7 +67553,7 @@ func (c *ClientWithResponses) EcPreviewCreditNoteWithResponse(ctx context.Contex
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ec/credit-notes/{id}/resubmit (the `EcResubmitCreditNote` operationId).
-func (c *ClientWithResponses) EcResubmitCreditNoteWithBodyWithResponse(ctx context.Context, id ID, params *EcResubmitCreditNoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcResubmitCreditNoteResponse, error) {
+func (c *ClientWithResponses) EcResubmitCreditNoteWithBodyWithResponse(ctx context.Context, id string, params *EcResubmitCreditNoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcResubmitCreditNoteResponse, error) {
 	rsp, err := c.EcResubmitCreditNoteWithBody(ctx, id, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -66531,7 +67568,7 @@ func (c *ClientWithResponses) EcResubmitCreditNoteWithBodyWithResponse(ctx conte
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ec/credit-notes/{id}/resubmit (the `EcResubmitCreditNote` operationId).
-func (c *ClientWithResponses) EcResubmitCreditNoteWithResponse(ctx context.Context, id ID, params *EcResubmitCreditNoteParams, body EcResubmitCreditNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*EcResubmitCreditNoteResponse, error) {
+func (c *ClientWithResponses) EcResubmitCreditNoteWithResponse(ctx context.Context, id string, params *EcResubmitCreditNoteParams, body EcResubmitCreditNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*EcResubmitCreditNoteResponse, error) {
 	rsp, err := c.EcResubmitCreditNote(ctx, id, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -66610,7 +67647,7 @@ func (c *ClientWithResponses) EcPreviewDebitNoteWithResponse(ctx context.Context
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ec/debit-notes/{id}/resubmit (the `EcResubmitDebitNote` operationId).
-func (c *ClientWithResponses) EcResubmitDebitNoteWithBodyWithResponse(ctx context.Context, id ID, params *EcResubmitDebitNoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcResubmitDebitNoteResponse, error) {
+func (c *ClientWithResponses) EcResubmitDebitNoteWithBodyWithResponse(ctx context.Context, id string, params *EcResubmitDebitNoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcResubmitDebitNoteResponse, error) {
 	rsp, err := c.EcResubmitDebitNoteWithBody(ctx, id, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -66625,7 +67662,7 @@ func (c *ClientWithResponses) EcResubmitDebitNoteWithBodyWithResponse(ctx contex
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ec/debit-notes/{id}/resubmit (the `EcResubmitDebitNote` operationId).
-func (c *ClientWithResponses) EcResubmitDebitNoteWithResponse(ctx context.Context, id ID, params *EcResubmitDebitNoteParams, body EcResubmitDebitNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*EcResubmitDebitNoteResponse, error) {
+func (c *ClientWithResponses) EcResubmitDebitNoteWithResponse(ctx context.Context, id string, params *EcResubmitDebitNoteParams, body EcResubmitDebitNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*EcResubmitDebitNoteResponse, error) {
 	rsp, err := c.EcResubmitDebitNote(ctx, id, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -66704,7 +67741,7 @@ func (c *ClientWithResponses) EcPreviewDeliveryNoteWithResponse(ctx context.Cont
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ec/delivery-notes/{id}/resubmit (the `EcResubmitDeliveryNote` operationId).
-func (c *ClientWithResponses) EcResubmitDeliveryNoteWithBodyWithResponse(ctx context.Context, id ID, params *EcResubmitDeliveryNoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcResubmitDeliveryNoteResponse, error) {
+func (c *ClientWithResponses) EcResubmitDeliveryNoteWithBodyWithResponse(ctx context.Context, id string, params *EcResubmitDeliveryNoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcResubmitDeliveryNoteResponse, error) {
 	rsp, err := c.EcResubmitDeliveryNoteWithBody(ctx, id, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -66719,7 +67756,7 @@ func (c *ClientWithResponses) EcResubmitDeliveryNoteWithBodyWithResponse(ctx con
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ec/delivery-notes/{id}/resubmit (the `EcResubmitDeliveryNote` operationId).
-func (c *ClientWithResponses) EcResubmitDeliveryNoteWithResponse(ctx context.Context, id ID, params *EcResubmitDeliveryNoteParams, body EcResubmitDeliveryNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*EcResubmitDeliveryNoteResponse, error) {
+func (c *ClientWithResponses) EcResubmitDeliveryNoteWithResponse(ctx context.Context, id string, params *EcResubmitDeliveryNoteParams, body EcResubmitDeliveryNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*EcResubmitDeliveryNoteResponse, error) {
 	rsp, err := c.EcResubmitDeliveryNote(ctx, id, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -66749,7 +67786,7 @@ func (c *ClientWithResponses) EcListDocumentsWithResponse(ctx context.Context, p
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/ec/documents/{id} (the `EcGetDocument` operationId).
-func (c *ClientWithResponses) EcGetDocumentWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetDocumentResponse, error) {
+func (c *ClientWithResponses) EcGetDocumentWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcGetDocumentResponse, error) {
 	rsp, err := c.EcGetDocument(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -66764,7 +67801,7 @@ func (c *ClientWithResponses) EcGetDocumentWithResponse(ctx context.Context, id 
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ec/documents/{id}/annul (the `EcAnnulDocument` operationId).
-func (c *ClientWithResponses) EcAnnulDocumentWithBodyWithResponse(ctx context.Context, id ID, params *EcAnnulDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcAnnulDocumentResponse, error) {
+func (c *ClientWithResponses) EcAnnulDocumentWithBodyWithResponse(ctx context.Context, id string, params *EcAnnulDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcAnnulDocumentResponse, error) {
 	rsp, err := c.EcAnnulDocumentWithBody(ctx, id, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -66779,7 +67816,7 @@ func (c *ClientWithResponses) EcAnnulDocumentWithBodyWithResponse(ctx context.Co
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ec/documents/{id}/annul (the `EcAnnulDocument` operationId).
-func (c *ClientWithResponses) EcAnnulDocumentWithResponse(ctx context.Context, id ID, params *EcAnnulDocumentParams, body EcAnnulDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*EcAnnulDocumentResponse, error) {
+func (c *ClientWithResponses) EcAnnulDocumentWithResponse(ctx context.Context, id string, params *EcAnnulDocumentParams, body EcAnnulDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*EcAnnulDocumentResponse, error) {
 	rsp, err := c.EcAnnulDocument(ctx, id, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -66794,7 +67831,7 @@ func (c *ClientWithResponses) EcAnnulDocumentWithResponse(ctx context.Context, i
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/ec/documents/{id}/applied-withholdings (the `EcListAppliedWithholdings` operationId).
-func (c *ClientWithResponses) EcListAppliedWithholdingsWithResponse(ctx context.Context, id ID, params *EcListAppliedWithholdingsParams, reqEditors ...RequestEditorFn) (*EcListAppliedWithholdingsResponse, error) {
+func (c *ClientWithResponses) EcListAppliedWithholdingsWithResponse(ctx context.Context, id string, params *EcListAppliedWithholdingsParams, reqEditors ...RequestEditorFn) (*EcListAppliedWithholdingsResponse, error) {
 	rsp, err := c.EcListAppliedWithholdings(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -66809,7 +67846,7 @@ func (c *ClientWithResponses) EcListAppliedWithholdingsWithResponse(ctx context.
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ec/documents/{id}/applied-withholdings (the `EcApplyWithholding` operationId).
-func (c *ClientWithResponses) EcApplyWithholdingWithBodyWithResponse(ctx context.Context, id ID, params *EcApplyWithholdingParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcApplyWithholdingResponse, error) {
+func (c *ClientWithResponses) EcApplyWithholdingWithBodyWithResponse(ctx context.Context, id string, params *EcApplyWithholdingParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcApplyWithholdingResponse, error) {
 	rsp, err := c.EcApplyWithholdingWithBody(ctx, id, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -66824,7 +67861,7 @@ func (c *ClientWithResponses) EcApplyWithholdingWithBodyWithResponse(ctx context
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ec/documents/{id}/applied-withholdings (the `EcApplyWithholding` operationId).
-func (c *ClientWithResponses) EcApplyWithholdingWithResponse(ctx context.Context, id ID, params *EcApplyWithholdingParams, body EcApplyWithholdingJSONRequestBody, reqEditors ...RequestEditorFn) (*EcApplyWithholdingResponse, error) {
+func (c *ClientWithResponses) EcApplyWithholdingWithResponse(ctx context.Context, id string, params *EcApplyWithholdingParams, body EcApplyWithholdingJSONRequestBody, reqEditors ...RequestEditorFn) (*EcApplyWithholdingResponse, error) {
 	rsp, err := c.EcApplyWithholding(ctx, id, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -66839,7 +67876,7 @@ func (c *ClientWithResponses) EcApplyWithholdingWithResponse(ctx context.Context
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /v1/ec/documents/{id}/applied-withholdings/{received_document_id} (the `EcRemoveAppliedWithholding` operationId).
-func (c *ClientWithResponses) EcRemoveAppliedWithholdingWithResponse(ctx context.Context, id ID, receivedDocumentID string, reqEditors ...RequestEditorFn) (*EcRemoveAppliedWithholdingResponse, error) {
+func (c *ClientWithResponses) EcRemoveAppliedWithholdingWithResponse(ctx context.Context, id string, receivedDocumentID string, reqEditors ...RequestEditorFn) (*EcRemoveAppliedWithholdingResponse, error) {
 	rsp, err := c.EcRemoveAppliedWithholding(ctx, id, receivedDocumentID, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -66854,7 +67891,7 @@ func (c *ClientWithResponses) EcRemoveAppliedWithholdingWithResponse(ctx context
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/ec/documents/{id}/collections (the `EcListDocumentCollections` operationId).
-func (c *ClientWithResponses) EcListDocumentCollectionsWithResponse(ctx context.Context, id ID, params *EcListDocumentCollectionsParams, reqEditors ...RequestEditorFn) (*EcListDocumentCollectionsResponse, error) {
+func (c *ClientWithResponses) EcListDocumentCollectionsWithResponse(ctx context.Context, id string, params *EcListDocumentCollectionsParams, reqEditors ...RequestEditorFn) (*EcListDocumentCollectionsResponse, error) {
 	rsp, err := c.EcListDocumentCollections(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -66869,7 +67906,7 @@ func (c *ClientWithResponses) EcListDocumentCollectionsWithResponse(ctx context.
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ec/documents/{id}/collections (the `EcRecordCollection` operationId).
-func (c *ClientWithResponses) EcRecordCollectionWithBodyWithResponse(ctx context.Context, id ID, params *EcRecordCollectionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcRecordCollectionResponse, error) {
+func (c *ClientWithResponses) EcRecordCollectionWithBodyWithResponse(ctx context.Context, id string, params *EcRecordCollectionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcRecordCollectionResponse, error) {
 	rsp, err := c.EcRecordCollectionWithBody(ctx, id, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -66884,7 +67921,7 @@ func (c *ClientWithResponses) EcRecordCollectionWithBodyWithResponse(ctx context
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ec/documents/{id}/collections (the `EcRecordCollection` operationId).
-func (c *ClientWithResponses) EcRecordCollectionWithResponse(ctx context.Context, id ID, params *EcRecordCollectionParams, body EcRecordCollectionJSONRequestBody, reqEditors ...RequestEditorFn) (*EcRecordCollectionResponse, error) {
+func (c *ClientWithResponses) EcRecordCollectionWithResponse(ctx context.Context, id string, params *EcRecordCollectionParams, body EcRecordCollectionJSONRequestBody, reqEditors ...RequestEditorFn) (*EcRecordCollectionResponse, error) {
 	rsp, err := c.EcRecordCollection(ctx, id, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -66899,7 +67936,7 @@ func (c *ClientWithResponses) EcRecordCollectionWithResponse(ctx context.Context
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ec/documents/{id}/collections/{collection_id}/void (the `EcVoidCollection` operationId).
-func (c *ClientWithResponses) EcVoidCollectionWithBodyWithResponse(ctx context.Context, id ID, collectionID string, params *EcVoidCollectionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcVoidCollectionResponse, error) {
+func (c *ClientWithResponses) EcVoidCollectionWithBodyWithResponse(ctx context.Context, id string, collectionID string, params *EcVoidCollectionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcVoidCollectionResponse, error) {
 	rsp, err := c.EcVoidCollectionWithBody(ctx, id, collectionID, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -66914,7 +67951,7 @@ func (c *ClientWithResponses) EcVoidCollectionWithBodyWithResponse(ctx context.C
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ec/documents/{id}/collections/{collection_id}/void (the `EcVoidCollection` operationId).
-func (c *ClientWithResponses) EcVoidCollectionWithResponse(ctx context.Context, id ID, collectionID string, params *EcVoidCollectionParams, body EcVoidCollectionJSONRequestBody, reqEditors ...RequestEditorFn) (*EcVoidCollectionResponse, error) {
+func (c *ClientWithResponses) EcVoidCollectionWithResponse(ctx context.Context, id string, collectionID string, params *EcVoidCollectionParams, body EcVoidCollectionJSONRequestBody, reqEditors ...RequestEditorFn) (*EcVoidCollectionResponse, error) {
 	rsp, err := c.EcVoidCollection(ctx, id, collectionID, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -66929,7 +67966,7 @@ func (c *ClientWithResponses) EcVoidCollectionWithResponse(ctx context.Context, 
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ec/documents/{id}/email (the `EcEmailDocument` operationId).
-func (c *ClientWithResponses) EcEmailDocumentWithBodyWithResponse(ctx context.Context, id ID, params *EcEmailDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcEmailDocumentResponse, error) {
+func (c *ClientWithResponses) EcEmailDocumentWithBodyWithResponse(ctx context.Context, id string, params *EcEmailDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcEmailDocumentResponse, error) {
 	rsp, err := c.EcEmailDocumentWithBody(ctx, id, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -66944,7 +67981,7 @@ func (c *ClientWithResponses) EcEmailDocumentWithBodyWithResponse(ctx context.Co
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ec/documents/{id}/email (the `EcEmailDocument` operationId).
-func (c *ClientWithResponses) EcEmailDocumentWithResponse(ctx context.Context, id ID, params *EcEmailDocumentParams, body EcEmailDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*EcEmailDocumentResponse, error) {
+func (c *ClientWithResponses) EcEmailDocumentWithResponse(ctx context.Context, id string, params *EcEmailDocumentParams, body EcEmailDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*EcEmailDocumentResponse, error) {
 	rsp, err := c.EcEmailDocument(ctx, id, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -66959,7 +67996,7 @@ func (c *ClientWithResponses) EcEmailDocumentWithResponse(ctx context.Context, i
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/ec/documents/{id}/pdf (the `EcDownloadDocumentPDF` operationId).
-func (c *ClientWithResponses) EcDownloadDocumentPDFWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcDownloadDocumentPDFResponse, error) {
+func (c *ClientWithResponses) EcDownloadDocumentPDFWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcDownloadDocumentPDFResponse, error) {
 	rsp, err := c.EcDownloadDocumentPDF(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -66974,7 +68011,7 @@ func (c *ClientWithResponses) EcDownloadDocumentPDFWithResponse(ctx context.Cont
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ec/documents/{id}/refresh-status (the `EcRefreshDocumentStatus` operationId).
-func (c *ClientWithResponses) EcRefreshDocumentStatusWithResponse(ctx context.Context, id ID, params *EcRefreshDocumentStatusParams, reqEditors ...RequestEditorFn) (*EcRefreshDocumentStatusResponse, error) {
+func (c *ClientWithResponses) EcRefreshDocumentStatusWithResponse(ctx context.Context, id string, params *EcRefreshDocumentStatusParams, reqEditors ...RequestEditorFn) (*EcRefreshDocumentStatusResponse, error) {
 	rsp, err := c.EcRefreshDocumentStatus(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -66989,7 +68026,7 @@ func (c *ClientWithResponses) EcRefreshDocumentStatusWithResponse(ctx context.Co
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ec/documents/{id}/renumber (the `EcRenumberDocument` operationId).
-func (c *ClientWithResponses) EcRenumberDocumentWithResponse(ctx context.Context, id ID, params *EcRenumberDocumentParams, reqEditors ...RequestEditorFn) (*EcRenumberDocumentResponse, error) {
+func (c *ClientWithResponses) EcRenumberDocumentWithResponse(ctx context.Context, id string, params *EcRenumberDocumentParams, reqEditors ...RequestEditorFn) (*EcRenumberDocumentResponse, error) {
 	rsp, err := c.EcRenumberDocument(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67004,7 +68041,7 @@ func (c *ClientWithResponses) EcRenumberDocumentWithResponse(ctx context.Context
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/ec/documents/{id}/ticket (the `EcPrintDocumentTicket` operationId).
-func (c *ClientWithResponses) EcPrintDocumentTicketWithResponse(ctx context.Context, id ID, params *EcPrintDocumentTicketParams, reqEditors ...RequestEditorFn) (*EcPrintDocumentTicketResponse, error) {
+func (c *ClientWithResponses) EcPrintDocumentTicketWithResponse(ctx context.Context, id string, params *EcPrintDocumentTicketParams, reqEditors ...RequestEditorFn) (*EcPrintDocumentTicketResponse, error) {
 	rsp, err := c.EcPrintDocumentTicket(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67019,7 +68056,7 @@ func (c *ClientWithResponses) EcPrintDocumentTicketWithResponse(ctx context.Cont
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/ec/documents/{id}/timeline (the `EcListDocumentTimeline` operationId).
-func (c *ClientWithResponses) EcListDocumentTimelineWithResponse(ctx context.Context, id ID, params *EcListDocumentTimelineParams, reqEditors ...RequestEditorFn) (*EcListDocumentTimelineResponse, error) {
+func (c *ClientWithResponses) EcListDocumentTimelineWithResponse(ctx context.Context, id string, params *EcListDocumentTimelineParams, reqEditors ...RequestEditorFn) (*EcListDocumentTimelineResponse, error) {
 	rsp, err := c.EcListDocumentTimeline(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67034,7 +68071,7 @@ func (c *ClientWithResponses) EcListDocumentTimelineWithResponse(ctx context.Con
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/ec/documents/{id}/xml (the `EcDownloadDocumentXML` operationId).
-func (c *ClientWithResponses) EcDownloadDocumentXMLWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcDownloadDocumentXMLResponse, error) {
+func (c *ClientWithResponses) EcDownloadDocumentXMLWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcDownloadDocumentXMLResponse, error) {
 	rsp, err := c.EcDownloadDocumentXML(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67094,7 +68131,7 @@ func (c *ClientWithResponses) EcCreateDraftWithResponse(ctx context.Context, par
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /v1/ec/drafts/{id} (the `EcDeleteDraft` operationId).
-func (c *ClientWithResponses) EcDeleteDraftWithResponse(ctx context.Context, id ID, params *EcDeleteDraftParams, reqEditors ...RequestEditorFn) (*EcDeleteDraftResponse, error) {
+func (c *ClientWithResponses) EcDeleteDraftWithResponse(ctx context.Context, id string, params *EcDeleteDraftParams, reqEditors ...RequestEditorFn) (*EcDeleteDraftResponse, error) {
 	rsp, err := c.EcDeleteDraft(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67109,7 +68146,7 @@ func (c *ClientWithResponses) EcDeleteDraftWithResponse(ctx context.Context, id 
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/ec/drafts/{id} (the `EcGetDraft` operationId).
-func (c *ClientWithResponses) EcGetDraftWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetDraftResponse, error) {
+func (c *ClientWithResponses) EcGetDraftWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcGetDraftResponse, error) {
 	rsp, err := c.EcGetDraft(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67124,7 +68161,7 @@ func (c *ClientWithResponses) EcGetDraftWithResponse(ctx context.Context, id ID,
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /v1/ec/drafts/{id} (the `EcUpdateDraft` operationId).
-func (c *ClientWithResponses) EcUpdateDraftWithBodyWithResponse(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcUpdateDraftResponse, error) {
+func (c *ClientWithResponses) EcUpdateDraftWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcUpdateDraftResponse, error) {
 	rsp, err := c.EcUpdateDraftWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67139,7 +68176,7 @@ func (c *ClientWithResponses) EcUpdateDraftWithBodyWithResponse(ctx context.Cont
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /v1/ec/drafts/{id} (the `EcUpdateDraft` operationId).
-func (c *ClientWithResponses) EcUpdateDraftWithResponse(ctx context.Context, id ID, body EcUpdateDraftJSONRequestBody, reqEditors ...RequestEditorFn) (*EcUpdateDraftResponse, error) {
+func (c *ClientWithResponses) EcUpdateDraftWithResponse(ctx context.Context, id string, body EcUpdateDraftJSONRequestBody, reqEditors ...RequestEditorFn) (*EcUpdateDraftResponse, error) {
 	rsp, err := c.EcUpdateDraft(ctx, id, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67154,7 +68191,7 @@ func (c *ClientWithResponses) EcUpdateDraftWithResponse(ctx context.Context, id 
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ec/drafts/{id}/issue (the `EcIssueDraft` operationId).
-func (c *ClientWithResponses) EcIssueDraftWithResponse(ctx context.Context, id ID, params *EcIssueDraftParams, reqEditors ...RequestEditorFn) (*EcIssueDraftResponse, error) {
+func (c *ClientWithResponses) EcIssueDraftWithResponse(ctx context.Context, id string, params *EcIssueDraftParams, reqEditors ...RequestEditorFn) (*EcIssueDraftResponse, error) {
 	rsp, err := c.EcIssueDraft(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67184,7 +68221,7 @@ func (c *ClientWithResponses) EcListEmissionPointsWithResponse(ctx context.Conte
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/ec/emission-points/{id} (the `EcGetEmissionPoint` operationId).
-func (c *ClientWithResponses) EcGetEmissionPointWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetEmissionPointResponse, error) {
+func (c *ClientWithResponses) EcGetEmissionPointWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcGetEmissionPointResponse, error) {
 	rsp, err := c.EcGetEmissionPoint(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67214,7 +68251,7 @@ func (c *ClientWithResponses) EcListEstablishmentsWithResponse(ctx context.Conte
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/ec/establishments/{id} (the `EcGetEstablishment` operationId).
-func (c *ClientWithResponses) EcGetEstablishmentWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetEstablishmentResponse, error) {
+func (c *ClientWithResponses) EcGetEstablishmentWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcGetEstablishmentResponse, error) {
 	rsp, err := c.EcGetEstablishment(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67274,7 +68311,7 @@ func (c *ClientWithResponses) EcCreateImportWithResponse(ctx context.Context, pa
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/ec/imports/{id} (the `EcGetImport` operationId).
-func (c *ClientWithResponses) EcGetImportWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetImportResponse, error) {
+func (c *ClientWithResponses) EcGetImportWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcGetImportResponse, error) {
 	rsp, err := c.EcGetImport(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67289,7 +68326,7 @@ func (c *ClientWithResponses) EcGetImportWithResponse(ctx context.Context, id ID
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ec/imports/{id}/cancel (the `EcCancelImport` operationId).
-func (c *ClientWithResponses) EcCancelImportWithResponse(ctx context.Context, id ID, params *EcCancelImportParams, reqEditors ...RequestEditorFn) (*EcCancelImportResponse, error) {
+func (c *ClientWithResponses) EcCancelImportWithResponse(ctx context.Context, id string, params *EcCancelImportParams, reqEditors ...RequestEditorFn) (*EcCancelImportResponse, error) {
 	rsp, err := c.EcCancelImport(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67304,7 +68341,7 @@ func (c *ClientWithResponses) EcCancelImportWithResponse(ctx context.Context, id
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/ec/imports/{id}/items (the `EcListImportItems` operationId).
-func (c *ClientWithResponses) EcListImportItemsWithResponse(ctx context.Context, id ID, params *EcListImportItemsParams, reqEditors ...RequestEditorFn) (*EcListImportItemsResponse, error) {
+func (c *ClientWithResponses) EcListImportItemsWithResponse(ctx context.Context, id string, params *EcListImportItemsParams, reqEditors ...RequestEditorFn) (*EcListImportItemsResponse, error) {
 	rsp, err := c.EcListImportItems(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67383,7 +68420,7 @@ func (c *ClientWithResponses) EcPreviewInvoiceWithResponse(ctx context.Context, 
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ec/invoices/{id}/resubmit (the `EcResubmitInvoice` operationId).
-func (c *ClientWithResponses) EcResubmitInvoiceWithBodyWithResponse(ctx context.Context, id ID, params *EcResubmitInvoiceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcResubmitInvoiceResponse, error) {
+func (c *ClientWithResponses) EcResubmitInvoiceWithBodyWithResponse(ctx context.Context, id string, params *EcResubmitInvoiceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcResubmitInvoiceResponse, error) {
 	rsp, err := c.EcResubmitInvoiceWithBody(ctx, id, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67398,7 +68435,7 @@ func (c *ClientWithResponses) EcResubmitInvoiceWithBodyWithResponse(ctx context.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ec/invoices/{id}/resubmit (the `EcResubmitInvoice` operationId).
-func (c *ClientWithResponses) EcResubmitInvoiceWithResponse(ctx context.Context, id ID, params *EcResubmitInvoiceParams, body EcResubmitInvoiceJSONRequestBody, reqEditors ...RequestEditorFn) (*EcResubmitInvoiceResponse, error) {
+func (c *ClientWithResponses) EcResubmitInvoiceWithResponse(ctx context.Context, id string, params *EcResubmitInvoiceParams, body EcResubmitInvoiceJSONRequestBody, reqEditors ...RequestEditorFn) (*EcResubmitInvoiceResponse, error) {
 	rsp, err := c.EcResubmitInvoice(ctx, id, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67458,7 +68495,7 @@ func (c *ClientWithResponses) EcCreateProductWithResponse(ctx context.Context, p
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/ec/products/{id} (the `EcGetProduct` operationId).
-func (c *ClientWithResponses) EcGetProductWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetProductResponse, error) {
+func (c *ClientWithResponses) EcGetProductWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcGetProductResponse, error) {
 	rsp, err := c.EcGetProduct(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67473,7 +68510,7 @@ func (c *ClientWithResponses) EcGetProductWithResponse(ctx context.Context, id I
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /v1/ec/products/{id} (the `EcUpdateProduct` operationId).
-func (c *ClientWithResponses) EcUpdateProductWithBodyWithResponse(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcUpdateProductResponse, error) {
+func (c *ClientWithResponses) EcUpdateProductWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcUpdateProductResponse, error) {
 	rsp, err := c.EcUpdateProductWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67488,7 +68525,7 @@ func (c *ClientWithResponses) EcUpdateProductWithBodyWithResponse(ctx context.Co
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /v1/ec/products/{id} (the `EcUpdateProduct` operationId).
-func (c *ClientWithResponses) EcUpdateProductWithResponse(ctx context.Context, id ID, body EcUpdateProductJSONRequestBody, reqEditors ...RequestEditorFn) (*EcUpdateProductResponse, error) {
+func (c *ClientWithResponses) EcUpdateProductWithResponse(ctx context.Context, id string, body EcUpdateProductJSONRequestBody, reqEditors ...RequestEditorFn) (*EcUpdateProductResponse, error) {
 	rsp, err := c.EcUpdateProduct(ctx, id, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67498,9 +68535,9 @@ func (c *ClientWithResponses) EcUpdateProductWithResponse(ctx context.Context, i
 
 // EcCreatePurchaseSettlementWithBodyWithResponse Issue purchase settlement
 //
-// A purchase settlement ("liquidación de compra") is issued by the buyer when a seller cannot invoice, such as a person without a RUC. Send `supplier`, `lines` (IVA only) and `payments`. Record renta and IVA withholdings on a separate withholding receipt.
+// A purchase settlement ("liquidación de compra") records a purchase from a seller who cannot invoice, including foreign digital services. Send `supplier`, `lines` (IVA only), `payments`, optional `iva_collected_by` (`card_issuer`, `supplier`, `none`; defaults to `card_issuer` for `exterior` card payments) and optional `issue_date` (up to 90 days back). Only `none` needs a 100% IVA withholding.
 //
-// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/purchase-settlements/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
+// Issuing numbers, stores and queues it for signing and SRI submission using `issue_date` or today in Ecuador. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks. Preview first with `POST /v1/ec/purchase-settlements/preview`. Requires `Idempotency-Key`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -67515,9 +68552,9 @@ func (c *ClientWithResponses) EcCreatePurchaseSettlementWithBodyWithResponse(ctx
 
 // EcCreatePurchaseSettlementWithResponse Issue purchase settlement
 //
-// A purchase settlement ("liquidación de compra") is issued by the buyer when a seller cannot invoice, such as a person without a RUC. Send `supplier`, `lines` (IVA only) and `payments`. Record renta and IVA withholdings on a separate withholding receipt.
+// A purchase settlement ("liquidación de compra") records a purchase from a seller who cannot invoice, including foreign digital services. Send `supplier`, `lines` (IVA only), `payments`, optional `iva_collected_by` (`card_issuer`, `supplier`, `none`; defaults to `card_issuer` for `exterior` card payments) and optional `issue_date` (up to 90 days back). Only `none` needs a 100% IVA withholding.
 //
-// Issuing numbers, stores and queues the document for signing and SRI submission using today's Ecuador date. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks; refusals explain fixes in `sri_messages`. Validate first with `POST /v1/ec/purchase-settlements/preview` (pass `preview_id` to lock the body). Requires `Idempotency-Key`.
+// Issuing numbers, stores and queues it for signing and SRI submission using `issue_date` or today in Ecuador. Status advances asynchronously (`pending` → `submitted` → `authorized`, `returned` or `not_authorized`) via `GET /v1/events` and webhooks. Preview first with `POST /v1/ec/purchase-settlements/preview`. Requires `Idempotency-Key`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -67532,7 +68569,7 @@ func (c *ClientWithResponses) EcCreatePurchaseSettlementWithResponse(ctx context
 
 // EcPreviewPurchaseSettlementWithBodyWithResponse Preview purchase settlement
 //
-// Checks the body of `POST /v1/ec/purchase-settlements` and computes the document as it would be issued today, without numbering, storing or sending anything. What is wrong with the body is refused with `422`, as issuing would refuse it; what would stop issuing it right now (no plan, certificate or numbering, a business not live yet, the month's quota used up) comes back in `warnings`. Pass its `preview_id` to `POST /v1/ec/purchase-settlements?preview_id=…` to issue exactly this body.
+// Checks the body of `POST /v1/ec/purchase-settlements` and computes the document as it would be issued (using `issue_date` or today in Ecuador), without numbering, storing or sending anything. What is wrong with the body is refused with `422`, as issuing would refuse it; what would stop issuing it right now (no plan, certificate or numbering, a business not live yet, the month's quota used up) comes back in `warnings`. Pass its `preview_id` to `POST /v1/ec/purchase-settlements?preview_id=…` to issue exactly this body.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -67547,7 +68584,7 @@ func (c *ClientWithResponses) EcPreviewPurchaseSettlementWithBodyWithResponse(ct
 
 // EcPreviewPurchaseSettlementWithResponse Preview purchase settlement
 //
-// Checks the body of `POST /v1/ec/purchase-settlements` and computes the document as it would be issued today, without numbering, storing or sending anything. What is wrong with the body is refused with `422`, as issuing would refuse it; what would stop issuing it right now (no plan, certificate or numbering, a business not live yet, the month's quota used up) comes back in `warnings`. Pass its `preview_id` to `POST /v1/ec/purchase-settlements?preview_id=…` to issue exactly this body.
+// Checks the body of `POST /v1/ec/purchase-settlements` and computes the document as it would be issued (using `issue_date` or today in Ecuador), without numbering, storing or sending anything. What is wrong with the body is refused with `422`, as issuing would refuse it; what would stop issuing it right now (no plan, certificate or numbering, a business not live yet, the month's quota used up) comes back in `warnings`. Pass its `preview_id` to `POST /v1/ec/purchase-settlements?preview_id=…` to issue exactly this body.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -67567,7 +68604,7 @@ func (c *ClientWithResponses) EcPreviewPurchaseSettlementWithResponse(ctx contex
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ec/purchase-settlements/{id}/resubmit (the `EcResubmitPurchaseSettlement` operationId).
-func (c *ClientWithResponses) EcResubmitPurchaseSettlementWithBodyWithResponse(ctx context.Context, id ID, params *EcResubmitPurchaseSettlementParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcResubmitPurchaseSettlementResponse, error) {
+func (c *ClientWithResponses) EcResubmitPurchaseSettlementWithBodyWithResponse(ctx context.Context, id string, params *EcResubmitPurchaseSettlementParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcResubmitPurchaseSettlementResponse, error) {
 	rsp, err := c.EcResubmitPurchaseSettlementWithBody(ctx, id, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67582,7 +68619,7 @@ func (c *ClientWithResponses) EcResubmitPurchaseSettlementWithBodyWithResponse(c
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ec/purchase-settlements/{id}/resubmit (the `EcResubmitPurchaseSettlement` operationId).
-func (c *ClientWithResponses) EcResubmitPurchaseSettlementWithResponse(ctx context.Context, id ID, params *EcResubmitPurchaseSettlementParams, body EcResubmitPurchaseSettlementJSONRequestBody, reqEditors ...RequestEditorFn) (*EcResubmitPurchaseSettlementResponse, error) {
+func (c *ClientWithResponses) EcResubmitPurchaseSettlementWithResponse(ctx context.Context, id string, params *EcResubmitPurchaseSettlementParams, body EcResubmitPurchaseSettlementJSONRequestBody, reqEditors ...RequestEditorFn) (*EcResubmitPurchaseSettlementResponse, error) {
 	rsp, err := c.EcResubmitPurchaseSettlement(ctx, id, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67642,7 +68679,7 @@ func (c *ClientWithResponses) EcCreateQuoteWithResponse(ctx context.Context, par
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /v1/ec/quotes/{id} (the `EcDeleteQuote` operationId).
-func (c *ClientWithResponses) EcDeleteQuoteWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcDeleteQuoteResponse, error) {
+func (c *ClientWithResponses) EcDeleteQuoteWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcDeleteQuoteResponse, error) {
 	rsp, err := c.EcDeleteQuote(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67657,7 +68694,7 @@ func (c *ClientWithResponses) EcDeleteQuoteWithResponse(ctx context.Context, id 
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/ec/quotes/{id} (the `EcGetQuote` operationId).
-func (c *ClientWithResponses) EcGetQuoteWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetQuoteResponse, error) {
+func (c *ClientWithResponses) EcGetQuoteWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcGetQuoteResponse, error) {
 	rsp, err := c.EcGetQuote(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67672,7 +68709,7 @@ func (c *ClientWithResponses) EcGetQuoteWithResponse(ctx context.Context, id ID,
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /v1/ec/quotes/{id} (the `EcUpdateQuote` operationId).
-func (c *ClientWithResponses) EcUpdateQuoteWithBodyWithResponse(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcUpdateQuoteResponse, error) {
+func (c *ClientWithResponses) EcUpdateQuoteWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcUpdateQuoteResponse, error) {
 	rsp, err := c.EcUpdateQuoteWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67687,7 +68724,7 @@ func (c *ClientWithResponses) EcUpdateQuoteWithBodyWithResponse(ctx context.Cont
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /v1/ec/quotes/{id} (the `EcUpdateQuote` operationId).
-func (c *ClientWithResponses) EcUpdateQuoteWithResponse(ctx context.Context, id ID, body EcUpdateQuoteJSONRequestBody, reqEditors ...RequestEditorFn) (*EcUpdateQuoteResponse, error) {
+func (c *ClientWithResponses) EcUpdateQuoteWithResponse(ctx context.Context, id string, body EcUpdateQuoteJSONRequestBody, reqEditors ...RequestEditorFn) (*EcUpdateQuoteResponse, error) {
 	rsp, err := c.EcUpdateQuote(ctx, id, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67702,7 +68739,7 @@ func (c *ClientWithResponses) EcUpdateQuoteWithResponse(ctx context.Context, id 
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ec/quotes/{id}/accept (the `EcAcceptQuote` operationId).
-func (c *ClientWithResponses) EcAcceptQuoteWithResponse(ctx context.Context, id ID, params *EcAcceptQuoteParams, reqEditors ...RequestEditorFn) (*EcAcceptQuoteResponse, error) {
+func (c *ClientWithResponses) EcAcceptQuoteWithResponse(ctx context.Context, id string, params *EcAcceptQuoteParams, reqEditors ...RequestEditorFn) (*EcAcceptQuoteResponse, error) {
 	rsp, err := c.EcAcceptQuote(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67717,7 +68754,7 @@ func (c *ClientWithResponses) EcAcceptQuoteWithResponse(ctx context.Context, id 
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ec/quotes/{id}/convert (the `EcConvertQuote` operationId).
-func (c *ClientWithResponses) EcConvertQuoteWithBodyWithResponse(ctx context.Context, id ID, params *EcConvertQuoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcConvertQuoteResponse, error) {
+func (c *ClientWithResponses) EcConvertQuoteWithBodyWithResponse(ctx context.Context, id string, params *EcConvertQuoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcConvertQuoteResponse, error) {
 	rsp, err := c.EcConvertQuoteWithBody(ctx, id, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67732,7 +68769,7 @@ func (c *ClientWithResponses) EcConvertQuoteWithBodyWithResponse(ctx context.Con
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ec/quotes/{id}/convert (the `EcConvertQuote` operationId).
-func (c *ClientWithResponses) EcConvertQuoteWithResponse(ctx context.Context, id ID, params *EcConvertQuoteParams, body EcConvertQuoteJSONRequestBody, reqEditors ...RequestEditorFn) (*EcConvertQuoteResponse, error) {
+func (c *ClientWithResponses) EcConvertQuoteWithResponse(ctx context.Context, id string, params *EcConvertQuoteParams, body EcConvertQuoteJSONRequestBody, reqEditors ...RequestEditorFn) (*EcConvertQuoteResponse, error) {
 	rsp, err := c.EcConvertQuote(ctx, id, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67747,7 +68784,7 @@ func (c *ClientWithResponses) EcConvertQuoteWithResponse(ctx context.Context, id
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/ec/quotes/{id}/pdf (the `EcDownloadQuotePDF` operationId).
-func (c *ClientWithResponses) EcDownloadQuotePDFWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcDownloadQuotePDFResponse, error) {
+func (c *ClientWithResponses) EcDownloadQuotePDFWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcDownloadQuotePDFResponse, error) {
 	rsp, err := c.EcDownloadQuotePDF(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67762,7 +68799,7 @@ func (c *ClientWithResponses) EcDownloadQuotePDFWithResponse(ctx context.Context
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ec/quotes/{id}/send (the `EcSendQuote` operationId).
-func (c *ClientWithResponses) EcSendQuoteWithBodyWithResponse(ctx context.Context, id ID, params *EcSendQuoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcSendQuoteResponse, error) {
+func (c *ClientWithResponses) EcSendQuoteWithBodyWithResponse(ctx context.Context, id string, params *EcSendQuoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcSendQuoteResponse, error) {
 	rsp, err := c.EcSendQuoteWithBody(ctx, id, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67777,7 +68814,7 @@ func (c *ClientWithResponses) EcSendQuoteWithBodyWithResponse(ctx context.Contex
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ec/quotes/{id}/send (the `EcSendQuote` operationId).
-func (c *ClientWithResponses) EcSendQuoteWithResponse(ctx context.Context, id ID, params *EcSendQuoteParams, body EcSendQuoteJSONRequestBody, reqEditors ...RequestEditorFn) (*EcSendQuoteResponse, error) {
+func (c *ClientWithResponses) EcSendQuoteWithResponse(ctx context.Context, id string, params *EcSendQuoteParams, body EcSendQuoteJSONRequestBody, reqEditors ...RequestEditorFn) (*EcSendQuoteResponse, error) {
 	rsp, err := c.EcSendQuote(ctx, id, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67807,7 +68844,7 @@ func (c *ClientWithResponses) EcListReceivedDocumentsWithResponse(ctx context.Co
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/ec/received-documents/{id} (the `EcGetReceivedDocument` operationId).
-func (c *ClientWithResponses) EcGetReceivedDocumentWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetReceivedDocumentResponse, error) {
+func (c *ClientWithResponses) EcGetReceivedDocumentWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcGetReceivedDocumentResponse, error) {
 	rsp, err := c.EcGetReceivedDocument(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67822,7 +68859,7 @@ func (c *ClientWithResponses) EcGetReceivedDocumentWithResponse(ctx context.Cont
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /v1/ec/received-documents/{id} (the `EcUpdateReceivedDocument` operationId).
-func (c *ClientWithResponses) EcUpdateReceivedDocumentWithBodyWithResponse(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcUpdateReceivedDocumentResponse, error) {
+func (c *ClientWithResponses) EcUpdateReceivedDocumentWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcUpdateReceivedDocumentResponse, error) {
 	rsp, err := c.EcUpdateReceivedDocumentWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67837,7 +68874,7 @@ func (c *ClientWithResponses) EcUpdateReceivedDocumentWithBodyWithResponse(ctx c
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /v1/ec/received-documents/{id} (the `EcUpdateReceivedDocument` operationId).
-func (c *ClientWithResponses) EcUpdateReceivedDocumentWithResponse(ctx context.Context, id ID, body EcUpdateReceivedDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*EcUpdateReceivedDocumentResponse, error) {
+func (c *ClientWithResponses) EcUpdateReceivedDocumentWithResponse(ctx context.Context, id string, body EcUpdateReceivedDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*EcUpdateReceivedDocumentResponse, error) {
 	rsp, err := c.EcUpdateReceivedDocument(ctx, id, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67852,7 +68889,7 @@ func (c *ClientWithResponses) EcUpdateReceivedDocumentWithResponse(ctx context.C
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/ec/received-documents/{id}/pdf (the `EcDownloadReceivedDocumentPDF` operationId).
-func (c *ClientWithResponses) EcDownloadReceivedDocumentPDFWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcDownloadReceivedDocumentPDFResponse, error) {
+func (c *ClientWithResponses) EcDownloadReceivedDocumentPDFWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcDownloadReceivedDocumentPDFResponse, error) {
 	rsp, err := c.EcDownloadReceivedDocumentPDF(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67867,7 +68904,7 @@ func (c *ClientWithResponses) EcDownloadReceivedDocumentPDFWithResponse(ctx cont
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/ec/received-documents/{id}/xml (the `EcDownloadReceivedDocumentXML` operationId).
-func (c *ClientWithResponses) EcDownloadReceivedDocumentXMLWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcDownloadReceivedDocumentXMLResponse, error) {
+func (c *ClientWithResponses) EcDownloadReceivedDocumentXMLWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcDownloadReceivedDocumentXMLResponse, error) {
 	rsp, err := c.EcDownloadReceivedDocumentXML(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67927,7 +68964,7 @@ func (c *ClientWithResponses) EcCreateSeriesWithResponse(ctx context.Context, pa
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/ec/series/{id} (the `EcGetSeries` operationId).
-func (c *ClientWithResponses) EcGetSeriesWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetSeriesResponse, error) {
+func (c *ClientWithResponses) EcGetSeriesWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcGetSeriesResponse, error) {
 	rsp, err := c.EcGetSeries(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67942,7 +68979,7 @@ func (c *ClientWithResponses) EcGetSeriesWithResponse(ctx context.Context, id ID
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /v1/ec/series/{id} (the `EcUpdateSeries` operationId).
-func (c *ClientWithResponses) EcUpdateSeriesWithBodyWithResponse(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcUpdateSeriesResponse, error) {
+func (c *ClientWithResponses) EcUpdateSeriesWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcUpdateSeriesResponse, error) {
 	rsp, err := c.EcUpdateSeriesWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67957,7 +68994,7 @@ func (c *ClientWithResponses) EcUpdateSeriesWithBodyWithResponse(ctx context.Con
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /v1/ec/series/{id} (the `EcUpdateSeries` operationId).
-func (c *ClientWithResponses) EcUpdateSeriesWithResponse(ctx context.Context, id ID, body EcUpdateSeriesJSONRequestBody, reqEditors ...RequestEditorFn) (*EcUpdateSeriesResponse, error) {
+func (c *ClientWithResponses) EcUpdateSeriesWithResponse(ctx context.Context, id string, body EcUpdateSeriesJSONRequestBody, reqEditors ...RequestEditorFn) (*EcUpdateSeriesResponse, error) {
 	rsp, err := c.EcUpdateSeries(ctx, id, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -67972,7 +69009,7 @@ func (c *ClientWithResponses) EcUpdateSeriesWithResponse(ctx context.Context, id
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/ec/series/{id}/gaps (the `EcListSeriesGaps` operationId).
-func (c *ClientWithResponses) EcListSeriesGapsWithResponse(ctx context.Context, id ID, params *EcListSeriesGapsParams, reqEditors ...RequestEditorFn) (*EcListSeriesGapsResponse, error) {
+func (c *ClientWithResponses) EcListSeriesGapsWithResponse(ctx context.Context, id string, params *EcListSeriesGapsParams, reqEditors ...RequestEditorFn) (*EcListSeriesGapsResponse, error) {
 	rsp, err := c.EcListSeriesGaps(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -68062,7 +69099,7 @@ func (c *ClientWithResponses) EcCreateSRISyncWithResponse(ctx context.Context, p
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/ec/sri/sync-runs/{id} (the `EcGetSRISyncRun` operationId).
-func (c *ClientWithResponses) EcGetSRISyncRunWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*EcGetSRISyncRunResponse, error) {
+func (c *ClientWithResponses) EcGetSRISyncRunWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EcGetSRISyncRunResponse, error) {
 	rsp, err := c.EcGetSRISyncRun(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -68306,7 +69343,7 @@ func (c *ClientWithResponses) EcPreviewWithholdingWithResponse(ctx context.Conte
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ec/withholdings/{id}/resubmit (the `EcResubmitWithholding` operationId).
-func (c *ClientWithResponses) EcResubmitWithholdingWithBodyWithResponse(ctx context.Context, id ID, params *EcResubmitWithholdingParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcResubmitWithholdingResponse, error) {
+func (c *ClientWithResponses) EcResubmitWithholdingWithBodyWithResponse(ctx context.Context, id string, params *EcResubmitWithholdingParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcResubmitWithholdingResponse, error) {
 	rsp, err := c.EcResubmitWithholdingWithBody(ctx, id, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -68321,7 +69358,7 @@ func (c *ClientWithResponses) EcResubmitWithholdingWithBodyWithResponse(ctx cont
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ec/withholdings/{id}/resubmit (the `EcResubmitWithholding` operationId).
-func (c *ClientWithResponses) EcResubmitWithholdingWithResponse(ctx context.Context, id ID, params *EcResubmitWithholdingParams, body EcResubmitWithholdingJSONRequestBody, reqEditors ...RequestEditorFn) (*EcResubmitWithholdingResponse, error) {
+func (c *ClientWithResponses) EcResubmitWithholdingWithResponse(ctx context.Context, id string, params *EcResubmitWithholdingParams, body EcResubmitWithholdingJSONRequestBody, reqEditors ...RequestEditorFn) (*EcResubmitWithholdingResponse, error) {
 	rsp, err := c.EcResubmitWithholding(ctx, id, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -68353,7 +69390,7 @@ func (c *ClientWithResponses) StreamEventsWithResponse(ctx context.Context, para
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/events/{id} (the `GetEvent` operationId).
-func (c *ClientWithResponses) GetEventWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*GetEventResponse, error) {
+func (c *ClientWithResponses) GetEventWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetEventResponse, error) {
 	rsp, err := c.GetEvent(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -68374,6 +69411,66 @@ func (c *ClientWithResponses) GetMeWithResponse(ctx context.Context, reqEditors 
 		return nil, err
 	}
 	return ParseGetMeResponse(rsp)
+}
+
+// CreateSandboxWithBodyWithResponse Provision an autonomous Sandbox account
+//
+// Creates an isolated Sandbox account, practice business (`1799999990001`), and one-time `fb_sandbox_…` API key without a browser sign-up. Available only on `api-sandbox.fiscalbase.io` (`403 sandbox_only` on Producción). Queues a six-digit code to `email` to claim ownership via `POST /v1/sandboxes/{id}/claim`; unclaimed Sandboxes and keys expire after 7 days. Safe retries with the same `Idempotency-Key` replay the `201` response with `api_key: null`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/sandboxes (the `CreateSandbox` operationId).
+func (c *ClientWithResponses) CreateSandboxWithBodyWithResponse(ctx context.Context, params *CreateSandboxParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSandboxResponse, error) {
+	rsp, err := c.CreateSandboxWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateSandboxResponse(rsp)
+}
+
+// CreateSandboxWithResponse Provision an autonomous Sandbox account
+//
+// Creates an isolated Sandbox account, practice business (`1799999990001`), and one-time `fb_sandbox_…` API key without a browser sign-up. Available only on `api-sandbox.fiscalbase.io` (`403 sandbox_only` on Producción). Queues a six-digit code to `email` to claim ownership via `POST /v1/sandboxes/{id}/claim`; unclaimed Sandboxes and keys expire after 7 days. Safe retries with the same `Idempotency-Key` replay the `201` response with `api_key: null`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/sandboxes (the `CreateSandbox` operationId).
+func (c *ClientWithResponses) CreateSandboxWithResponse(ctx context.Context, params *CreateSandboxParams, body CreateSandboxJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSandboxResponse, error) {
+	rsp, err := c.CreateSandbox(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateSandboxResponse(rsp)
+}
+
+// ClaimSandboxWithBodyWithResponse Claim a Sandbox with the emailed code
+//
+// Confirms ownership of an agent-provisioned Sandbox using the six-digit code sent to the owner's email. Marks the account as verified, removes the 7-day key expiry, and sends the Sandbox console welcome link. Codes lock after 5 failed attempts; call `POST /v1/sandboxes` again for a fresh code or sign in directly at `sandbox.fiscalbase.io`. Available only on `api-sandbox.fiscalbase.io`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/sandboxes/{id}/claim (the `ClaimSandbox` operationId).
+func (c *ClientWithResponses) ClaimSandboxWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ClaimSandboxResponse, error) {
+	rsp, err := c.ClaimSandboxWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseClaimSandboxResponse(rsp)
+}
+
+// ClaimSandboxWithResponse Claim a Sandbox with the emailed code
+//
+// Confirms ownership of an agent-provisioned Sandbox using the six-digit code sent to the owner's email. Marks the account as verified, removes the 7-day key expiry, and sends the Sandbox console welcome link. Codes lock after 5 failed attempts; call `POST /v1/sandboxes` again for a fresh code or sign in directly at `sandbox.fiscalbase.io`. Available only on `api-sandbox.fiscalbase.io`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/sandboxes/{id}/claim (the `ClaimSandbox` operationId).
+func (c *ClientWithResponses) ClaimSandboxWithResponse(ctx context.Context, id string, body ClaimSandboxJSONRequestBody, reqEditors ...RequestEditorFn) (*ClaimSandboxResponse, error) {
+	rsp, err := c.ClaimSandbox(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseClaimSandboxResponse(rsp)
 }
 
 // GetUsageWithResponse Your business's plan and usage for the month
@@ -68443,7 +69540,7 @@ func (c *ClientWithResponses) CreateWebhookEndpointWithResponse(ctx context.Cont
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /v1/webhook-endpoints/{id} (the `DeleteWebhookEndpoint` operationId).
-func (c *ClientWithResponses) DeleteWebhookEndpointWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*DeleteWebhookEndpointResponse, error) {
+func (c *ClientWithResponses) DeleteWebhookEndpointWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*DeleteWebhookEndpointResponse, error) {
 	rsp, err := c.DeleteWebhookEndpoint(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -68458,7 +69555,7 @@ func (c *ClientWithResponses) DeleteWebhookEndpointWithResponse(ctx context.Cont
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/webhook-endpoints/{id} (the `GetWebhookEndpoint` operationId).
-func (c *ClientWithResponses) GetWebhookEndpointWithResponse(ctx context.Context, id ID, reqEditors ...RequestEditorFn) (*GetWebhookEndpointResponse, error) {
+func (c *ClientWithResponses) GetWebhookEndpointWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetWebhookEndpointResponse, error) {
 	rsp, err := c.GetWebhookEndpoint(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -68473,7 +69570,7 @@ func (c *ClientWithResponses) GetWebhookEndpointWithResponse(ctx context.Context
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /v1/webhook-endpoints/{id} (the `UpdateWebhookEndpoint` operationId).
-func (c *ClientWithResponses) UpdateWebhookEndpointWithBodyWithResponse(ctx context.Context, id ID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateWebhookEndpointResponse, error) {
+func (c *ClientWithResponses) UpdateWebhookEndpointWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateWebhookEndpointResponse, error) {
 	rsp, err := c.UpdateWebhookEndpointWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -68488,7 +69585,7 @@ func (c *ClientWithResponses) UpdateWebhookEndpointWithBodyWithResponse(ctx cont
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /v1/webhook-endpoints/{id} (the `UpdateWebhookEndpoint` operationId).
-func (c *ClientWithResponses) UpdateWebhookEndpointWithResponse(ctx context.Context, id ID, body UpdateWebhookEndpointJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateWebhookEndpointResponse, error) {
+func (c *ClientWithResponses) UpdateWebhookEndpointWithResponse(ctx context.Context, id string, body UpdateWebhookEndpointJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateWebhookEndpointResponse, error) {
 	rsp, err := c.UpdateWebhookEndpoint(ctx, id, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -68503,7 +69600,7 @@ func (c *ClientWithResponses) UpdateWebhookEndpointWithResponse(ctx context.Cont
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/webhook-endpoints/{id}/deliveries (the `ListWebhookDeliveries` operationId).
-func (c *ClientWithResponses) ListWebhookDeliveriesWithResponse(ctx context.Context, id ID, params *ListWebhookDeliveriesParams, reqEditors ...RequestEditorFn) (*ListWebhookDeliveriesResponse, error) {
+func (c *ClientWithResponses) ListWebhookDeliveriesWithResponse(ctx context.Context, id string, params *ListWebhookDeliveriesParams, reqEditors ...RequestEditorFn) (*ListWebhookDeliveriesResponse, error) {
 	rsp, err := c.ListWebhookDeliveries(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -68518,7 +69615,7 @@ func (c *ClientWithResponses) ListWebhookDeliveriesWithResponse(ctx context.Cont
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/webhook-endpoints/{id}/deliveries/{delivery_id} (the `GetWebhookDelivery` operationId).
-func (c *ClientWithResponses) GetWebhookDeliveryWithResponse(ctx context.Context, id ID, deliveryID DeliveryID, reqEditors ...RequestEditorFn) (*GetWebhookDeliveryResponse, error) {
+func (c *ClientWithResponses) GetWebhookDeliveryWithResponse(ctx context.Context, id string, deliveryID DeliveryID, reqEditors ...RequestEditorFn) (*GetWebhookDeliveryResponse, error) {
 	rsp, err := c.GetWebhookDelivery(ctx, id, deliveryID, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -68533,7 +69630,7 @@ func (c *ClientWithResponses) GetWebhookDeliveryWithResponse(ctx context.Context
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/webhook-endpoints/{id}/deliveries/{delivery_id}/resend (the `ResendWebhookDelivery` operationId).
-func (c *ClientWithResponses) ResendWebhookDeliveryWithResponse(ctx context.Context, id ID, deliveryID DeliveryID, params *ResendWebhookDeliveryParams, reqEditors ...RequestEditorFn) (*ResendWebhookDeliveryResponse, error) {
+func (c *ClientWithResponses) ResendWebhookDeliveryWithResponse(ctx context.Context, id string, deliveryID DeliveryID, params *ResendWebhookDeliveryParams, reqEditors ...RequestEditorFn) (*ResendWebhookDeliveryResponse, error) {
 	rsp, err := c.ResendWebhookDelivery(ctx, id, deliveryID, params, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -68548,7 +69645,7 @@ func (c *ClientWithResponses) ResendWebhookDeliveryWithResponse(ctx context.Cont
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/webhook-endpoints/{id}/replay (the `ReplayWebhookEndpoint` operationId).
-func (c *ClientWithResponses) ReplayWebhookEndpointWithBodyWithResponse(ctx context.Context, id ID, params *ReplayWebhookEndpointParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReplayWebhookEndpointResponse, error) {
+func (c *ClientWithResponses) ReplayWebhookEndpointWithBodyWithResponse(ctx context.Context, id string, params *ReplayWebhookEndpointParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReplayWebhookEndpointResponse, error) {
 	rsp, err := c.ReplayWebhookEndpointWithBody(ctx, id, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -68563,7 +69660,7 @@ func (c *ClientWithResponses) ReplayWebhookEndpointWithBodyWithResponse(ctx cont
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/webhook-endpoints/{id}/replay (the `ReplayWebhookEndpoint` operationId).
-func (c *ClientWithResponses) ReplayWebhookEndpointWithResponse(ctx context.Context, id ID, params *ReplayWebhookEndpointParams, body ReplayWebhookEndpointJSONRequestBody, reqEditors ...RequestEditorFn) (*ReplayWebhookEndpointResponse, error) {
+func (c *ClientWithResponses) ReplayWebhookEndpointWithResponse(ctx context.Context, id string, params *ReplayWebhookEndpointParams, body ReplayWebhookEndpointJSONRequestBody, reqEditors ...RequestEditorFn) (*ReplayWebhookEndpointResponse, error) {
 	rsp, err := c.ReplayWebhookEndpoint(ctx, id, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -68578,7 +69675,7 @@ func (c *ClientWithResponses) ReplayWebhookEndpointWithResponse(ctx context.Cont
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/webhook-endpoints/{id}/rotate-secret (the `RotateWebhookSecret` operationId).
-func (c *ClientWithResponses) RotateWebhookSecretWithBodyWithResponse(ctx context.Context, id ID, params *RotateWebhookSecretParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RotateWebhookSecretResponse, error) {
+func (c *ClientWithResponses) RotateWebhookSecretWithBodyWithResponse(ctx context.Context, id string, params *RotateWebhookSecretParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RotateWebhookSecretResponse, error) {
 	rsp, err := c.RotateWebhookSecretWithBody(ctx, id, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -68593,7 +69690,7 @@ func (c *ClientWithResponses) RotateWebhookSecretWithBodyWithResponse(ctx contex
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/webhook-endpoints/{id}/rotate-secret (the `RotateWebhookSecret` operationId).
-func (c *ClientWithResponses) RotateWebhookSecretWithResponse(ctx context.Context, id ID, params *RotateWebhookSecretParams, body RotateWebhookSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*RotateWebhookSecretResponse, error) {
+func (c *ClientWithResponses) RotateWebhookSecretWithResponse(ctx context.Context, id string, params *RotateWebhookSecretParams, body RotateWebhookSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*RotateWebhookSecretResponse, error) {
 	rsp, err := c.RotateWebhookSecret(ctx, id, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -68649,6 +69746,13 @@ func ParseEcGetAtsResponse(rsp *http.Response) (*EcGetAtsResponse, error) {
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -68774,6 +69878,13 @@ func ParseEcDownloadAtsResponse(rsp *http.Response) (*EcDownloadAtsResponse, err
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -68907,6 +70018,13 @@ func ParseEcListCatalogEntriesResponse(rsp *http.Response) (*EcListCatalogEntrie
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -69039,6 +70157,13 @@ func ParseEcListCollectionsResponse(rsp *http.Response) (*EcListCollectionsRespo
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -69170,6 +70295,13 @@ func ParseEcListContactsResponse(rsp *http.Response) (*EcListContactsResponse, e
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -69323,6 +70455,13 @@ func ParseEcCreateContactResponse(rsp *http.Response) (*EcCreateContactResponse,
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -69486,6 +70625,13 @@ func ParseEcGetContactResponse(rsp *http.Response) (*EcGetContactResponse, error
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -69656,6 +70802,13 @@ func ParseEcUpdateContactResponse(rsp *http.Response) (*EcUpdateContactResponse,
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -69833,6 +70986,13 @@ func ParseEcCreateCreditNoteResponse(rsp *http.Response) (*EcCreateCreditNoteRes
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -70028,6 +71188,13 @@ func ParseEcPreviewCreditNoteResponse(rsp *http.Response) (*EcPreviewCreditNoteR
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -70211,6 +71378,13 @@ func ParseEcResubmitCreditNoteResponse(rsp *http.Response) (*EcResubmitCreditNot
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -70423,6 +71597,13 @@ func ParseEcCreateDebitNoteResponse(rsp *http.Response) (*EcCreateDebitNoteRespo
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -70617,6 +71798,13 @@ func ParseEcPreviewDebitNoteResponse(rsp *http.Response) (*EcPreviewDebitNoteRes
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -70800,6 +71988,13 @@ func ParseEcResubmitDebitNoteResponse(rsp *http.Response) (*EcResubmitDebitNoteR
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -71012,6 +72207,13 @@ func ParseEcCreateDeliveryNoteResponse(rsp *http.Response) (*EcCreateDeliveryNot
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -71206,6 +72408,13 @@ func ParseEcPreviewDeliveryNoteResponse(rsp *http.Response) (*EcPreviewDeliveryN
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -71390,6 +72599,13 @@ func ParseEcResubmitDeliveryNoteResponse(rsp *http.Response) (*EcResubmitDeliver
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -71573,6 +72789,13 @@ func ParseEcListDocumentsResponse(rsp *http.Response) (*EcListDocumentsResponse,
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -71711,6 +72934,13 @@ func ParseEcGetDocumentResponse(rsp *http.Response) (*EcGetDocumentResponse, err
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -71889,6 +73119,13 @@ func ParseEcAnnulDocumentResponse(rsp *http.Response) (*EcAnnulDocumentResponse,
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -72061,6 +73298,13 @@ func ParseEcListAppliedWithholdingsResponse(rsp *http.Response) (*EcListAppliedW
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -72239,6 +73483,13 @@ func ParseEcApplyWithholdingResponse(rsp *http.Response) (*EcApplyWithholdingRes
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -72408,6 +73659,13 @@ func ParseEcRemoveAppliedWithholdingResponse(rsp *http.Response) (*EcRemoveAppli
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -72563,6 +73821,13 @@ func ParseEcListDocumentCollectionsResponse(rsp *http.Response) (*EcListDocument
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -72740,6 +74005,13 @@ func ParseEcRecordCollectionResponse(rsp *http.Response) (*EcRecordCollectionRes
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -72935,6 +74207,13 @@ func ParseEcVoidCollectionResponse(rsp *http.Response) (*EcVoidCollectionRespons
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -73129,6 +74408,13 @@ func ParseEcEmailDocumentResponse(rsp *http.Response) (*EcEmailDocumentResponse,
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -73301,6 +74587,13 @@ func ParseEcDownloadDocumentPDFResponse(rsp *http.Response) (*EcDownloadDocument
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -73489,6 +74782,13 @@ func ParseEcRefreshDocumentStatusResponse(rsp *http.Response) (*EcRefreshDocumen
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -73661,6 +74961,13 @@ func ParseEcRenumberDocumentResponse(rsp *http.Response) (*EcRenumberDocumentRes
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -73852,6 +75159,13 @@ func ParseEcPrintDocumentTicketResponse(rsp *http.Response) (*EcPrintDocumentTic
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -74025,6 +75339,13 @@ func ParseEcListDocumentTimelineResponse(rsp *http.Response) (*EcListDocumentTim
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -74187,6 +75508,13 @@ func ParseEcDownloadDocumentXMLResponse(rsp *http.Response) (*EcDownloadDocument
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -74354,6 +75682,13 @@ func ParseEcListDraftsResponse(rsp *http.Response) (*EcListDraftsResponse, error
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -74507,6 +75842,13 @@ func ParseEcCreateDraftResponse(rsp *http.Response) (*EcCreateDraftResponse, err
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -74655,6 +75997,13 @@ func ParseEcDeleteDraftResponse(rsp *http.Response) (*EcDeleteDraftResponse, err
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -74828,6 +76177,13 @@ func ParseEcGetDraftResponse(rsp *http.Response) (*EcGetDraftResponse, error) {
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -75005,6 +76361,13 @@ func ParseEcUpdateDraftResponse(rsp *http.Response) (*EcUpdateDraftResponse, err
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -75192,6 +76555,13 @@ func ParseEcIssueDraftResponse(rsp *http.Response) (*EcIssueDraftResponse, error
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -75383,6 +76753,13 @@ func ParseEcListEmissionPointsResponse(rsp *http.Response) (*EcListEmissionPoint
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -75521,6 +76898,13 @@ func ParseEcGetEmissionPointResponse(rsp *http.Response) (*EcGetEmissionPointRes
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -75671,6 +77055,13 @@ func ParseEcListEstablishmentsResponse(rsp *http.Response) (*EcListEstablishment
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -75809,6 +77200,13 @@ func ParseEcGetEstablishmentResponse(rsp *http.Response) (*EcGetEstablishmentRes
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -75958,6 +77356,13 @@ func ParseEcListImportsResponse(rsp *http.Response) (*EcListImportsResponse, err
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -76118,6 +77523,13 @@ func ParseEcCreateImportResponse(rsp *http.Response) (*EcCreateImportResponse, e
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -76316,6 +77728,13 @@ func ParseEcGetImportResponse(rsp *http.Response) (*EcGetImportResponse, error) 
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -76478,6 +77897,13 @@ func ParseEcCancelImportResponse(rsp *http.Response) (*EcCancelImportResponse, e
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -76651,6 +78077,13 @@ func ParseEcListImportItemsResponse(rsp *http.Response) (*EcListImportItemsRespo
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -76828,6 +78261,13 @@ func ParseEcCreateInvoiceResponse(rsp *http.Response) (*EcCreateInvoiceResponse,
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -77023,6 +78463,13 @@ func ParseEcPreviewInvoiceResponse(rsp *http.Response) (*EcPreviewInvoiceRespons
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -77207,6 +78654,13 @@ func ParseEcResubmitInvoiceResponse(rsp *http.Response) (*EcResubmitInvoiceRespo
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -77390,6 +78844,13 @@ func ParseEcListProductsResponse(rsp *http.Response) (*EcListProductsResponse, e
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -77542,6 +79003,13 @@ func ParseEcCreateProductResponse(rsp *http.Response) (*EcCreateProductResponse,
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -77705,6 +79173,13 @@ func ParseEcGetProductResponse(rsp *http.Response) (*EcGetProductResponse, error
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -77882,6 +79357,13 @@ func ParseEcUpdateProductResponse(rsp *http.Response) (*EcUpdateProductResponse,
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -78077,6 +79559,13 @@ func ParseEcCreatePurchaseSettlementResponse(rsp *http.Response) (*EcCreatePurch
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -78271,6 +79760,13 @@ func ParseEcPreviewPurchaseSettlementResponse(rsp *http.Response) (*EcPreviewPur
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -78455,6 +79951,13 @@ func ParseEcResubmitPurchaseSettlementResponse(rsp *http.Response) (*EcResubmitP
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -78638,6 +80141,13 @@ func ParseEcListQuotesResponse(rsp *http.Response) (*EcListQuotesResponse, error
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -78791,6 +80301,13 @@ func ParseEcCreateQuoteResponse(rsp *http.Response) (*EcCreateQuoteResponse, err
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -78939,6 +80456,13 @@ func ParseEcDeleteQuoteResponse(rsp *http.Response) (*EcDeleteQuoteResponse, err
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -79112,6 +80636,13 @@ func ParseEcGetQuoteResponse(rsp *http.Response) (*EcGetQuoteResponse, error) {
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -79289,6 +80820,13 @@ func ParseEcUpdateQuoteResponse(rsp *http.Response) (*EcUpdateQuoteResponse, err
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -79469,6 +81007,13 @@ func ParseEcAcceptQuoteResponse(rsp *http.Response) (*EcAcceptQuoteResponse, err
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -79671,6 +81216,13 @@ func ParseEcConvertQuoteResponse(rsp *http.Response) (*EcConvertQuoteResponse, e
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -79868,6 +81420,13 @@ func ParseEcDownloadQuotePDFResponse(rsp *http.Response) (*EcDownloadQuotePDFRes
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -80062,6 +81621,13 @@ func ParseEcSendQuoteResponse(rsp *http.Response) (*EcSendQuoteResponse, error) 
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -80235,6 +81801,13 @@ func ParseEcListReceivedDocumentsResponse(rsp *http.Response) (*EcListReceivedDo
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -80397,6 +81970,13 @@ func ParseEcGetReceivedDocumentResponse(rsp *http.Response) (*EcGetReceivedDocum
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -80592,6 +82172,13 @@ func ParseEcUpdateReceivedDocumentResponse(rsp *http.Response) (*EcUpdateReceive
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -80764,6 +82351,13 @@ func ParseEcDownloadReceivedDocumentPDFResponse(rsp *http.Response) (*EcDownload
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
 		var dest Problem
@@ -80969,6 +82563,13 @@ func ParseEcDownloadReceivedDocumentXMLResponse(rsp *http.Response) (*EcDownload
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -81135,6 +82736,13 @@ func ParseEcListSeriesResponse(rsp *http.Response) (*EcListSeriesResponse, error
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -81294,6 +82902,13 @@ func ParseEcCreateSeriesResponse(rsp *http.Response) (*EcCreateSeriesResponse, e
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
 		var dest Problem
@@ -81499,6 +83114,13 @@ func ParseEcGetSeriesResponse(rsp *http.Response) (*EcGetSeriesResponse, error) 
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -81682,6 +83304,13 @@ func ParseEcUpdateSeriesResponse(rsp *http.Response) (*EcUpdateSeriesResponse, e
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
 		var dest Problem
@@ -81897,6 +83526,13 @@ func ParseEcListSeriesGapsResponse(rsp *http.Response) (*EcListSeriesGapsRespons
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -82059,6 +83695,13 @@ func ParseEcGetSRIInvoiceResponse(rsp *http.Response) (*EcGetSRIInvoiceResponse,
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
 		var dest Problem
@@ -82250,6 +83893,13 @@ func ParseEcGetSRIStatusResponse(rsp *http.Response) (*EcGetSRIStatusResponse, e
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -82388,6 +84038,13 @@ func ParseEcListSRISyncRunsResponse(rsp *http.Response) (*EcListSRISyncRunsRespo
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -82558,6 +84215,13 @@ func ParseEcCreateSRISyncResponse(rsp *http.Response) (*EcCreateSRISyncResponse,
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -82738,6 +84402,13 @@ func ParseEcGetSRISyncRunResponse(rsp *http.Response) (*EcGetSRISyncRunResponse,
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -82933,6 +84604,13 @@ func ParseEcCreateStockAdjustmentResponse(rsp *http.Response) (*EcCreateStockAdj
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -83127,6 +84805,13 @@ func ParseEcCreateStockCountResponse(rsp *http.Response) (*EcCreateStockCountRes
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -83293,6 +84978,13 @@ func ParseEcListStockLevelsResponse(rsp *http.Response) (*EcListStockLevelsRespo
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -83452,6 +85144,13 @@ func ParseEcUpdateStockLevelResponse(rsp *http.Response) (*EcUpdateStockLevelRes
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -83619,6 +85318,13 @@ func ParseEcListStockMovementsResponse(rsp *http.Response) (*EcListStockMovement
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -83757,6 +85463,13 @@ func ParseEcGetTaxpayerResponse(rsp *http.Response) (*EcGetTaxpayerResponse, err
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
 		var dest Problem
@@ -83958,6 +85671,13 @@ func ParseEcSuggestWithholdingsResponse(rsp *http.Response) (*EcSuggestWithholdi
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
 		var dest Problem
@@ -84177,6 +85897,13 @@ func ParseEcCreateWithholdingResponse(rsp *http.Response) (*EcCreateWithholdingR
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -84371,6 +86098,13 @@ func ParseEcPreviewWithholdingResponse(rsp *http.Response) (*EcPreviewWithholdin
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -84555,6 +86289,13 @@ func ParseEcResubmitWithholdingResponse(rsp *http.Response) (*EcResubmitWithhold
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -84731,6 +86472,13 @@ func ParseStreamEventsResponse(rsp *http.Response) (*StreamEventsResponse, error
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -84845,6 +86593,13 @@ func ParseGetEventResponse(rsp *http.Response) (*GetEventResponse, error) {
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -84995,6 +86750,13 @@ func ParseGetMeResponse(rsp *http.Response) (*GetMeResponse, error) {
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -85061,6 +86823,329 @@ func ParseGetMeResponse(rsp *http.Response) (*GetMeResponse, error) {
 	return response, nil
 }
 
+// ParseCreateSandboxResponse parses an HTTP response from a CreateSandboxWithResponse call
+func ParseCreateSandboxResponse(rsp *http.Response) (*CreateSandboxResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateSandboxResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest Sandbox
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BodyNotJSON
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest BodyTooLarge
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 201:
+		var headers CreateSandboxResponse201Headers
+		if values := rsp.Header.Values("Location"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Location", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.Location = value
+		}
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers201 = &headers
+	case rsp.StatusCode == 403:
+		var headers CreateSandboxResponse403Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers403 = &headers
+	case rsp.StatusCode == 409:
+		var headers CreateSandboxResponse409Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers CreateSandboxResponse422Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers422 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseClaimSandboxResponse parses an HTTP response from a ClaimSandboxWithResponse call
+func ParseClaimSandboxResponse(rsp *http.Response) (*ClaimSandboxResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ClaimSandboxResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SandboxClaim
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BodyNotJSON
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest BodyTooLarge
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers ClaimSandboxResponse200Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers200 = &headers
+	case rsp.StatusCode == 403:
+		var headers ClaimSandboxResponse403Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers403 = &headers
+	case rsp.StatusCode == 404:
+		var headers ClaimSandboxResponse404Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers404 = &headers
+	case rsp.StatusCode == 409:
+		var headers ClaimSandboxResponse409Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers ClaimSandboxResponse422Headers
+		if values := rsp.Header.Values("RateLimit"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimit = &value
+		}
+		if values := rsp.Header.Values("RateLimit-Policy"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "RateLimit-Policy", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RateLimitPolicy = &value
+		}
+		response.Headers422 = &headers
+	}
+
+	return response, nil
+}
+
 // ParseGetUsageResponse parses an HTTP response from a GetUsageWithResponse call
 func ParseGetUsageResponse(rsp *http.Response) (*GetUsageResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -85109,6 +87194,13 @@ func ParseGetUsageResponse(rsp *http.Response) (*GetUsageResponse, error) {
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -85224,6 +87316,13 @@ func ParseListWebhookEndpointsResponse(rsp *http.Response) (*ListWebhookEndpoint
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -85378,6 +87477,13 @@ func ParseCreateWebhookEndpointResponse(rsp *http.Response) (*CreateWebhookEndpo
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -85519,6 +87625,13 @@ func ParseDeleteWebhookEndpointResponse(rsp *http.Response) (*DeleteWebhookEndpo
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -85675,6 +87788,13 @@ func ParseGetWebhookEndpointResponse(rsp *http.Response) (*GetWebhookEndpointRes
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -85846,6 +87966,13 @@ func ParseUpdateWebhookEndpointResponse(rsp *http.Response) (*UpdateWebhookEndpo
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -86002,6 +88129,13 @@ func ParseListWebhookDeliveriesResponse(rsp *http.Response) (*ListWebhookDeliver
 		}
 		response.ApplicationProblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
+
 	}
 
 	switch {
@@ -86157,6 +88291,13 @@ func ParseGetWebhookDeliveryResponse(rsp *http.Response) (*GetWebhookDeliveryRes
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -86320,6 +88461,13 @@ func ParseResendWebhookDeliveryResponse(rsp *http.Response) (*ResendWebhookDeliv
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -86504,6 +88652,13 @@ func ParseReplayWebhookEndpointResponse(rsp *http.Response) (*ReplayWebhookEndpo
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
@@ -86698,6 +88853,13 @@ func ParseRotateWebhookSecretResponse(rsp *http.Response) (*RotateWebhookSecretR
 			return nil, err
 		}
 		response.ApplicationProblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationProblemJSON500 = &dest
 
 	}
 
