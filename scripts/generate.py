@@ -20,14 +20,15 @@ for _, _, op in operations:
             param['schema']['x-go-type-skip-optional-pointer'] = True
 
 # Give the identical document union one name across the list and get APIs.
-union = schemas['DocumentPage']['properties']['data']['items']
-for _, _, op in operations:
-    for response in op['responses'].values():
-        media = response.get('content', {}).get('application/json', {})
-        if media.get('schema') == union:
-            media['schema'] = {'$ref': '#/components/schemas/Document'}
-schemas['Document'] = union
-schemas['DocumentPage']['properties']['data']['items'] = {'$ref': '#/components/schemas/Document'}
+if 'Document' not in schemas:
+    union = schemas['DocumentPage']['properties']['data']['items']
+    for _, _, op in operations:
+        for response in op['responses'].values():
+            media = response.get('content', {}).get('application/json', {})
+            if media.get('schema') == union:
+                media['schema'] = {'$ref': '#/components/schemas/Document'}
+    schemas['Document'] = union
+    schemas['DocumentPage']['properties']['data']['items'] = {'$ref': '#/components/schemas/Document'}
 
 # Name invoice input shapes so callers can construct them without numbered
 # anonymous union variants. Resubmissions share these exact input schemas.

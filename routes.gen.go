@@ -18,6 +18,7 @@ var requiredKeyPaths = []string{
 	"/v1/ec/stock-adjustments",
 	"/v1/ec/stock-counts",
 	"/v1/ec/documents/*/collections",
+	"/v1/sandboxes",
 	"/v1/ec/drafts/*/issue",
 	"/v1/ec/quotes/*/convert",
 }
